@@ -11244,7 +11244,7 @@ document.addEventListener('contextmenu',e=>{if(e.target.closest('img,canvas,.bal
 (function(){try{
   if(location.protocol==='file:')return;
   fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{
-    const m=/const PATCH_VERSION='4.13.74']+)'/.exec(t);if(!m)return;
+    const m=/const PATCH_VERSION='([^']+)'/.exec(t);if(!m)return;
     if(m[1]===PATCH_VERSION){                                     // 버전이 같으면 코드(스크립트·스타일)를 비교: 최신 파일의 것이 지금 화면에 다 그대로 있으면 최신
       const cur=new Set([...document.querySelectorAll('script:not([src]),style')].map(e=>e.textContent)),re=/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1\s*>/gi;let x,same=true;
       t=t.replace(/\r\n?/g,'\n');while((x=re.exec(t)))if(!/\bsrc\s*=/i.test(x[2])&&!cur.has(x[3])){same=false;break}
