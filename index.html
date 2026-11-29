@@ -5954,6 +5954,7 @@ function slmPath(g,W,H,ea,eb,k){              // 늘어난 슬라임: 벽에 붙
   const X=(q,d)=>[q[0]+ux*d,q[1]+uy*d],pt=q=>f(q[0])+' '+f(q[1]);
   const A0=X(P[0],-xa),A3=X(P[3],-xa),B1=X(P[1],xb),B2=X(P[2],xb);
   return 'M'+pt(A0)+'L'+pt(P[0])+'Q'+pt(C[0])+' '+pt(P[1])+'L'+pt(B1)+'L'+pt(B2)+'L'+pt(P[2])+'Q'+pt(C[1])+' '+pt(P[3])+'L'+pt(A3)+'Z'}
+function segD(ax,ay,bx,by,px,py){const dx=bx-ax,dy=by-ay,q=dx*dx+dy*dy,u=q>0?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/q)):0;return Math.hypot(px-(ax+dx*u),py-(ay+dy*u))}   // 점(px,py)에서 선분(a→b)까지의 가장 가까운 거리
 function krTick(dt){
   if(over||objStop>0||revPause>0)return;
   const W=aW(),H=aH();
@@ -5999,28 +6000,28 @@ function krTick(dt){
   for(const l of krLs.slice()){
     const c=l.own;if(!c.alive){continue}
     if(l.go){
-      const dx=c.x-l.x,dy=c.y-l.y,d=Math.hypot(dx,dy),st=KR.lSp*dt;
-      if(d<=st+R*.5){
+      const dx=c.x-l.x,dy=c.y-l.y,d=Math.hypot(dx,dy),st=KR.lSp*dt,arr=d<=st+R*.5,x0=l.x,y0=l.y;
+      if(arr){l.x=c.x;l.y=c.y}else{l.x+=dx/d*st;l.y+=dy/d*st}
+      for(const t of chars){                           // 프레임이 늦어 한 번에 멀리 가도 지나온 길 전체에서 닿은 상대를 다 맞힘 (샌드백을 못 맞히고 건너뛰거나 도착해서 사라지는 일이 없게)
+        if(!t.alive||(ally(t,c)||sgGhost(t))||l.hit.has(t))continue;
+        if(segD(x0,y0,l.x,l.y,t.x,t.y)<tR(t)+KR.lR){l.hit.add(t);try{playPunch(1);burstAt(t.x*W,t.y*H,'#14a37f',.6,5)}catch(e){}hurt(t,(KR.lDmg+atk(c))*frail(c))}
+      }
+      if(arr){
         heal(c,KR.lHeal/KR.lN);if(c.krRun&&c.krRun.k==='lg')c.krRun.healed+=KR.lHeal/KR.lN;
         try{burstAt(c.x*W,c.y*H,'#14a37f',.4,3)}catch(e){}
         l.el.remove();krLs.splice(krLs.indexOf(l),1);continue;
-      }
-      l.x+=dx/d*st;l.y+=dy/d*st;
-      for(const t of chars){
-        if(!t.alive||(ally(t,c)||sgGhost(t))||l.hit.has(t))continue;
-        if(Math.hypot(t.x-l.x,t.y-l.y)<tR(t)+KR.lR){l.hit.add(t);try{playPunch(1);burstAt(t.x*W,t.y*H,'#14a37f',.6,5)}catch(e){}hurt(t,(KR.lDmg+atk(c))*frail(c))}
       }
     }
   }
   /* ----- 크리스 크로스의 L: 곧게 날아가며 닿은 상대에게 데미지 (맵 밖으로 나가면 사라짐) ----- */
   for(const l of krCc.slice()){
     const c=l.own;if(!c.alive){if(l.el)l.el.remove();krCc.splice(krCc.indexOf(l),1);continue}
-    l.x+=l.vx*KR.ccSp*dt;l.y+=l.vy*KR.ccSp*dt;l.age+=dt;
-    if(l.x<-.06||l.x>WB+.06||l.y<-.06||l.y>WB+.06){if(l.el)l.el.remove();krCc.splice(krCc.indexOf(l),1);continue}
-    for(const t of chars){
+    const x0=l.x,y0=l.y;l.x+=l.vx*KR.ccSp*dt;l.y+=l.vy*KR.ccSp*dt;l.age+=dt;
+    for(const t of chars){                             // 지나온 길 전체에서 판정 (프레임이 늦어도 건너뛰지 않음)
       if(!t.alive||(ally(t,c)||sgGhost(t))||l.hit.has(t))continue;
-      if(Math.hypot(t.x-l.x,t.y-l.y)<(t.rad||R)+KR.ccR){l.hit.add(t);try{playPunch(1);burstAt(t.x*W,t.y*H,'#14a37f',.6,5)}catch(e){}hurt(t,(KR.ccDmg+atk(c))*frail(c))}
+      if(segD(x0,y0,l.x,l.y,t.x,t.y)<(t.rad||R)+KR.ccR){l.hit.add(t);try{playPunch(1);burstAt(t.x*W,t.y*H,'#14a37f',.6,5)}catch(e){}hurt(t,(KR.ccDmg+atk(c))*frail(c))}
     }
+    if(l.x<-.06||l.x>WB+.06||l.y<-.06||l.y>WB+.06){if(l.el)l.el.remove();krCc.splice(krCc.indexOf(l),1);continue}
   }
   /* ----- 포탈 ----- */
   for(const p of krPts.slice()){
@@ -6344,7 +6345,7 @@ renderGuide();
    새 버전으로 올릴 때: PATCH_VERSION을 바꾸고, PATCH_NOTES 맨 앞에 새 항목을 추가한다.
    tag: nerf(빨강) / buff(초록) / adj(노랑) / rework(보라, 이펙트·연출을 완전히 갈아엎었을 때만 "리워크"라고만 적는다)
    한 줄에는 변경 한 가지만 적는다(여러 개면 줄을 나눈다). 같은 항목을 같은 버전 안에서 다시 고치면 새 줄을 더하지 말고 기존 줄을 최종 값으로 바꾼다(처음 값 → 최종 값). 이펙트·효과음의 변경 내용은 적지 않는다. chars/fx는 {who,tag,lines:[...]}, sys는 문자열 배열. */
-const PATCH_VERSION='4.13.74';
+const PATCH_VERSION='4.13.75';
 /* 줄 안의 색 표시: {+...} 좋아진 수치(초록) · {-...} 나빠진 수치(빨강) · {~...} 조정이면 중요한 부분(노랑) */
 const PATCH_NOTES=[
   {ver:'4.13.64',date:'2026-11-26',chars:[],fx:[],sys:['앱 · 다른 브라우저에서 이미 받은 출석 · 일일 무료 볼을 또 받을 수 있던 오류 수정']},
