@@ -4526,12 +4526,13 @@ const SG=(()=>{
   const b64e=b=>{let t='';for(let i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
   const b32=x=>{let h=x.toString(16);while(h.length<64)h='0'+h;const o=new Uint8Array(32);for(let i=0;i<32;i++)o[i]=parseInt(h.substr(i*2,2),16);return o};
   const PQ=PUB.map(p=>[B('0x'+p[0]),B('0x'+p[1]),O]);
-  const vf=(m,sig)=>{                              // 서명 확인 (r·s 64바이트, base64url)
+  const UQ=[[B('0xf10ad51d145a22693d279266f9b64fe69dfa0a1aed3eda6ffd0b314215de9645'),B('0x0667ca40ba5391280e44b1a32ad66706e06ed1e8d751be351da358b99c971e98'),O]];   // 해제 열쇠 공개키 (추방·영구 추방을 풀 때만 쓰는 따로 만든 열쇠 · 개인키는 코드로 관리자만 가지고 있음)
+  const vf=(m,sig,LQ)=>{                              // 서명 확인 (r·s 64바이트, base64url)
     if(typeof m!=='string'||typeof sig!=='string'||!/^[A-Za-z0-9_-]{86}$/.test(sig))return false;
     const b=b64d(sig);if(b.length!==64)return false;const r=big(b.subarray(0,32)),s=big(b.subarray(32));
     if(r===Z||s===Z||r>=N||s>=N)return false;
     const e=big(sha(u8(m))),w=inv(s,N),u1=md(e*w,N),u2=md(r*w,N);
-    for(const Q of PQ){const X=aff(mul2(u1,u2,Q));if(X&&md(X[0],N)===r)return true}return false};
+    for(const Q of (LQ||PQ)){const X=aff(mul2(u1,u2,Q));if(X&&md(X[0],N)===r)return true}return false};
   const C=new Map();let CP=null,cpT=0;              // C: 이번에 확인한 결과 · CP: 이 폰이 전에 진짜로 확인한 도장 (다시 계산하지 않으려고 저장)
   const cpLoad=()=>{if(CP)return CP;CP=new Set();try{const v=JSON.parse(localStorage.getItem('bftSgOk')||'[]');if(Array.isArray(v))for(const x of v.slice(-3000))if(typeof x==='string')CP.add(x)}catch(e){}return CP};
   const cpSave=()=>{clearTimeout(cpT);cpT=setTimeout(()=>{try{localStorage.setItem('bftSgOk',JSON.stringify([...CP].slice(-3000)))}catch(e){}},1500)};
@@ -4549,10 +4550,16 @@ const SG=(()=>{
     if(!S.k){const Q=PQ[S.d.i];S.k=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:b64e(b32(Q[0])),y:b64e(b32(Q[1])),d:b64e(b32(S.d.d)),ext:true},{name:'ECDSA',namedCurve:'P-256'},false,['sign'])}
     const s=b64e(new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:{name:'SHA-256'}},S.k,u8(m))));
     C.set(s+'|'+m,true);return s}catch(e){return ''}};
+  const UC=new Map();
+  S.vu=(m,s)=>{if(typeof s!=='string'||!s||typeof m!=='string')return false;const k=s+'|'+m;let r=UC.get(k);if(r!==undefined)return r;r=vf(m,s,UQ);if(UC.size>500)UC.clear();UC.set(k,r);return r};   // 해제 도장 확인 (해제 열쇠로 찍은 것만 맞음)
+  S.signU=async(code,m)=>{try{code=String(code||'').replace(/\s+/g,'').replace(/^UNL-?/i,'');if(!/^[A-Za-z0-9_-]{43}$/.test(code)||typeof crypto==='undefined'||!crypto.subtle)return '';   // 해제 코드로 도장 찍기 (코드는 저장하지 않음)
+    const d=big(b64d(code));if(d===Z||d>=N)return '';const Q=aff(mul(d,G));if(!Q||Q[0]!==UQ[0][0]||Q[1]!==UQ[0][1])return '';
+    const k=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x:b64e(b32(Q[0])),y:b64e(b32(Q[1])),d:b64e(b32(d)),ext:true},{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+    return b64e(new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:{name:'SHA-256'}},k,u8(m))))}catch(e){return ''}};
   S.test=async()=>{const m=S.m('t',Date.now());const s=await S.sign(m);C.delete(s+'|'+m);return !!s&&vf(m,s)};   // 이 폰에서 찍은 도장을 다른 폰도 알아보는지
   S.vf=vf;S.sha=b=>hex(sha(u8(b)));
   return S})();
-const sgMsg=(...a)=>SG.m?SG.m(...a):'',sgOk=(a,s)=>!!SG.v&&SG.v(sgMsg(...a),s),sgHave=()=>!!SG.has&&SG.has();
+const sgMsg=(...a)=>SG.m?SG.m(...a):'',sgOkU=(a,s)=>!!SG.vu&&SG.vu(sgMsg(...a),s),sgOk=(a,s)=>!!SG.v&&SG.v(sgMsg(...a),s),sgHave=()=>!!SG.has&&SG.has();
 function sgDo(a,fn){                                // 관리자 동작: 도장을 찍은 다음 fn(도장)
   if(!sgHave()){try{netToast('관리자 도장이 없는 폰이라서 할 수 없어요')}catch(_){}return}
   SG.sign(sgMsg(...a)).then(s=>{if(s)fn(s);else try{netToast('도장을 찍지 못했어요 (이 브라우저에서는 안 돼요)')}catch(_){}})}
@@ -7260,7 +7267,7 @@ function usrRender(w){
     w.querySelector('.usrbl').innerHTML=B.length?B.map(id=>{const r=REG[id],tm=Math.ceil((r.kb-now)/60000),h=Math.floor(tm/60),m=tm%60,nm=U[id]?U[id].n:(r.n||'?');
       return '<div class="admch usrblr"><div class="admcn"><b>'+admEsc(nm)+'</b><i>'+id+'</i><span class="modw">'+(h?h+'시간 ':'')+m+'분 남음</span></div>'
         +'<div class="modl">사유 <b>'+(r.kr?admEsc(r.kr):'없음')+'</b> · 끝나는 시각 <b>'+new Date(r.kb).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</b></div>'
-        +'<div class="admsk"><button type="button" class="admbtn admheal" data-a="usrunkick" data-id="'+id+'">바로 해제</button><button type="button" class="admbtn admsub2" data-a="usrcopy" data-id="'+id+'">아이디 복사</button></div></div>'}).join(''):'<div class="admnone">'+(bq?'검색 결과가 없습니다.':'추방 중인 사람이 없습니다.')+'</div>'}
+        +'<div class="admsk"><input class="admstep" type="password" autocomplete="off" data-kid="'+id+'" data-k="uc" value="'+admEsc((usrKick[id]||{}).uc||'')+'" placeholder="해제 코드"><button type="button" class="admbtn admheal" data-a="usrunkick" data-id="'+id+'">해제</button><button type="button" class="admbtn admsub2" data-a="usrcopy" data-id="'+id+'">아이디 복사</button></div></div>'}).join(''):'<div class="admnone">'+(bq?'검색 결과가 없습니다.':'추방 중인 사람이 없습니다.')+'</div>'}
   const sk={};w.querySelectorAll('.usrhist[data-id]').forEach(e=>{sk[e.dataset.id]=e.scrollTop});
   w.querySelector('.usrlist').innerHTML=L.length?L.map(u=>{
     const open=usrOpen.has(u.id);
@@ -7278,8 +7285,8 @@ function usrRender(w){
           +'<div class="admrow usrops usrper"><span class="usru">전적 고치기</span><input class="admstep" data-pid="'+u.id+'" data-k="w" inputmode="numeric" placeholder="'+(rc?rc[0]:0)+'" value="'+admEsc(ev.w||'')+'"><span class="usru">승</span><input class="admstep" data-pid="'+u.id+'" data-k="l" inputmode="numeric" placeholder="'+(rc?rc[1]:0)+'" value="'+admEsc(ev.l||'')+'"><span class="usru">패</span><input class="admstep" data-pid="'+u.id+'" data-k="d" inputmode="numeric" placeholder="'+(rc?rc[2]:0)+'" value="'+admEsc(ev.d||'')+'"><span class="usru">무</span><button type="button" class="admbtn" data-a="usrpe" data-id="'+u.id+'">적용</button></div>'
           +usrBlRow(u,ev)
           +'<div class="admrow usrops"><button type="button" class="admbtn admsub2" data-a="usrcopy" data-id="'+u.id+'">아이디 복사</button>'
-          +(u.id===PID?'':'<input class="admstep" data-kid="'+u.id+'" data-k="h" inputmode="numeric" placeholder="0" value="'+admEsc(kv.h||'')+'"><span class="usru">시간</span><input class="admstep" data-kid="'+u.id+'" data-k="m" inputmode="numeric" placeholder="0" value="'+admEsc(kv.m||'')+'"><span class="usru">분</span><input class="modq usrwhy" data-kid="'+u.id+'" data-k="r" maxlength="60" placeholder="추방 사유 (선택)" style="text-transform:none" value="'+admEsc(kv.r||'')+'"><button type="button" class="admbtn admred" data-a="usrkick" data-id="'+u.id+'">추방</button>')+'</div>'
-          +(kl>0?'<div class="modl usrkicked">추방 중 · 남은 시간 <b>'+(kh?kh+'시간 ':'')+km+'분</b>'+(r.kr?' · 사유 <b>'+admEsc(r.kr)+'</b>':'')+'<button type="button" class="admbtn admheal" data-a="usrunkick" data-id="'+u.id+'">추방 해제</button></div>':'')})()
+          +(u.id===PID?'':'<input class="admstep" data-kid="'+u.id+'" data-k="h" inputmode="numeric" placeholder="0" value="'+admEsc(kv.h||'')+'"><span class="usru">시간</span><input class="admstep" data-kid="'+u.id+'" data-k="m" inputmode="numeric" placeholder="0" value="'+admEsc(kv.m||'')+'"><span class="usru">분</span><input class="modq usrwhy" data-kid="'+u.id+'" data-k="r" maxlength="60" placeholder="추방 사유 (선택)" style="text-transform:none" value="'+admEsc(kv.r||'')+'"><button type="button" class="admbtn admred" data-a="usrkick" data-id="'+u.id+'">추방</button><button type="button" class="admbtn admred" data-a="usrperm" data-id="'+u.id+'">영구 추방</button>')+'</div>'
+          +(kl>0?((+r.kb||0)>=KPERM?'<div class="modl usrkicked"><b>영구 추방</b> · 해제 코드가 있어야 풀려요'+(r.kr?' · 사유 <b>'+admEsc(r.kr)+'</b>':'')+'<input class="admstep" type="password" autocomplete="off" data-kid="'+u.id+'" data-k="uc" value="'+admEsc(kv.uc||'')+'" placeholder="해제 코드"><button type="button" class="admbtn admheal" data-a="usrunkick" data-id="'+u.id+'">추방 해제</button></div>':'<div class="modl usrkicked">추방 중 · 남은 시간 <b>'+(kh?kh+'시간 ':'')+km+'분</b>'+(r.kr?' · 사유 <b>'+admEsc(r.kr)+'</b>':'')+'<input class="admstep" type="password" autocomplete="off" data-kid="'+u.id+'" data-k="uc" value="'+admEsc(kv.uc||'')+'" placeholder="해제 코드"><button type="button" class="admbtn admheal" data-a="usrunkick" data-id="'+u.id+'">추방 해제</button></div>'):'')})()
       +(open?'<div class="modwhy">'
         +(u.f.length?'<div class="admlbl">친구</div>'+u.f.map(id=>line(id)).join(''):'<div class="admnone">친구가 없습니다.</div>')
         +(u.i.length?'<div class="admlbl">받은 요청</div>'+u.i.map(id=>line(id)).join(''):'')
@@ -7287,7 +7294,8 @@ function usrRender(w){
         +'<div class="admsk" style="margin-top:0.6em"><button type="button" class="admbtn" data-a="usrfr" data-id="'+u.id+'">친구 정보</button><button type="button" class="admbtn" data-a="usrchat" data-id="'+u.id+'">게임 채팅 기록</button></div>'
         +usrFrHTML(u.id,U)+(usrChatData[u.id]?'<div class="modchat">'+usrChatData[u.id]+'</div>':'')+'</div>':'')+'</div>'}).join(''):'<div class="admnone">'+(q?'검색 결과가 없습니다.':'아직 등록된 유저가 없습니다.')+'</div>';
   w.querySelectorAll('.usrhist[data-id]').forEach(e=>{e.scrollTop=e.dataset.id in sk?sk[e.dataset.id]:e.scrollHeight});
-  w.querySelector('.usrlist').oninput=e=>{const i=e.target;if(i.dataset&&i.dataset.bid){i.value=i.value.replace(/[^0-9]/g,'').slice(0,8);(usrEd[i.dataset.bid]||(usrEd[i.dataset.bid]={})).bl=i.value;return}if(i.dataset&&i.dataset.rp){(usrEd[i.dataset.rp]||(usrEd[i.dataset.rp]={})).pw=i.value;return}if(i.dataset&&i.dataset.pid){i.value=i.value.replace(/[^0-9]/g,'').slice(0,5);(usrEd[i.dataset.pid]||(usrEd[i.dataset.pid]={}))[i.dataset.k]=i.value;return}if(i.dataset&&i.dataset.kid){if(i.dataset.k!=='r')i.value=i.value.replace(/[^0-9]/g,'').slice(0,4);(usrKick[i.dataset.kid]||(usrKick[i.dataset.kid]={}))[i.dataset.k]=i.value}};   // 입력 중인 값은 다시 그려도 남게
+  w.querySelector('.usrbl').oninput=e=>{const i=e.target;if(i.dataset&&i.dataset.kid&&i.dataset.k==='uc')(usrKick[i.dataset.kid]||(usrKick[i.dataset.kid]={})).uc=i.value};
+  w.querySelector('.usrlist').oninput=e=>{const i=e.target;if(i.dataset&&i.dataset.bid){i.value=i.value.replace(/[^0-9]/g,'').slice(0,8);(usrEd[i.dataset.bid]||(usrEd[i.dataset.bid]={})).bl=i.value;return}if(i.dataset&&i.dataset.rp){(usrEd[i.dataset.rp]||(usrEd[i.dataset.rp]={})).pw=i.value;return}if(i.dataset&&i.dataset.pid){i.value=i.value.replace(/[^0-9]/g,'').slice(0,5);(usrEd[i.dataset.pid]||(usrEd[i.dataset.pid]={}))[i.dataset.k]=i.value;return}if(i.dataset&&i.dataset.kid){if(i.dataset.k!=='r'&&i.dataset.k!=='uc')i.value=i.value.replace(/[^0-9]/g,'').slice(0,4);(usrKick[i.dataset.kid]||(usrKick[i.dataset.kid]={}))[i.dataset.k]=i.value}};   // 입력 중인 값은 다시 그려도 남게
   const P=pairs.filter(e=>match(U[e.a])||match(U[e.b])).sort((a,b)=>b.u-a.u);
   w.querySelector('.usrpairs').innerHTML=P.length?P.slice(0,80).map(e=>'<div class="admlog"><b class="usrn">'+admEsc(usrNm(U,e.a))+'</b> <span>'+e.a+'</span> ↔ <b class="usrn">'+admEsc(usrNm(U,e.b))+'</b> <span>'+e.b+'</span></div>').join('')+(P.length>80?'<div class="admnote">최근 80쌍만 표시 중 ('+P.length+'쌍)</div>':''):'<div class="admnone">친구 관계가 없습니다.</div>';
 }
@@ -7591,8 +7599,11 @@ function admAct(a,b){
   else if(a==='usrpe'){const id=b.dataset.id,row=b.closest('.usrper'),rc=id===PID?[PROF.w,PROF.l,PROF.d]:(FRX.rc[id]||[0,0,0]),g=(k,i)=>{const x=(row.querySelector('[data-k="'+k+'"]')||{}).value;return x===''||x==null?rc[i]|0:Math.max(0,parseInt(x,10)||0)};
     regPe(id,g('w',0),g('l',1),g('d',2));delete usrEd[id];b.textContent='적용됨';const w=document.querySelector('.adm');setTimeout(()=>{if(w)usrRender(w)},700)}
   else if(a==='klre'){const u=+b.dataset.u;if(u>Date.now()){b.disabled=true;regKick(b.dataset.id,u,b.dataset.r||'')}else netToast('이미 끝난 추방이에요')}
+  else if(a==='usrperm'){const id=b.dataset.id,w=document.querySelector('.adm');   // 영구 추방: 한 번 더 눌러야 함
+    if(!b._arm){b._arm=1;b.textContent='정말 영구? 한 번 더';setTimeout(()=>{if(b.isConnected){b._arm=0;b.textContent='영구 추방'}},3000);return}
+    const row=b.closest('.usrops'),why=((row&&row.querySelector('[data-k="r"]')||{}).value||'');regKick(id,0,why,true);delete usrKick[id];if(w)usrRender(w)}
   else if(a==='usrkick'||a==='usrunkick'){const id=b.dataset.id,w=document.querySelector('.adm');
-    if(a==='usrunkick'){regKick(id,0)}
+    if(a==='usrunkick'){const bx=b.closest('.usrkicked,.usrblr'),inp=bx&&bx.querySelector('[data-k="uc"]');regKick(id,0,'',false,inp?inp.value:'');if(inp){inp.value='';if(usrKick[id])usrKick[id].uc=''}}
     else{const row=b.closest('.usrops'),v=k=>Math.max(0,parseInt((row.querySelector('[data-k="'+k+'"]')||{}).value||'0',10)||0),min=v('h')*60+v('m');
       if(min<=0){b.textContent='시간을 넣어 주세요';setTimeout(()=>{if(b.isConnected)b.textContent='추방'},1400);return}
       const why=((row.querySelector('[data-k="r"]')||{}).value||'');regKick(id,Date.now()+min*60000,why);delete usrKick[id]}
@@ -8043,7 +8054,7 @@ function netHostWait(hp,sid,ctl){return new Promise(res=>{
     let ok=false;
     c.on('data',d=>{
       if(ok||!d||d.t!=='hello')return;
-      if(d.v!==NET_PROTO||NET.conn||sid!==NET.searchId||NET.state!=='search'){busy();return}
+      if(d.v!==NET_PROTO||NET.conn||sid!==NET.searchId||NET.state!=='search'||regKicked(d.pid)){busy();return}   // 추방 중인 아이디는 받지 않음
       ok=true;NET.conn=c;NET.host=true;NET.op=netCleanInfo(d);
       const gs=Math.random()<.5?'left':'right';NET.mySide=gs==='left'?'right':'left';NET.seed=(Math.random()*4294967296)|0;   // 1P·2P는 랜덤
       try{c.send(Object.assign({t:'welcome',v:NET_PROTO,side:gs,seed:NET.seed},netInfo()))}catch(_){}
@@ -8389,6 +8400,7 @@ var FIRST=(()=>{   // 이 폰이 처음 들어온 시각 (x=1이면 예전 유�
   try{localStorage.setItem('bftFirst',JSON.stringify({t,x}))}catch(e){}
   return {t,x}})();
 let PID=stGet('bftPid');if(!/^[A-Z2-9]{6}$/.test(PID||'')){PID='';const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';for(let i=0;i<6;i++)PID+=A[Math.floor(Math.random()*A.length)]}stSet('bftPid',PID,true);
+const KPERM=4102444800000;   // 영구 추방: 추방 끝나는 시각을 2100년으로 도장 찍음 (이 값 이상이면 영구 · 나중에 해제 도장이 와도 풀리지 않음)
 let PEN={w:0,cu:0,g:0,ub:0,u:0};try{const v=JSON.parse(stGet('bftPen')||'null');if(v&&typeof v==='object')PEN=Object.assign(PEN,v)}catch(e){}
 let PEN_LOG=[];try{PEN_LOG=JSON.parse(localStorage.getItem('bftPenLog')||'[]')||[]}catch(e){}
 let MY_CHAT=[];try{MY_CHAT=JSON.parse(localStorage.getItem('bftMyChat')||'[]')||[]}catch(e){}
@@ -8412,22 +8424,28 @@ const regChg=new Set();let regT=0;
 function regSave(){const ks=Object.keys(REG);if(ks.length>300){ks.sort((a,b)=>regKeep(REG[a])-regKeep(REG[b])).slice(0,ks.length-300).forEach(k=>delete REG[k])}
   const old=Date.now()-14*864e5;for(const k in REG){const e=REG[k];if((e.u||0)<old&&(e.wu||0)<old&&!((e.cu||0)>Date.now()||(e.g|0)>0||(e.kb||0)>Date.now()||(e.wb|0)!==0))delete REG[k]}
   try{localStorage.setItem('bftReg',JSON.stringify(REG))}catch(e){}}
-function regSelf(){return {n:NET.me.name||'?',w:PEN.w,cu:PEN.cu,g:PEN.g,log:PEN_LOG.slice(-10),u:PEN.u,ub:PEN.ub,ua:PEN.ua,bs:PEN.bs||undefined,kb:+PEN.kb||0,ku:+PEN.ku||0,kr:String(PEN.kr||''),ks:PEN.ks||undefined,wb:PEN.wb|0,wu:+PEN.wu||0,ws:PEN.ws||undefined,pe:PEN.pe||null,pu:+PEN.pu||0,ps:PEN.ps||undefined}}
+function regSelf(){return {n:NET.me.name||'?',w:PEN.w,cu:PEN.cu,g:PEN.g,log:PEN_LOG.slice(-10),u:PEN.u,ub:PEN.ub,ua:PEN.ua,bs:PEN.bs||undefined,kb:+PEN.kb||0,ku:+PEN.ku||0,kr:String(PEN.kr||''),ks:PEN.ks||undefined,pls:PEN.pls||undefined,wb:PEN.wb|0,wu:+PEN.wu||0,ws:PEN.ws||undefined,pe:PEN.pe||null,pu:+PEN.pu||0,ps:PEN.ps||undefined}}
 function regClean(e,id){const r=regClean0(e),ok=(a,s)=>typeof s==='string'&&sgOk(a,s);   // 관리자가 정하는 칸은 관리자 도장이 맞을 때만 남김 (없거나 가짜면 0)
-  if(r.ku&&ok(['k',id,r.kb,r.ku,r.kr],e.ks))r.ks=e.ks;else{r.kb=0;r.ku=0;r.kr=''}
+  if(r.ku&&ok(['k',id,r.kb,r.ku,r.kr],e.ks)){r.ks=e.ks;if(typeof e.pls==='string'&&sgOkU(['pl',id,r.ku],e.pls))r.pls=e.pls}else{r.kb=0;r.ku=0;r.kr=''}
   if(r.ub&&ok(['b',id,r.ub,r.ua||''],e.bs))r.bs=e.bs;else{r.ub=0;r.ua=undefined}
   if(r.wu&&ok(['w',id,r.wb,r.wu],e.ws))r.ws=e.ws;else{r.wb=0;r.wu=0}
   if(r.pu&&r.pe&&ok(['p',id,r.pe[0]|0,r.pe[1]|0,r.pe[2]|0,r.pu],e.ps))r.ps=e.ps;else{r.pe=null;r.pu=0}
   return r}
 function regClean0(e){return {n:String(e.n||'?').slice(0,NMX),w:e.w|0,cu:+e.cu||0,g:e.g|0,log:Array.isArray(e.log)?e.log.slice(-10).map(x=>({t:+x.t||0,m:String(x.m||'').slice(0,30),r:String(x.r||'').slice(0,12)})):[],u:+e.u||0,ub:+e.ub||0,ua:e.ua==='reset'?'reset':(e.ua?'unpen':undefined),kb:+e.kb||0,ku:+e.ku||0,kr:String(e.kr||'').slice(0,60),wb:Math.max(-3,Math.min(3,e.wb|0)),wu:+e.wu||0,pe:Array.isArray(e.pe)?e.pe.slice(0,3).map(x=>Math.max(0,Math.min(99999,x|0))):null,pu:+e.pu||0}}
-function regMix(o,e){                              // 경고 기록은 더 나중 것, 추방·패널티 해제 표시는 각각 더 나중에 정한 것
+const kTake=(id,cur,cand)=>{                      // 추방 칸: cand 가 cur 를 덮어써도 되나 (더 나중에 정한 것만 · 걸려 있는 추방을 줄이거나 풀려면 해제 코드로 찍은 도장이 있어야 함)
+  const cu=+cur.ku||0,nu=+cand.ku||0,ck=+cur.kb||0,nk=+cand.kb||0;
+  if(nu<=cu)return false;
+  if(ck>Date.now()&&nk<ck)return typeof cand.pls==='string'&&sgOkU(['pl',id,nu],cand.pls);
+  return true};
+function regMix(o,e,id){                              // 경고 기록은 더 나중 것, 추방·패널티 해제 표시는 각각 더 나중에 정한 것
   if(!o)return e;if(!e)return o;
-  const base=(+e.u||0)>(+o.u||0)?e:o,k=(+e.ku||0)>(+o.ku||0)?e:o,b=(+e.ub||0)>(+o.ub||0)?e:o,W=(+e.wu||0)>(+o.wu||0)?e:o,Q=(+e.pu||0)>(+o.pu||0)?e:o;
+  const base=(+e.u||0)>(+o.u||0)?e:o,k=kTake(id,o,e)?e:o,b=(+e.ub||0)>(+o.ub||0)?e:o,W=(+e.wu||0)>(+o.wu||0)?e:o,Q=(+e.pu||0)>(+o.pu||0)?e:o;
   if(base===k&&base===b&&base===W&&base===Q)return base;
-  return Object.assign({},base,{kb:+k.kb||0,ku:+k.ku||0,kr:String(k.kr||''),ks:k.ks||undefined,ub:+b.ub||0,ua:b.ua,bs:b.bs||undefined,wb:W.wb|0,wu:+W.wu||0,ws:W.ws||undefined,pe:Q.pe||null,pu:+Q.pu||0,ps:Q.ps||undefined})}
+  return Object.assign({},base,{kb:+k.kb||0,ku:+k.ku||0,kr:String(k.kr||''),ks:k.ks||undefined,pls:k.pls||undefined,ub:+b.ub||0,ua:b.ua,bs:b.bs||undefined,wb:W.wb|0,wu:+W.wu||0,ws:W.ws||undefined,pe:Q.pe||null,pu:+Q.pu||0,ps:Q.ps||undefined})}
+const regKicked=pid=>{const e=/^[A-Z2-9]{6}$/.test(pid||'')&&REG[pid];return !!e&&(+e.kb||0)>Date.now()};   // 추방 중인 아이디 (도장이 맞는 기록만 REG에 남음)
 const regKeep=e=>(+e.kb||0)>Date.now()||(e.wb|0)!==0?9e15:(+e.u||0);   // 개수 제한으로 지울 때 추방 중인 사람은 남김
 {let ch=false;const ok=(a,s)=>typeof s==='string'&&sgOk(a,s);   // 처음 켤 때: 관리자 도장이 없는 관리자 설정(도장 생기기 전 것·가짜)은 지움
-  const kOk=(+PEN.ku||0)>0&&ok(['k',PID,+PEN.kb||0,+PEN.ku,String(PEN.kr||'').slice(0,60)],PEN.ks);if(!kOk&&(PEN.ku||PEN.kb||PEN.kr||PEN.ks)){PEN.kb=0;PEN.ku=0;PEN.kr='';delete PEN.ks;ch=true}
+  const kOk=(+PEN.ku||0)>0&&ok(['k',PID,+PEN.kb||0,+PEN.ku,String(PEN.kr||'').slice(0,60)],PEN.ks);if(!kOk&&(PEN.ku||PEN.kb||PEN.kr||PEN.ks)){PEN.kb=0;PEN.ku=0;PEN.kr='';delete PEN.ks;delete PEN.pls;ch=true}
   const bOk=(+PEN.ub||0)>0&&ok(['b',PID,+PEN.ub,PEN.ua==='reset'?'reset':(PEN.ua?'unpen':'')],PEN.bs);if(!bOk&&(PEN.ub||PEN.ua||PEN.bs)){PEN.ub=0;delete PEN.ua;delete PEN.bs;ch=true}
   const wOk=(+PEN.wu||0)>0&&ok(['w',PID,Math.max(-3,Math.min(3,PEN.wb|0)),+PEN.wu],PEN.ws);if(!wOk&&(PEN.wu||PEN.wb||PEN.ws)){PEN.wb=0;PEN.wu=0;delete PEN.ws;ch=true}
   const pOk=(+PEN.pu||0)>0&&Array.isArray(PEN.pe)&&ok(['p',PID,PEN.pe[0]|0,PEN.pe[1]|0,PEN.pe[2]|0,+PEN.pu],PEN.ps);if(!pOk&&(PEN.pu||PEN.pe||PEN.ps)){PEN.pe=null;PEN.pu=0;delete PEN.ps;ch=true}
@@ -8438,12 +8456,12 @@ function regMerge(map,from){
   let ch=false;if(!map||typeof map!=='object')return false;
   for(const id in map){if(!/^[A-Z2-9]{6}$/.test(id))continue;const e0=map[id];if(!e0||typeof e0!=='object')continue;const e=regClean(e0,id);   // 관리자 칸은 도장이 맞는 것만 남음
     if(id===PID){
-      if(e.ku>(+PEN.ku||0)){PEN.ku=e.ku;PEN.kb=e.kb;PEN.kr=e.kr;PEN.ks=e.ks;penSave();if(PEN.w>0||REG[PID])regPublish();kickCheck()}   // 관리자가 정한 추방
+      if(kTake(PID,{kb:PEN.kb,ku:PEN.ku},e)){PEN.ku=e.ku;PEN.kb=e.kb;PEN.kr=e.kr;PEN.ks=e.ks;PEN.pls=e.pls;penSave();if(PEN.w>0||REG[PID])regPublish();kickCheck()}   // 관리자가 정한 추방
       if(e.wu>(+PEN.wu||0)){PEN.wu=e.wu;PEN.wb=e.wb;PEN.ws=e.ws;penSave()}   // 관리자가 정한 승률 보정 (표시 안 함)
       if(e.pu>(+PEN.pu||0)&&Array.isArray(e.pe)){PEN.pu=e.pu;PEN.pe=e.pe.slice(0,3).map(x=>Math.max(0,x|0));PEN.ps=e.ps;penSave();PROF.w=PEN.pe[0]|0;PROF.l=PEN.pe[1]|0;PROF.d=PEN.pe[2]|0;profSave();try{if(prOpen())prRender()}catch(_){}cldSoon(1500)}   // 관리자가 고친 전적
       if(e.ub>(PEN.ub||0)){PEN.ub=e.ub;PEN.ua=e.ua;PEN.bs=e.bs;if(e.ua==='reset'){PEN.w=0;PEN_LOG=[]}else{PEN.cu=0;PEN.g=0}PEN.u=Date.now();penSave();regPublish();try{netToast(e.ua==='reset'?'관리자가 경고를 초기화했어요':'관리자가 채팅 금지를 풀었어요')}catch(_){}}
       continue}
-    const o=REG[id],m=regMix(o,e);if(m!==o){REG[id]=m;regChg.add(id);ch=true}}
+    const o=REG[id],m=regMix(o,e,id);if(m!==o){REG[id]=m;regChg.add(id);ch=true}}
   if(ch){regSave();regFlush()}return ch;
 }
 function regFlush(){clearTimeout(regT);regT=setTimeout(()=>{if(!regChg.size)return;const o={};for(const id of regChg)if(REG[id])o[id]=REG[id];regChg.clear();
@@ -8462,12 +8480,16 @@ function regPe(id,w,l,d){                           // 어드민: 전적 고치�
     const e=REG[id]||{n:(FRX.n[id]&&FRX.n[id].n)||'?',w:0,cu:0,g:0,log:[],u:now,ub:0};REG[id]=Object.assign({},e,{pe,pu:now,ps});regChg.add(id);regSave();regFlush();cldSoon(1500);usrReRender()})}
 const wbOf=pid=>pid===PID?(PEN.wb|0):((REG[pid]&&REG[pid].wb)|0);
 const WB_MUL={'-3':1.7,'-2':1.4,'-1':1.18,'0':1,'1':0.85,'2':0.7,'3':0.55};   // 받는 피해 배수
-function regKick(id,until,why){                     // 어드민: 그 아이디를 until까지 추방 (0이면 해제) · why: 사유. 접속 중이면 바로, 아니면 다음 접속 때 적용 (관리자 도장)
-  if(!/^[A-Z2-9]{6}$/.test(id)||id===PID)return;const now=Date.now(),kb=until>now?Math.floor(until):0,kr=kb?String(why||'').replace(/\s+/g,' ').trim().slice(0,60):'';
-  sgDo(['k',id,kb,now,kr],ks=>{
+function regKick(id,until,why,perm,code){                     // 어드민: 그 아이디를 until까지 추방 (0이면 해제) · why: 사유. 접속 중이면 바로, 아니면 다음 접속 때 적용 (관리자 도장)
+  if(!/^[A-Z2-9]{6}$/.test(id)||id===PID)return;
+  const now=Date.now(),kb=perm?KPERM:(until>now?Math.floor(until):0),kr=kb?String(why||'').replace(/\s+/g,' ').trim().slice(0,60):'',cur=REG[id],need=!!cur&&(+cur.kb||0)>now&&kb<(+cur.kb||0);   // 걸린 추방을 줄이거나 풀려면 해제 코드가 있어야 함 (영구 추방도 같음)
+  if(need&&!String(code||'').trim()){try{netToast('해제 코드를 넣어 주세요')}catch(_){}return}
+  const go=pls=>sgDo(['k',id,kb,now,kr],ks=>{
     const e=REG[id]||{n:(FRX.n[id]&&FRX.n[id].n)||'?',w:0,cu:0,g:0,log:[],u:now,ub:0};
-    REG[id]=Object.assign({},e,{kb,ku:now,kr,ks});regChg.add(id);regSave();regFlush();cldSoon(1500);
-    kickLogAdd({id,n:String(REG[id].n||'?').slice(0,NMX),t:now,u:kb,r:kr});usrReRender()})}
+    REG[id]=Object.assign({},e,{kb,ku:now,kr,ks,pls:pls||undefined});regChg.add(id);regSave();regFlush();cldSoon(1500);
+    kickLogAdd({id,n:String(REG[id].n||'?').slice(0,NMX),t:now,u:kb,r:kr});usrReRender()});
+  if(!need){go('');return}
+  SG.signU(code,sgMsg('pl',id,now)).then(p=>{if(p)go(p);else try{netToast('해제 코드가 맞지 않아요')}catch(_){}})}
 /* 어드민 폰에만 남는 추방·해제 기록 (블랙리스트 탭에서 검색) */
 var KLOG=[];try{const v=JSON.parse(localStorage.getItem('bftKickLog')||'[]');if(Array.isArray(v))KLOG=v.filter(x=>x&&/^[A-Z2-9]{6}$/.test(x.id)).slice(-500)}catch(e){}
 function kickLogAdd(x){KLOG.push(x);if(KLOG.length>500)KLOG.splice(0,KLOG.length-500);try{localStorage.setItem('bftKickLog',JSON.stringify(KLOG))}catch(e){}}
@@ -8480,7 +8502,9 @@ function kickCheck(){                              // 추방 중이면 화면 �
     try{if(NET.spec)specLeave();else if(NET.room)roomClose();else if(NET.match)netLeave();else if(NET.state==='search')netCancel()}catch(_){}
     try{frHide();prHide();roomHide()}catch(_){}}
   const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),sc=Math.ceil(left%60000/1000);
-  el.querySelector('.kickt').textContent='남은 시간 '+(h?h+'시간 '+m+'분':(m?m+'분 '+sc+'초':sc+'초'));
+  const perm=(+PEN.kb||0)>=KPERM;
+  el.querySelector('.kickt').textContent=perm?'영구 추방 · 다시 이용할 수 없어요':'남은 시간 '+(h?h+'시간 '+m+'분':(m?m+'분 '+sc+'초':sc+'초'));
+  {const tt=el.querySelector('.iatt'),sm=el.querySelector('.iasm');if(tt)tt.textContent=perm?'영구 추방됐어요':'관리자에게 추방됐어요';if(sm)sm.hidden=perm}
   {const r=el.querySelector('.kickr'),t=PEN.kr?'사유: '+PEN.kr:'';if(r.textContent!==t)r.textContent=t;r.hidden=!t}
 }
 setInterval(kickCheck,1000);
@@ -8600,7 +8624,7 @@ function cldMergeInto(d){                             // 내 폰 → 저장소 (
   const before=JSON.stringify(d);let ch=false;
   if(!d.reg||typeof d.reg!=='object'||Array.isArray(d.reg)){d.reg={};ch=true}
   const mine=Object.assign({},REG);if(cldNeed())mine[PID]=regSelf();
-  for(const id in mine){const o=d.reg[id],oc=o&&typeof o==='object'&&/^[A-Z2-9]{6}$/.test(id)?regClean(o,id):null,m=regMix(oc,mine[id]);if(m!==oc){d.reg[id]=m;ch=true}}   // 저장소 쪽 관리자 칸도 도장을 확인하고 섞음
+  for(const id in mine){const o=d.reg[id],oc=o&&typeof o==='object'&&/^[A-Z2-9]{6}$/.test(id)?regClean(o,id):null,m=regMix(oc,mine[id],id);if(m!==oc){d.reg[id]=m;ch=true}}   // 저장소 쪽 관리자 칸도 도장을 확인하고 섞음
   {const ks=Object.keys(d.reg);if(ks.length>150){ks.sort((a,b)=>regKeep(d.reg[a])-regKeep(d.reg[b])).slice(0,ks.length-150).forEach(k=>delete d.reg[k]);ch=true}}
   if(!d.ccu||typeof d.ccu!=='object'||Array.isArray(d.ccu)){d.ccu={};ch=true}
   {const lim=ccuDay(Date.now()-7*864e5),days=new Set([...Object.keys(PRES_DAYS),...Object.keys(PRES_UV),...Object.keys(UVN)]);
@@ -10156,7 +10180,7 @@ function roomIncoming(c){
     if(d.v!==NET_PROTO)return no('ver');
     if(R.party)return partyIncoming(c,d,no);
     if(R.mp)return mroomIncoming(c,d,no);
-    if(R.op||R.lk1||NET.match)return no('full');
+    if(R.op||R.lk1||NET.match||regKicked(d.pid))return no('full');
     if(roomPwBad(R,d))return no('pw');
     const info=netCleanInfo(d);info.ch=d.ch&&netHalf(d.ch)?chNm(d.ch):null;R.op=info;NET.conn=c;NET.host=true;
     c.on('data',netData);c.on('close',()=>{if(NET.conn===c)netClosed()});
@@ -10320,7 +10344,7 @@ function roomAct(a,b){
 function partySend(o){const R=NET.room;try{if(R&&R.party&&R.pc&&R.pc.open)R.pc.send(o)}catch(_){}}
 const sleepMs=t=>new Promise(r=>setTimeout(r,t));
 function partyIncoming(c,d,no){const R=NET.room;
-  if(R.pm||R.lk1||NET.match||NET.state==='search')return no('full');
+  if(R.pm||R.lk1||NET.match||NET.state==='search'||regKicked(d.pid))return no('full');
   if(roomPwBad(R,d))return no('pw');
   const info=netCleanInfo(d);info.ch=d.ch&&netHalf(d.ch)?chNm(d.ch):null;R.pm=info;R.pc=c;c._seat=1;
   c.on('data',x=>{if(NET.room===R&&R.pc===c)partyData(x)});c.on('close',()=>{if(NET.room===R&&R.pc===c)partyGone()});c.on('error',()=>{});
@@ -10575,7 +10599,7 @@ function mpHostWait(hp,sid,md,ctl){return new Promise(res=>{
     if(done||!alive()){busy();return}
     let ok=false;
     c.on('data',d=>{if(ok||!d||d.t!=='hello')return;
-      if(d.v!==NET_PROTO||d.m!==md||done||!alive()){busy();return}
+      if(d.v!==NET_PROTO||d.m!==md||done||!alive()||regKicked(d.pid)){busy();return}
       const info=netCleanInfo(d),res2=md==='2v2'&&info.pid&&RV[info.pid]&&FRID.test(d.pf||'');
       if(res2)delete RV[info.pid];
       else if(FRID.test(d.pf||'')){busy();return}   // 파티원인데 파티장이 없는 자리면 받지 않음
@@ -10668,7 +10692,7 @@ const mroomTeams=R=>R.mode!=='2v2'||(R.mem.slice(0,2).some(Boolean)&&R.mem.slice
 const mroomMin=R=>R.mode==='2v2'?3:MP_MIN[R.mode];
 function mroomReady(R){const L=R.mem.filter(Boolean);return L.length>=mroomMin(R)&&mroomTeams(R)&&L.every(s=>s.ch)&&L.every(s=>s.h||s.rdy)&&!L.some(s=>s.inm)}   // 방장 빼고 모두 준비완료
 function mroomIncoming(c,d,no){
-  const R=NET.room,i=mroomFree(R);if(i<0||NET.match)return no('full');
+  const R=NET.room,i=mroomFree(R);if(i<0||NET.match||regKicked(d.pid))return no('full');
   if(roomPwBad(R,d))return no('pw');
   const info=netCleanInfo(d);info.ch=d.ch&&netHalf(d.ch)?chNm(d.ch):null;
   R.mem[i]=Object.assign(info,{c,h:0,inm:0});c._seat=i;c._info=info;R.conns.push(c);
@@ -11164,7 +11188,7 @@ function wcAdd(x,quiet){x=wcClean(x);if(!x||WC.L.some(y=>y.i===x.i))return false
 function wcMerge(L){if(!Array.isArray(L))return;let ch=false;for(const x of L.slice(-30))ch=wcAdd(x,true)||ch;if(ch)wcUI()}
 function wcHub(c,d){                                // 모임 자리: 받은 채팅에 시각을 붙여 모두에게
   if(d.t==='wch'){wcMerge(d.L);return}
-  const from=c?c._pid:PID;if(!from||typeof d.m!=='string')return;
+  const from=c?c._pid:PID;if(!from||typeof d.m!=='string'||(c&&regKicked(from)))return;   // 추방 중인 아이디의 전체 채팅은 받지 않음
   const x=wcClean({i:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),k:'u',p:from,n:d.n,dev:d.dev,ds:d.ds,tst:d.tst,a:d.a,m:d.m});if(!x)return;
   wcAdd(x);for(const y of PRES.conns){try{if(y.open)y.send({t:'wc',x})}catch(_){}}}
 function wcGot(d){if(d.t==='wc')wcAdd(d.x);else if(d.t==='wch')wcMerge(d.L)}
