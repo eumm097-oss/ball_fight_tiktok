@@ -443,6 +443,19 @@ em.usrst{margin-left:auto;font-style:normal;font-weight:800;font-size:0.85em;col
 .prcan{text-align:center;margin-top:6px}.prnrow{margin-top:12px}.prmsg{margin-top:6px;min-height:0}.prmsg:empty{display:none}
 .prsub{text-align:center;font-size:12.5px;color:#888;margin-top:8px}.prsub b{color:#555;font-weight:800}
 .prbox .frme{margin-top:4px}
+/* 꾸미기: 빠른 채팅 모양 */
+.czn{font-size:12px;font-weight:700;color:#888;margin-left:4px}.czhint{font-size:11.5px;color:#888;margin:-2px 2px 6px;line-height:1.35}
+.czgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:7px;border:2px dashed #cfd3d6;background:#fafafa;min-height:44px;margin-bottom:6px;transition:border-color .12s,background .12s}.czgrid .rnone{grid-column:1/-1;text-align:center;padding:6px 0}
+.czgrid.czover{border-color:var(--ink);background:#f0f4ff}.czpool.czover{border-color:#e03131;background:#fff1f1}
+.czc{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;height:34px;padding:0 16px 0 4px;border:2px solid var(--ink);background:#fff;color:#111;font:700 12.5px/1 "Noto Sans KR",sans-serif;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;white-space:nowrap}
+.czc span{overflow:hidden;text-overflow:ellipsis}.czc[data-from="p"]{padding:0 4px}
+.czx{position:absolute;top:0;right:0;width:17px;height:100%;border:0;border-left:1px solid #ddd;background:#f4f4f4;color:#777;font-size:10px;line-height:1;padding:0;cursor:pointer}.czx:active{background:#e03131;color:#fff}
+.czc.czdim{opacity:.3}.czc.czins{box-shadow:-4px 0 0 0 #1d5cff}.czc.czins2{box-shadow:4px 0 0 0 #1d5cff}
+.czc.czghost{position:fixed;z-index:99999;pointer-events:none;opacity:.92;box-shadow:0 6px 16px rgba(0,0,0,.28);transform:scale(1.06);cursor:grabbing;padding:0 4px}
+.czc.lock{flex-direction:column;gap:2px;height:40px;padding:0 4px;color:#9a9a9a;border-color:#bdbdbd;background:#f1f1f1;cursor:pointer;touch-action:auto}.czc.lock small{display:inline-flex;align-items:center;gap:2px;font-size:11px;color:#555}
+.czempty{height:34px;border:2px dashed #cfd3d6;background:#fff;opacity:.85}.czempty.czins{border-color:#1d5cff;background:#eef3ff;box-shadow:none}
+.czfoot{text-align:center;margin:6px 0 10px}
+
 .prgrid{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink)}.prgrid>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0}.prgrid>div+div{border-left:2px solid var(--ink)}.prgrid b{font-size:20px;font-weight:800}.prgrid span{font-size:12px;color:#666}
 .prsm{font-size:12px;color:#888;margin-top:5px}
 .prrow{display:flex;align-items:center;gap:8px;width:100%;padding:9px 2px;border:0;border-bottom:1px solid #ddd;background:none;color:#111;text-align:left;font-size:15px}.prrow b{flex:1;min-width:0;font-weight:800;word-break:break-all}.prrow span{flex:none;font-size:13px;color:#666}.prrow i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--cc);border:1.5px solid var(--ink)}
@@ -793,7 +806,7 @@ body.in-net .netrow{display:flex}
 .chq{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .chatmenu button{height:34px;border:2px solid var(--ink);border-radius:0;background:#fff;color:#111;font:700 14px/1 "Noto Sans KR",sans-serif;cursor:pointer;padding:0 4px}
 .chatmenu button:active{background:#111;color:#fff}
-.chq button{height:28px;font-size:12.5px}.chatmenu .ccbtn{height:30px;font-size:13px;color:#1d5cff}.chatmenu .ccbtn[hidden],.ccrow[hidden]{display:none}
+.chq button{height:28px;font-size:12.5px}.chq.qs{grid-template-columns:repeat(var(--n,3),1fr)}.chq.qm{grid-template-columns:repeat(4,1fr);gap:4px}.chq.qm button{font-size:11.5px;padding:0 2px;letter-spacing:-.3px}.chatmenu .ccbtn{height:30px;font-size:13px;color:#1d5cff}.chatmenu .ccbtn[hidden],.ccrow[hidden]{display:none}
 .ccrow{grid-column:1/-1;display:flex;gap:6px}.ccin{flex:1;min-width:0;height:34px;border:2px solid var(--ink);border-radius:0;padding:0 8px;font:500 16px/1 "Noto Sans KR",sans-serif;color:#111;background:#fff;outline:none;-webkit-user-select:text;user-select:text}.chatmenu .ccsend{flex:none;padding:0 10px;background:#111;color:#fff}
 .p1,.p2{position:relative}
 .nick{display:none;font:700 13px/1.15 "Noto Sans KR",sans-serif;color:#111;margin-bottom:3px;min-height:15px}
@@ -4547,6 +4560,20 @@ function sgCred(){                                  // 관리자 확인증 (모�
   if(!sgHave())return '';if(SG.cred&&SG.credPid===PID)return SG.cred;
   if(!SG.credP)SG.credP=SG.sign(sgMsg('c',PID)).then(s=>{SG.cred=s;SG.credPid=PID;SG.credP=null});return ''}
 const sgCredOk=(ac,pid)=>/^[A-Z2-9]{6}$/.test(pid||'')&&sgOk(['c',pid],ac);
+/* 제작자 표시 확인: 제작자 폰만 (아이디·이름)에 도장을 찍을 수 있음 → 받은 폰은 도장이 맞을 때만 '제작자'로 보여 줌 (dev:true 라고만 보낸 것은 믿지 않음) */
+const DVOK=new Set(),DVS={k:'',s:'',p:null,pk:''};
+function dvSig(){const nm=NET.me.name;if(!NET.me.dev||!nm||!sgHave())return '';const k=PID+'|'+nm;   // 내 제작자 도장 (이름이 바뀌면 새로 찍음 · 아직 없으면 찍기 시작하고 '' 돌려줌)
+  if(DVS.k===k)return DVS.s;
+  if(!DVS.p||DVS.pk!==k){DVS.pk=k;DVS.p=SG.sign(sgMsg('dv',PID,nm)).then(s=>{if(s){DVS.k=k;DVS.s=s}DVS.p=null}).catch(()=>{DVS.p=null})}
+  return ''}
+const dvOk=(pid,name,ds)=>{if(!/^[A-Z2-9]{6}$/.test(pid||'')||typeof ds!=='string'||ds.length!==86)return false;const nm=String(name||'');
+  if(!sgOk(['dv',pid,nm],ds))return false;DVOK.add(pid+'|'+nm);return true};
+function dvShown(x){                                // 이 사람 이름 옆에 '제작자'를 붙여도 되는지
+  if(!x)return false;const nm=String(x.name!=null?x.name:(x.n||'')),pid=x.pid||x.p||'';
+  if(NET.me.dev&&sgHave()&&(x===NET.me||(pid?pid===PID:nm===NET.me.name)))return true;   // 내 화면의 내 것
+  if(typeof x.ds==='string'&&x.ds&&dvOk(pid,nm,x.ds))return true;
+  return !!pid&&DVOK.has(pid+'|'+nm)}   // 도장이 안 붙은 기록은 같은 (아이디·이름)의 도장을 본 적 있을 때만 · 아이디가 없는 기록은 인정 안 함
+setInterval(()=>{try{dvSig()}catch(_){}},3000);
 /* ---------- 보스전 랭킹 · 칭호 ---------- */
 var BOSSDB={r:[],c:{}},BOSSREC=null;
 const BOSS_MAX=2000;                                      // 저장하고 보여 주는 스피드런 기록 최대 개수 (사실상 제한 없음)
@@ -6349,7 +6376,7 @@ renderGuide();
 const PATCH_VERSION='4.13.76';
 /* 줄 안의 색 표시: {+...} 좋아진 수치(초록) · {-...} 나빠진 수치(빨강) · {~...} 조정이면 중요한 부분(노랑) */
 const PATCH_NOTES=[
-  {ver:'4.13.76',date:'2026-11-29',chars:[{who:'숏타민',tag:'buff',lines:['새 스킬 뽕삼뽕삼빠따빠따 {+추가}']},{who:'숏타민',tag:'nerf',lines:['뽕삼뽕삼빠따빠따 지속시간 {-7초 → 6초}','뽕삼뽕삼빠따빠따 중 각목 데미지 {-24 → 20}']}],fx:[],sys:[]},
+  {ver:'4.13.65',date:'2026-11-29',chars:[{who:'숏타민',tag:'buff',lines:['새 스킬 뽕삼뽕삼빠따빠따 {+추가}']},{who:'숏타민',tag:'nerf',lines:['뽕삼뽕삼빠따빠따 지속시간 {-7초 → 6초}','뽕삼뽕삼빠따빠따 중 각목 데미지 {-24 → 20}']}],fx:[],sys:[]},
   {ver:'4.13.64',date:'2026-11-26',chars:[],fx:[],sys:['앱 · 다른 브라우저에서 이미 받은 출석 · 일일 무료 볼을 또 받을 수 있던 오류 수정']},
   {ver:'4.13.63',date:'2026-11-26',chars:[],fx:[],sys:['샌드백 딜량이 잘못 기록되던 오류 수정']},
   {ver:'4.13.62',date:'2026-11-26',chars:[],fx:[],sys:['이벤트 샌드백 추가']},
@@ -7798,7 +7825,12 @@ const MP_ALL=['left','right','left2','right2'];
 let NET_MODE='1v1';try{const v=localStorage.getItem('bftNetMode');if(MP_MAX[v])NET_MODE=v}catch(e){}
 let NET_MULTI=false,NET_MODES=[NET_MODE];try{NET_MULTI=localStorage.getItem('bftNetMulti')==='1';const v=JSON.parse(localStorage.getItem('bftNetModes')||'null');if(Array.isArray(v)){const L=v.filter(x=>MP_MAX[x]);if(L.length)NET_MODES=L}}catch(e){}
 if(!NET_MULTI)NET_MODES=[NET_MODE];
-const NET_CHAT=['안녕하세요!','줴줴이야','아니','나이스!','엄.','예?'];
+const NET_CHAT_BASE=['안녕하세요!','줴줴이야','아니','나이스!','엄.','예?'];   // 처음부터 쓰는 빠른 채팅
+const QC_SHOP=[['gg','GG',100],['yoi','요이',100],['gd','굿!',100],['kk','ㅋㅋㅋ',100],['one','한 판 더!',100],['ah','아깝다!',100],['wow','헐',100],['thx','감사합니다',100]];   // 상점에서 사는 빠른 채팅: [열쇠, 문구, 값] · 순서를 바꾸면 번호가 달라져 상대 화면에서 다른 말이 나오니 새 것은 맨 뒤에만 추가
+const qcOf=k=>QC_SHOP.find(x=>x[0]===k);
+const QC_ALL=NET_CHAT_BASE.map((t,i)=>['b'+i,t,0]).concat(QC_SHOP);   // 빠른 채팅 전부: [열쇠, 문구, 값] · 순서 = 보내는 번호
+const qcIdx=k=>QC_ALL.findIndex(x=>x[0]===k),QC_MAX=15;   // QC_MAX: 빠른 채팅 창에 넣을 수 있는 최대 개수
+const NET_CHAT=NET_CHAT_BASE.concat(QC_SHOP.map(x=>x[1]));   // 보내는 번호: 0~5 기본 · 6부터 상점 채팅 (받는 쪽은 번호로 문구를 찾음)
 function chNm(n){return n==='슬계'?'슬라임계':n}   // 예전 이름 → 지금 이름 (슬계 → 슬라임계)
 try{NET.me.name=localStorage.getItem('bftNick')||'';NET.me.dev=localStorage.getItem('bftDev')==='1'&&sgHave();NET.me.tst=!NET.me.dev&&localStorage.getItem('bftTst')==='1';NET.pick=chNm(localStorage.getItem('bftPick')||'')||null}catch(e){}
 const netEsc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
@@ -7809,7 +7841,7 @@ const netCol=n=>{const h=netHalf(n);if(!h)return '#5f6467';return NET_COL[h.data
 const netSlot=i=>'bftball-'+NET_PROTO+'-q'+i;
 const netOpp=()=>NET.mySide==='left'?'right':'left';
 function netSend(o){try{if(NET.conn&&NET.conn.open)NET.conn.send(o)}catch(e){}}
-const roleOf=x=>x&&x.dev?'d':(x&&x.tst?'t':'');   // 제작자 'd' · 테스터 't'
+const roleOf=x=>x&&x.dev&&dvShown(x)?'d':(x&&x.tst?'t':'');   // 제작자 'd' · 테스터 't'
 const rtag=r=>r===true||r==='d'?'<span class="devtxt">제작자</span>':(r==='t'?'<span class="devtxt">테스터</span>':'');
 function netWho(info,cls,me){const chip=me?'<i class="nme">나</i>':'',cs=csFor(info)||{};return '<span class="nwho'+(cls?' '+cls:'')+'"><span class="nwl">'+(me==='r'?chip:'')+'<span class="nwn">'+csSpan(netEsc(info.name),cs.c)+'</span>'+rtag(roleOf(info))+(info.tl&&cs.t?'<span class="'+ttcl(cs.t)+'">'+netEsc(cs.t)+'</span>':'')+(me&&me!=='r'?chip:'')+'</span>'+'</span>'}
 
@@ -7985,8 +8017,9 @@ function netPeer(id){return new Promise((res,rej)=>{
   p.on('open',()=>{if(done)return;done=true;bgC(to);res(p)});
   p.on('error',e=>{if(done)return;done=true;bgC(to);netKill(p);rej(e||{})});
 })}
-const netInfo=()=>({name:NET.me.name,dev:!!NET.me.dev,tst:!NET.me.dev&&!!NET.me.tst,ch:NET.myCh,pid:PID});
-function netCleanInfo(d){let n=String(d&&d.name||'').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ !?.~()]/g,'').replace(/\s+/g,' ').trim();if(!/[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/.test(n)||modCheck(n).bad)n='';return {pid:/^[A-Z2-9]{6}$/.test(d&&d.pid)?d.pid:'',name:[...(n||'???')].slice(0,NMX).join(''),dev:!!(d&&d.dev),tst:!(d&&d.dev)&&!!(d&&d.tst),ch:netHalf(d&&d.ch)?chNm(d.ch):'더미'}}
+const netInfo=()=>({name:NET.me.name,dev:!!NET.me.dev,ds:NET.me.dev?dvSig():'',tst:!NET.me.dev&&!!NET.me.tst,ch:NET.myCh,pid:PID});
+function netCleanInfo(d){let n=String(d&&d.name||'').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ !?.~()]/g,'').replace(/\s+/g,' ').trim();if(!/[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/.test(n)||modCheck(n).bad)n='';const pid=/^[A-Z2-9]{6}$/.test(d&&d.pid)?d.pid:'',name=[...(n||'???')].slice(0,NMX).join(''),dev=!!(d&&d.dev)&&dvOk(pid,name,d.ds);   // 제작자는 도장이 맞아야 인정
+  return {pid,name,dev,ds:dev?String(d.ds):'',tst:!(d&&d.dev)&&!!(d&&d.tst),ch:netHalf(d&&d.ch)?chNm(d.ch):'더미'}}
 function netJoin(me,id){return new Promise(res=>{
   let done=false,c=null,to=0;
   const fin=r=>{if(done)return;done=true;bgC(to);try{me.off('error',onErr)}catch(_){}if(r!=='ok'&&c){try{c.close()}catch(_){}}res(r)};
@@ -8610,10 +8643,11 @@ var SPEC={list:null,t:0,joining:null,sig:''};
 var miAt=0;
 const toHub=o=>{if(PRES.hub)presHubData(null,o);else if(PRES.conn&&PRES.conn.open){try{PRES.conn.send(o)}catch(_){}}};
 const hubReply=(c,o)=>{if(c){try{if(c.open)c.send(o)}catch(_){}}else presCliData(o)};
-function miMine(){return NET.match&&!NET.spec&&NET.seed!=null?{k:String(NET.seed|0),pid:PID,name:NET.me.name||'?',ch:NET.myCh||'',side:NET.mySide,md:NET.mp?NET.mp.mode:'1v1',dev:!!NET.me.dev,tst:!NET.me.dev&&!!NET.me.tst,sim:!!NET.sim,host:!!NET.host,ov:!!over}:null}
+function miMine(){return NET.match&&!NET.spec&&NET.seed!=null?{k:String(NET.seed|0),pid:PID,name:NET.me.name||'?',ch:NET.myCh||'',side:NET.mySide,md:NET.mp?NET.mp.mode:'1v1',dev:!!NET.me.dev,ds:NET.me.dev?dvSig():'',tst:!NET.me.dev&&!!NET.me.tst,sim:!!NET.sim,host:!!NET.host,ov:!!over}:null}
 function miClean(m){if(!m||typeof m!=='object')return null;
   if(!/^-?\d{1,12}$/.test(String(m.k))||!/^[A-Z2-9]{6}$/.test(m.pid))return null;
-  return {k:String(m.k),pid:m.pid,name:[...String(m.name||'?')].slice(0,NMX).join(''),ch:String(m.ch||'').slice(0,12),side:MP_ALL.includes(m.side)?m.side:'left',md:MP_MAX[m.md]?m.md:'1v1',dev:!!m.dev,tst:!m.dev&&!!m.tst,sim:!!m.sim,host:!!m.host,ov:!!m.ov}}
+  const dv=!!m.dev&&dvOk(m.pid,[...String(m.name||'?')].slice(0,NMX).join(''),m.ds);
+  return {k:String(m.k),pid:m.pid,name:[...String(m.name||'?')].slice(0,NMX).join(''),ch:String(m.ch||'').slice(0,12),side:MP_ALL.includes(m.side)?m.side:'left',md:MP_MAX[m.md]?m.md:'1v1',dev:dv,ds:dv?String(m.ds):'',tst:!m.dev&&!!m.tst,sim:!!m.sim,host:!!m.host,ov:!!m.ov}}
 setInterval(()=>{                                   // 내 경기 상태를 모임 자리에 알림 (바뀔 때 + 8초마다)
   const m=miMine(),sig=JSON.stringify(m&&[m.k,m.sim,m.ov,m.host,m.ch]),now=Date.now();
   if(sig===SPEC.mi&&now-miAt<8000)return;SPEC.mi=sig;miAt=now;
@@ -8647,8 +8681,8 @@ function spHub(c,d){                                // 모임 자리가 받은 �
   if(d.t==='sd'){if(d.o&&typeof d.o==='object')spFan(k,d.o,who);return}
   if(d.t==='sc'&&d.cheer){const n=String(d.n||'관전자').slice(0,NMX),m={t:'sc',k,cheer:1,n};for(const x of spMembers(k))hubReply(x.c,m);spFan(k,{a:'cheer',n},who);return}   // 관전자 폭죽 응원
   if(d.t==='sc'){
-    const m={t:'sc',k,txt:String(d.txt||'').slice(0,30),n:String(d.n||'').slice(0,NMX),dev:!!d.dev,tst:!d.dev&&!!d.tst};
-    for(const x of spMembers(k))hubReply(x.c,m);spFan(k,{a:'achat',n:m.n,dev:m.dev,tst:m.tst,txt:m.txt},who)}
+    const sn=String(d.n||'').slice(0,NMX),dv=!!d.dev&&dvOk(d.pid,sn,d.ds),m={t:'sc',k,txt:String(d.txt||'').slice(0,30),n:sn,dev:dv,pid:dv?d.pid:'',ds:dv?String(d.ds):'',tst:!d.dev&&!!d.tst};
+    for(const x of spMembers(k))hubReply(x.c,m);spFan(k,{a:'achat',n:m.n,dev:m.dev,pid:m.pid,ds:m.ds,tst:m.tst,txt:m.txt},who)}
 }
 /* 선수 폰: 관전 요청을 받으면 (방장 쪽이) 경기 정보와 0.25초마다 상태를 보냄 */
 function specOut(o){if(!NET.spK||String(NET.seed|0)!==NET.spK||Date.now()-(NET.spT||0)>20000)return;toHub({t:'sd',k:NET.spK,o})}
@@ -8763,7 +8797,7 @@ function specData(o){
 }
 function specSay(t){                                // 어드민이 관전 중에 보내는 채팅: 선수 채팅창에만 나옴
   if(!admIs())return;const now=Date.now();if(now-(NET.spSay||0)<500)return;NET.spSay=now;
-  toHub({t:'sc',k:NET.spec.k,txt:t,n:NET.me.name||'관리자',dev:!!NET.me.dev,tst:!NET.me.dev&&!!NET.me.tst});
+  toHub({t:'sc',k:NET.spec.k,txt:t,n:NET.me.name||'관리자',dev:!!NET.me.dev,pid:PID,ds:NET.me.dev?dvSig():'',tst:!NET.me.dev&&!!NET.me.tst});
   chatLogLine(NET.me.name||'관리자',roleOf(NET.me),t,true);
 }
 function specLeave(){
@@ -9292,7 +9326,7 @@ const ttcl=t=>TT_GOLD.has(t)?'ttl gold':'ttl';
 const ACH_T=new Set(ACH.map(a=>a[7]).concat(TT_SHOP.map(x=>x[1]),[AT_TT]));
 const idOld=id=>{const t=parseInt(String(id).slice(1,9),36);return t>1e12&&Date.now()-t>400*864e5};   // 편지 · 볼 기록 아이디에는 만든 시각이 들어 있음: 400일이 지나면 받은 기록도 지움 (그때는 편지 · 기록 자체가 없음)
 const idList=(a,p)=>(Array.isArray(a)?a:[]).filter((x,i,A)=>typeof x==='string'&&new RegExp('^'+p+'[0-9a-z]{4,20}$').test(x)&&A.indexOf(x)===i&&!idOld(x)).slice(-500);
-const shBlank=()=>({b:0,bd:{},lg:0,rs:0,ct:0,own:[],cc:'#ff4d6d',nc:'',tt:'',ti:[],ac:[],bn:0,lk:'',lr:0,mc:[],gl:[],dd:'',da:0,ad:'',an:0,ar:[],ak:0,nn:0,bg:0,bx:0,dk:'',ck:''});
+const shBlank=()=>({b:0,bd:{},lg:0,rs:0,ct:0,own:[],cc:'#ff4d6d',nc:'',tt:'',ti:[],qc:[],ql:[],ac:[],bn:0,lk:'',lr:0,mc:[],gl:[],dd:'',da:0,ad:'',an:0,ar:[],ak:0,nn:0,bg:0,bx:0,dk:'',ck:''});
 /* 계정 볼·칭호를 여러 기기(폰·패드)·여러 창에서 같이 씀: 볼은 기기마다 '얼마나 얻고 썼는지'를 따로 적고 합쳐서 셈 (서로 덮어써서 볼이 줄거나 늘지 않게)
    산 것·받은 업적·받은 편지·칭호는 합치고, 고른 색·칭호는 나중에 고른 쪽, 무료 볼·출석은 더 나중에 받은 쪽 */
 let DID=stGet('bftDid');if(!/^[0-9a-z]{8}$/.test(DID||'')){DID='';for(let i=0;i<8;i++)DID+='0123456789abcdefghijklmnopqrstuvwxyz'[Math.floor(Math.random()*36)]}stSet('bftDid',DID);   // 이 기기 표시
@@ -9311,15 +9345,17 @@ function shParse(v){
   SH.nc=SH.own.includes(v.nc)?v.nc:'';
   SH.ac=(Array.isArray(v.a)?v.a:[]).filter((x,i,a)=>typeof x==='string'&&!!achOf(x)&&a.indexOf(x)===i);
   SH.ti=(Array.isArray(v.ti)?v.ti:[]).filter((x,i,a)=>!!ttShopOf(x)&&a.indexOf(x)===i);
+  SH.qc=(Array.isArray(v.qc)?v.qc:[]).filter((x,i,a)=>!!qcOf(x)&&a.indexOf(x)===i);   // 산 빠른 채팅
+  SH.ql=(Array.isArray(v.ql)?v.ql:[]).filter((x,i,a)=>qcIdx(x)>=0&&a.indexOf(x)===i).slice(0,QC_MAX);   // 빠른 채팅 창에 놓은 순서 (비어 있으면 처음 모양)
   const dk=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)?x:'';
   SH.dd=dk(v.dd);SH.da=Math.max(0,Math.min(1e5,v.da|0));SH.ad=dk(v.ad);SH.an=SH.ad?Math.max(0,Math.min(7,v.an|0)):0;SH.ak=v.ak===1?1:0;
   SH.ar=(Array.isArray(v.ar)?v.ar:[]).slice(0,SH.an).map(x=>Math.max(0,Math.min(1e5,x|0)));while(SH.ar.length<SH.an)SH.ar.push(0);
   SH.tt=(SH.ac.some(id=>achOf(id)[7]===v.tt)||SH.ti.some(k=>ttShopOf(k)[1]===v.tt)||(SH.ak&&v.tt===AT_TT))?v.tt:'';
   SH.mc=idList(v.mc,'m');SH.gl=idList(v.gl,'g');
-  SH.bn=Math.max(0,v.bn|0);SH.bg=Math.max(0,Math.min(99999,v.bg|0));SH.bx=Math.max(0,Math.min(99999,v.bx|0));SH.dk=/^[0-9a-z]{8}$/.test(v.dk||'')?v.dk:'';SH.ck=/^[0-9a-z]{8}$/.test(v.ck||'')?v.ck:'';SH.lk=typeof v.lk==='string'?v.lk.slice(0,24):'';SH.lr=Math.max(0,v.lr|0);SH.nn=Math.max(0,Math.min(999,v.nn|0));SH._ck=SH.nc+'|'+SH.cc+'|'+SH.tt;return SH}
+  SH.bn=Math.max(0,v.bn|0);SH.bg=Math.max(0,Math.min(99999,v.bg|0));SH.bx=Math.max(0,Math.min(99999,v.bx|0));SH.dk=/^[0-9a-z]{8}$/.test(v.dk||'')?v.dk:'';SH.ck=/^[0-9a-z]{8}$/.test(v.ck||'')?v.ck:'';SH.lk=typeof v.lk==='string'?v.lk.slice(0,24):'';SH.lr=Math.max(0,v.lr|0);SH.nn=Math.max(0,Math.min(999,v.nn|0));SH._ck=SH.nc+'|'+SH.cc+'|'+SH.tt+'|'+SH.ql.join();return SH}
 try{shLoad(JSON.parse(localStorage.getItem('bftSh')||'null'))}catch(e){}
-const shSnap=()=>({b:SH.b,bd:JSON.parse(JSON.stringify(SH.bd)),lg:SH.lg,rs:SH.rs,ct:SH.ct,o:SH.own.slice(),cc:SH.cc,nc:SH.nc,tt:SH.tt,ti:SH.ti.slice(),a:SH.ac.slice(),bn:SH.bn,lk:SH.lk,lr:SH.lr,mc:SH.mc.slice(),gl:SH.gl.slice(),dd:SH.dd,da:SH.da,ad:SH.ad,an:SH.an,ar:SH.ar.slice(),ak:SH.ak,nn:SH.nn,bg:SH.bg,bx:SH.bx,dk:SH.dk,ck:SH.ck});   // 저장 · 계정 (다른 폰에서 로그인해도 이어짐)
-function shSave(){const k=SH.nc+'|'+SH.cc+'|'+SH.tt;if(k!==SH._ck){SH._ck=k;SH.ct=Math.max(Date.now(),SH.ct+1)}   // 색·칭호를 바꾼 시각 (다른 기기와 맞출 때 나중에 바꾼 쪽)
+const shSnap=()=>({b:SH.b,bd:JSON.parse(JSON.stringify(SH.bd)),lg:SH.lg,rs:SH.rs,ct:SH.ct,o:SH.own.slice(),cc:SH.cc,nc:SH.nc,tt:SH.tt,ti:SH.ti.slice(),qc:SH.qc.slice(),ql:SH.ql.slice(),a:SH.ac.slice(),bn:SH.bn,lk:SH.lk,lr:SH.lr,mc:SH.mc.slice(),gl:SH.gl.slice(),dd:SH.dd,da:SH.da,ad:SH.ad,an:SH.an,ar:SH.ar.slice(),ak:SH.ak,nn:SH.nn,bg:SH.bg,bx:SH.bx,dk:SH.dk,ck:SH.ck});   // 저장 · 계정 (다른 폰에서 로그인해도 이어짐)
+function shSave(){const k=SH.nc+'|'+SH.cc+'|'+SH.tt+'|'+SH.ql.join();if(k!==SH._ck){SH._ck=k;SH.ct=Math.max(Date.now(),SH.ct+1)}   // 색·칭호를 바꾼 시각 (다른 기기와 맞출 때 나중에 바꾼 쪽)
   try{localStorage.setItem('bftSh',JSON.stringify(shSnap()))}catch(e){}try{cldSoon(2500)}catch(_){}}
 function shMerge(v,cloud){                          // 다른 기기(계정 저장소)나 다른 창에서 저장한 기록을 내 기록과 합침 · 바뀐 게 있으면 true
   const R=shParse(v);if(!R)return false;const before=JSON.stringify(shSnap());
@@ -9333,7 +9369,7 @@ function shMerge(v,cloud){                          // 다른 기기(계정 저�
       if(!cloud&&!R.lg)SH.lg=0}
     SH.b=bdSum(SH.bd);
     const un=(a,b)=>a.concat(b.filter(x=>!a.includes(x)));
-    SH.own=un(SH.own,R.own);SH.ti=un(SH.ti,R.ti);SH.ac=un(SH.ac,R.ac);SH.mc=un(SH.mc,R.mc).slice(-500);SH.gl=un(SH.gl,R.gl).slice(-500);
+    SH.own=un(SH.own,R.own);SH.ti=un(SH.ti,R.ti);SH.qc=un(SH.qc,R.qc);SH.ac=un(SH.ac,R.ac);SH.mc=un(SH.mc,R.mc).slice(-500);SH.gl=un(SH.gl,R.gl).slice(-500);
     SH.bn=Math.max(SH.bn,R.bn);SH.bg=Math.max(SH.bg,R.bg);SH.bx=Math.max(SH.bx,R.bx);SH.ak=Math.max(SH.ak,R.ak);SH.nn=Math.max(SH.nn,R.nn);
     /* 같은 날 일일 무료 볼 · 출석을 두 기기(앱·크롬 등)가 따로 받았으면 한 번만 인정: 기기 표시가 작은 쪽의 수령이 인정되고, 큰 쪽은 자기가 받은 볼을 되돌림 (받은 기기만 자기 볼을 뺌) */
     let dupN=0;
@@ -9342,10 +9378,10 @@ function shMerge(v,cloud){                          // 다른 기기(계정 저�
     if(dupN>0){bdAdd(-dupN);try{mlLocAdd('중복 수령 '+BLF(dupN)+'볼 회수','다른 기기에서 이미 받은 오늘의 출석 · 일일 무료 볼을 또 받아서 '+BLF(dupN)+'볼을 되돌렸어요.')}catch(_){}}
     if(R.dd>SH.dd){SH.dd=R.dd;SH.da=R.da;SH.dk=R.dk}
     if(R.ad>SH.ad||(R.ad===SH.ad&&R.an>SH.an)){SH.ad=R.ad;SH.an=R.an;SH.ar=R.ar.slice();SH.ck=R.ck}
-    if(R.ct>SH.ct){SH.nc=R.nc;SH.cc=R.cc;SH.tt=R.tt;SH.ct=R.ct}
+    if(R.ct>SH.ct){SH.nc=R.nc;SH.cc=R.cc;SH.tt=R.tt;SH.ql=R.ql.slice();SH.ct=R.ct}
     if(SH.nc&&!SH.own.includes(SH.nc))SH.nc='';
     if(SH.tt&&!(SH.ac.some(id=>achOf(id)[7]===SH.tt)||SH.ti.some(k=>ttShopOf(k)[1]===SH.tt)||(SH.ak&&SH.tt===AT_TT)))SH.tt=''}
-  SH._ck=SH.nc+'|'+SH.cc+'|'+SH.tt;
+  SH._ck=SH.nc+'|'+SH.cc+'|'+SH.tt+'|'+SH.ql.join();
   if(JSON.stringify(shSnap())===before)return false;
   try{localStorage.setItem('bftSh',JSON.stringify(shSnap()))}catch(e){}
   try{blUi();atUi();shBadge();acUi();csPub();if(shOpen())shRender();if(caOpen())caRender()}catch(_){}
@@ -9679,8 +9715,8 @@ function prSaveName(){                           // 프로필 이름: 온라인 
     if(pr>0)blAdd(-pr);SH.nn++;shSave();blUi();if(pr>0)try{netToast('볼 -'+BLF(pr))}catch(_){}}
   nameSync(nm,dv,ts);PRS.edit=false;prRender();
 }
-function pfTabs(t){return '<div class="pftabs"><button type="button" class="pftab'+(t==='pr'?' on':'')+'" data-pf="pr">프로필</button><button type="button" class="pftab'+(t==='fr'?' on':'')+'" data-pf="fr">친구</button></div>'}   // 프로필 · 친구를 한 창에서 탭으로
-function pfGo(t){if(t==='fr'){if(frOpen())return;prHide();frShow()}else{if(prOpen())return;frHide();prShow()}}
+function pfTabs(t){return '<div class="pftabs"><button type="button" class="pftab'+(t==='pr'?' on':'')+'" data-pf="pr">프로필</button><button type="button" class="pftab'+(t==='fr'?' on':'')+'" data-pf="fr">친구</button><button type="button" class="pftab'+(t==='cz'?' on':'')+'" data-pf="cz">꾸미기</button></div>'}   // 프로필 · 친구를 한 창에서 탭으로
+function pfGo(t){const cur=frOpen()?'fr':czOpen()?'cz':prOpen()?'pr':'';if(t===cur)return;if(frOpen())frHide();if(prOpen())prHide();if(czOpen())czHide();if(t==='fr')frShow();else if(t==='cz')czShow();else prShow()}   // 프로필 · 친구 · 꾸미기
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pf]');if(!b)return;e.stopPropagation();pfGo(b.dataset.pf)});
 let prEl=null;
 const prOpen=()=>!!(prEl&&!prEl.hidden);
@@ -9725,7 +9761,67 @@ function prRender(){
 }
 function prShow(){PRS.edit=false;PRS.tt=false;PRS.nc=false;PRS.acc=null;prBuild().hidden=false;prRender();try{frUI()}catch(_){}}
 function prHide(){PRS.edit=false;PRS.tt=false;PRS.acc=null;if(prEl)prEl.hidden=true}
-setInterval(()=>{if(prOpen()&&document.body.classList.contains('in-net'))prHide()},500);
+setInterval(()=>{if(prOpen()&&document.body.classList.contains('in-net'))prHide();if(czOpen()&&document.body.classList.contains('in-net'))czHide()},500);
+/* ---------- 꾸미기: 빠른 채팅 보유중 · 미보유중 · 끌어서 위치와 채팅 바꾸기 ---------- */
+let czEl=null;const CZ={drag:null};
+const czOpen=()=>!!(czEl&&!czEl.hidden);
+function czSet(L){if(!L.length)return;SH.ql=L.filter((x,i,a)=>qcOwn(x)&&a.indexOf(x)===i).slice(0,QC_MAX);shSave();try{chatQ()}catch(_){}}
+function czRender(){
+  if(!czOpen())return;
+  const lay=qcLay(),inL=new Set(lay),tx=k=>netEsc(QC_ALL[qcIdx(k)][1]);
+  const own=QC_ALL.filter(x=>qcOwn(x[0])&&!inL.has(x[0])),lock=QC_ALL.filter(x=>!qcOwn(x[0]));
+  czEl.querySelector('.prin').innerHTML=
+    '<div class="frsec">내 빠른 채팅 <span class="czn">'+lay.length+' / '+QC_MAX+'</span></div>'
+    +'<div class="czhint">끌어서 위치를 바꾸고, 아래 보유중에서 끌어다 넣어요. 밖으로 끌거나 ✕를 누르면 빠져요.</div>'
+    +'<div class="czgrid" data-z="grid">'+lay.map(k=>'<div class="czc" data-k="'+k+'" data-from="g"><span>'+tx(k)+'</span><button type="button" class="czx" data-z="rm" data-k="'+k+'" aria-label="빼기">✕</button></div>').join('')+'<div class="czempty" aria-hidden="true"></div>'.repeat(Math.max(0,QC_MAX-lay.length))+'</div>'
+    +'<div class="frsec">보유중 <span class="czn">'+own.length+'</span></div>'
+    +'<div class="czgrid czpool" data-z="pool">'+(own.length?own.map(x=>'<div class="czc" data-k="'+x[0]+'" data-from="p"><span>'+netEsc(x[1])+'</span></div>').join(''):'<div class="rnone">빠른 채팅 창에 모두 넣었어요</div>')+'</div>'
+    +'<div class="frsec">미보유중 <span class="czn">'+lock.length+'</span></div>'
+    +'<div class="czgrid">'+(lock.length?lock.map(x=>'<button type="button" class="czc lock" data-z="shop" data-k="'+x[0]+'"><span>'+netEsc(x[1])+'</span><small><i class="blb"></i>'+BLF(x[2])+'</small></button>').join(''):'<div class="rnone">전부 가지고 있어요</div>')+'</div>'
+    +'<div class="czfoot"><button type="button" class="rbtn" data-z="reset">처음 모양으로</button></div>'}
+function czDropIdx(g,x,y,skip){                      // 격자에서 놓을 자리: 가장 가까운 칸의 앞이나 뒤
+  const cs=[...g.querySelectorAll('.czc[data-from="g"]')].filter(c=>c.dataset.k!==skip);if(!cs.length)return {i:0,el:null,after:false};
+  let best=null,bd=1e9;for(const c of cs){const r=c.getBoundingClientRect(),d=Math.hypot(x-(r.left+r.width/2),y-(r.top+r.height/2));if(d<bd){bd=d;best=c}}
+  const r=best.getBoundingClientRect(),after=x>r.left+r.width/2;return {i:cs.indexOf(best)+(after?1:0),el:best,after}}
+function czMove(e){
+  const D=CZ.drag;if(!D)return;
+  if(!D.on){if(Math.hypot(e.clientX-D.x0,e.clientY-D.y0)<7)return;D.on=true;const g=document.createElement('div');g.className='czc czghost';g.textContent=QC_ALL[qcIdx(D.k)][1];g.style.width=D.w+'px';document.body.appendChild(g);D.g=g;D.src.classList.add('czdim')}
+  D.g.style.left=(e.clientX-D.w/2)+'px';D.g.style.top=(e.clientY-18)+'px';
+  const grid=czEl.querySelector('[data-z="grid"]');grid.querySelectorAll('.czins,.czins2').forEach(c=>c.classList.remove('czins','czins2'));
+  const r=grid.getBoundingClientRect();D.hit=e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6;
+  grid.classList.toggle('czover',D.hit);
+  const pool=czEl.querySelector('[data-z="pool"]');if(pool){const pr=pool.getBoundingClientRect();D.out=D.from==='g'&&!D.hit&&e.clientY>pr.top-30;pool.classList.toggle('czover',D.out)}
+  if(D.hit){const eo=document.elementFromPoint(e.clientX,e.clientY),ov=eo&&eo.closest&&eo.closest('.czempty');   // 빈 칸 위에 놓으면 맨 뒤
+    if(ov){D.i=1e3;ov.classList.add('czins')}
+    else{const t=czDropIdx(grid,e.clientX,e.clientY,D.from==='g'?D.k:'');D.i=t.i;if(t.el)t.el.classList.add(t.after?'czins2':'czins')}}
+  e.preventDefault()}
+function czEnd(e){
+  const D=CZ.drag;CZ.drag=null;document.removeEventListener('pointermove',czMove);document.removeEventListener('pointerup',czEnd);document.removeEventListener('pointercancel',czEnd);
+  if(!D)return;if(D.g)D.g.remove();if(!D.on){return}
+  const lay=qcLay().slice();
+  if(D.hit){const base=lay.filter(k=>k!==D.k);if(D.from==='p'&&base.length>=QC_MAX){try{netToast('빠른 채팅은 '+QC_MAX+'개까지 넣을 수 있어요')}catch(_){}czRender();return}
+    base.splice(Math.max(0,Math.min(D.i,base.length)),0,D.k);czSet(base)}
+  else if(D.from==='g'){const base=lay.filter(k=>k!==D.k);if(base.length)czSet(base);else{try{netToast('빠른 채팅이 하나는 있어야 해요')}catch(_){}}}
+  czRender()}
+function czBuild(){
+  if(czEl)return czEl;
+  const m=document.createElement('div');m.className='frmodal prmodal czmodal';m.hidden=true;
+  m.innerHTML='<div class="frbox prbox"><button type="button" class="frx" data-c="close" aria-label="닫기">✕</button>'+pfTabs('cz')+'<div class="prin"></div></div>';
+  document.body.appendChild(m);czEl=m;
+  m.addEventListener('click',e=>{if(e.target===m){if(performance.now()-uiOpenT>450)czHide();return}
+    const c=e.target.closest('[data-c="close"]');if(c){czHide();return}
+    const b=e.target.closest('[data-z]');if(!b||b.dataset.z==='grid'||b.dataset.z==='pool')return;const a=b.dataset.z;
+    if(a==='rm'){const L=qcLay().filter(k=>k!==b.dataset.k);if(L.length)czSet(L);else{try{netToast('빠른 채팅이 하나는 있어야 해요')}catch(_){}}czRender()}
+    else if(a==='reset'){SH.ql=[];shSave();try{chatQ()}catch(_){}czRender()}
+    else if(a==='shop'){czHide();shShow();SHS.tab='qc';SHS.qsel=b.dataset.k;shRender()}});
+  m.addEventListener('pointerdown',e=>{
+    const c=e.target.closest('.czc[data-from]');if(!c||e.target.closest('.czx')||(e.button||0)>0)return;
+    const r=c.getBoundingClientRect();CZ.drag={k:c.dataset.k,from:c.dataset.from,src:c,x0:e.clientX,y0:e.clientY,w:r.width,on:false,hit:false,out:false,i:0,g:null};
+    document.addEventListener('pointermove',czMove,{passive:false});document.addEventListener('pointerup',czEnd);document.addEventListener('pointercancel',czEnd)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&czOpen())czHide()});
+  return m}
+function czShow(){czBuild().hidden=false;czRender()}
+function czHide(){if(czEl)czEl.hidden=true}
 setTimeout(frUI,0);
 /* 투표 공지: 관리자가 질문·보기를 보내면 모든 접속자에게 10초 동안 뜨고, 끝나면 결과가 뜸. 표는 모임 자리가 한 사람당 하나로 셈 */
 function pollSend(q,opts,mu){
@@ -9824,8 +9920,17 @@ function presCliData(d){                          // 손님 폰이 받은 메시
 }
 /* 빠른 채팅 */
 const chatBtn=document.querySelector('.chatbtn'),chatMenu=document.querySelector('.chatmenu');
-chatMenu.innerHTML='<div class="chhd"><span class="chban"></span><button type="button" class="chteam">팀 채팅</button><button type="button" class="chcons">비속어 합의</button></div><div class="chlog"></div><div class="chq">'+NET_CHAT.map((t,i)=>'<button type="button" data-ci="'+i+'">'+netEsc(t)+'</button>').join('')
-  +'</div><button type="button" class="ccbtn" data-cc="1">메시지 보내기</button><div class="ccrow" hidden><input class="ccin" type="text" maxlength="30" placeholder="메시지를 입력해주세요." autocomplete="off" enterkeyhint="send"><button type="button" class="ccsend">보내기</button></div>';
+chatMenu.innerHTML='<div class="chhd"><span class="chban"></span><button type="button" class="chteam">팀 채팅</button><button type="button" class="chcons">비속어 합의</button></div><div class="chlog"></div><div class="chq"></div><button type="button" class="ccbtn" data-cc="1">메시지 보내기</button><div class="ccrow" hidden><input class="ccin" type="text" maxlength="30" placeholder="메시지를 입력해주세요." autocomplete="off" enterkeyhint="send"><button type="button" class="ccsend">보내기</button></div>';
+const qcOwn=k=>qcIdx(k)>=0&&(qcIdx(k)<NET_CHAT_BASE.length||SH.qc.includes(k));   // 가지고 있는 빠른 채팅 (기본 6개는 항상)
+function qcLay(){                                   // 빠른 채팅 창에 지금 놓인 순서 (고른 적 없으면 기본 + 산 것 차례대로)
+  let L=(SH.ql.length?SH.ql:QC_ALL.map(x=>x[0])).filter(qcOwn).slice(0,QC_MAX);
+  if(!L.length)L=NET_CHAT_BASE.map((_,i)=>'b'+i);return L}
+function chatQ(){                                   // 빠른 채팅 버튼: 꾸미기에서 정한 순서대로 (번호는 NET_CHAT 안의 자리)
+  const q=chatMenu.querySelector('.chq');if(!q)return;
+  const idx=qcLay().map(qcIdx);
+  q.className='chq '+(idx.length<=3?'qs':idx.length<=6?'qd':'qm');q.style.setProperty('--n',idx.length);   // 3개 이하: 한 줄로 짧게 · 6개 이하: 기본(3칸) · 7개 이상: 4칸으로 더 많이
+  q.innerHTML=idx.map(i=>'<button type="button" data-ci="'+i+'">'+netEsc(NET_CHAT[i])+'</button>').join('')}
+chatQ();
 const netIsAdm=()=>{try{return localStorage.getItem('bftAdm')==='1'||!!NET.me.dev}catch(e){return !!NET.me.dev}};   // 어드민 패널을 연 적 있는 사람(또는 제작자)만 직접 메시지
 function netChatClose(){chatMenu.hidden=true}
 const chatMark=()=>{if(chatMenu.hidden)chatBtn.classList.add('unread')};   // 확인 안 한 메시지가 있으면 채팅 버튼에 빨간 점
@@ -9838,7 +9943,7 @@ function netChatSend(i){                         // 상대가 받았다고 답�
   const go=()=>{if(!NET.conn||NET.chatAck===id||n++>=5)return;snd(msg);setTimeout(go,600)};go();
 }
 chatMenu.addEventListener('click',e=>{const b=e.target.closest('.chteam');if(!b)return;e.stopPropagation();NET.tchat=!NET.tchat;b.classList.toggle('on',NET.tchat);b.textContent=NET.tchat?'팀 채팅 켜짐':'팀 채팅'});
-chatBtn.addEventListener('click',e=>{e.stopPropagation();chatMenu.hidden=!chatMenu.hidden;if(!chatMenu.hidden){chatBtn.classList.remove('unread');const L=chatMenu.querySelector('.chlog');L.scrollTop=L.scrollHeight;chatMenu.querySelector('.ccbtn').hidden=false;chatMenu.querySelector('.ccrow').hidden=!NET.spec;netChatHead()}});
+chatBtn.addEventListener('click',e=>{e.stopPropagation();chatMenu.hidden=!chatMenu.hidden;if(!chatMenu.hidden){chatQ();chatBtn.classList.remove('unread');const L=chatMenu.querySelector('.chlog');L.scrollTop=L.scrollHeight;chatMenu.querySelector('.ccbtn').hidden=false;chatMenu.querySelector('.ccrow').hidden=!NET.spec;netChatHead()}});
 {const row=chatMenu.querySelector('.ccrow'),inp=row.querySelector('.ccin');
   chatMenu.querySelector('.ccbtn').addEventListener('click',e=>{e.stopPropagation();row.hidden=!row.hidden;if(!row.hidden)inp.focus({preventScroll:true})});
   const sendT=()=>{const t=inp.value.replace(/\s+/g,' ').trim().slice(0,30);if(!t)return;
@@ -10804,7 +10909,7 @@ function mlSentHTML(){const E=admEsc,P=rkPeople(),fd=t=>new Date(t).toLocaleStri
 function mlAdmRender(){const w=document.querySelector('.adm');if(!w)return;const bx=w.querySelector('.mlsent');if(bx)bx.innerHTML=mlSentHTML();const c=w.querySelector('.mlcnt');if(c)c.textContent=ML.ok?ML.all.length+'개':''}
 /* ---------- 상점 (아직 준비 중: 곧 열려요) ---------- */
 let shEl=null,acEl=null,caEl=null;
-const SHS={tab:'mn',sel:'',tsel:'',cc:'#ff4d6d',arm:0,armT:0,hsv:[345,.7,1],drag:'',dw:null};
+const SHS={tab:'mn',sel:'',tsel:'',qsel:'',cc:'#ff4d6d',arm:0,armT:0,hsv:[345,.7,1],drag:'',dw:null};
 const shOpen=()=>!!(shEl&&!shEl.hidden);
 const acOpen=()=>!!(acEl&&!acEl.hidden);
 const caOpen=()=>!!(caEl&&!caEl.hidden);
@@ -10859,6 +10964,17 @@ function shRenderTt(box){                          // 칭호 탭: 사면 이름 
   else act='<div class="shact"><span class="shat"><b>'+netEsc(x[1])+'</b></span><button type="button" class="rbtn rgo" data-sh="use">쓰기</button></div>';
   box.innerHTML='<div class="shscroll">'+h+'</div>'+act;
   const n=box.querySelector('.shscroll');if(n)n.scrollTop=st}
+function shRenderQc(box){                          // 채팅 탭: 사면 빠른 채팅 창에 문구가 늘어남
+  const sc=box.querySelector('.shscroll'),st=sc?sc.scrollTop:0,s=SHS.qsel,x=qcOf(s),has=k=>SH.qc.includes(k);
+  const h='<div class="shpv"><div class="shpvn"><span class="qcpv">'+netEsc(x?x[1]:'빠른 채팅')+'</span></div><small>'+(x?'미리보기':'사면 빠른 채팅 창에 생겨요')+'</small></div>'
+    +'<div class="shsec"><b>빠른 채팅</b><span>'+SH.qc.length+' / '+QC_SHOP.length+'</span></div>'
+    +QC_SHOP.map(([k,n,p])=>'<button type="button" class="shrow'+(s===k?' sel':'')+'" data-sh="qs" data-v="'+k+'"><span class="shtc"><span class="qcpv">'+netEsc(n)+'</span></span><span class="shrt"><b>'+(has(k)?'산 채팅':BLB(p))+'</b></span></button>').join('');
+  let act;
+  if(!x)act='<div class="shact"><span class="shat">눌러서 미리 보기</span></div>';
+  else if(!has(s)){const can=SH.b>=x[2];act='<div class="shact"><span class="shat"><b>'+netEsc(x[1])+'</b> '+BLB(x[2])+'</span><button type="button" class="rbtn rgo shbuy" data-sh="buy"'+(can?'':' disabled')+'>'+(can?(BLF(x[2])+'볼로 사기'):'볼이 모자라요')+'</button></div>'}
+  else act='<div class="shact"><span class="shat"><b>'+netEsc(x[1])+'</b> 가지고 있어요 · 빠른 채팅에서 써요</span></div>';
+  box.innerHTML='<div class="shscroll">'+h+'</div>'+act;
+  const n=box.querySelector('.shscroll');if(n)n.scrollTop=st}
 function shRenderMn(box){                          // 메인 탭: 일일 무료 볼
   const sc=box.querySelector('.shscroll'),st=sc?sc.scrollTop:0,ok=dfReady();
   box.innerHTML='<div class="shscroll"><div class="dfc"><div class="dft">일일 무료 볼</div><button type="button" class="dfbtn" data-sh="df"'+(ok?'':' disabled')+'>'+(ok?'<i class="blb"></i>무료 볼 받기':srvDay()?'오늘은 받았어요':'확인 중')+'</button></div></div>';
@@ -10870,6 +10986,7 @@ function shRender(){
   const mt=shEl.querySelector('.shtab[data-v="mn"]');if(mt)mt.classList.toggle('new',dfReady());
   if(SHS.tab==='mn'){shRenderMn(box);return}
   if(SHS.tab==='tt'){shRenderTt(box);return}
+  if(SHS.tab==='qc'){shRenderQc(box);return}
   const sc=box.querySelector('.shscroll'),st=sc?sc.scrollTop:0,has=x=>SH.own.includes(x),eq=SH.nc,s=SHS.sel;
   const nm=PROF.name||NET.me.name||'내 이름';
   let h='<div class="shpv"><div class="shpvn">'+csSpan(netEsc(nm),shPvCol())+'</div><small>미리보기</small></div>'
@@ -10893,6 +11010,8 @@ function shRender(){
   box.innerHTML='<div class="shscroll">'+h+'</div>'+act;
   const n=box.querySelector('.shscroll');if(n)n.scrollTop=st}
 function shBuy(){
+  if(SHS.tab==='qc'){const q=qcOf(SHS.qsel);if(!q||SH.qc.includes(q[0])||SH.b<q[2])return;
+    SHS.arm=0;clearTimeout(SHS.armT);blAdd(-q[2]);SH.qc.push(q[0]);if(SH.ql.length&&SH.ql.length<QC_MAX)SH.ql.push(q[0]);SH.bn++;shSave();csPub();blUi();try{acNote()}catch(_){}try{chatQ()}catch(_){}shRender();try{netToast('샀어요! 빠른 채팅에 생겼어요')}catch(_){}return}
   const tt=SHS.tab==='tt',s=tt?SHS.tsel:SHS.sel;if(!s)return;
   const x=tt?ttShopOf(s):null,price=tt?(x?x[2]:0):BL_PRICE[s==='cu'||s==='rb'?s:'c'];
   if(tt?(!x||SH.ti.includes(s)):(s!=='cu'&&SH.own.includes(s)))return;if(SH.b<price)return;
@@ -10904,7 +11023,7 @@ function shBuy(){
 function shShow(){
   if(!shEl){shEl=document.createElement('div');shEl.className='frmodal shmodal';shEl.hidden=true;
     shEl.innerHTML='<div class="frbox shbox"><button type="button" class="frx" data-sh="close" aria-label="닫기">✕</button><div class="shhd"><div class="rtt">상점</div><span class="blpill sh" aria-label="내 볼"><b class="bln">0</b></span></div>'
-      +'<div class="shbd"><div class="shtabs"><button type="button" class="shtab on" data-sh="tab" data-v="mn">메인</button><button type="button" class="shtab" data-sh="tab" data-v="nm">이름</button><button type="button" class="shtab" data-sh="tab" data-v="tt">칭호</button></div><div class="shmain"></div></div></div>';
+      +'<div class="shbd"><div class="shtabs"><button type="button" class="shtab on" data-sh="tab" data-v="mn">메인</button><button type="button" class="shtab" data-sh="tab" data-v="nm">이름</button><button type="button" class="shtab" data-sh="tab" data-v="tt">칭호</button><button type="button" class="shtab" data-sh="tab" data-v="qc">채팅</button></div><div class="shmain"></div></div></div>';
     document.body.appendChild(shEl);
     shEl.addEventListener('click',e=>{
       if(e.target===shEl){if(performance.now()-uiOpenT>450)shHide();return}
@@ -10913,13 +11032,14 @@ function shShow(){
       else if(a==='tab'){SHS.tab=b.dataset.v;SHS.arm=0;shRender()}
       else if(a==='sw'){SHS.sel=b.dataset.v;SHS.arm=0;shRender()}
       else if(a==='ts'){SHS.tsel=b.dataset.v;SHS.arm=0;shRender()}
+      else if(a==='qs'){SHS.qsel=b.dataset.v;SHS.arm=0;shRender()}
       else if(a==='df'){const n=dfClaim();shRender();if(n)blPop(n)}
       else if(a==='buy')shBuy();
       else if(a==='use'){if(SHS.tab==='tt'){const x=ttShopOf(SHS.tsel);if(x)ttSet(x[1])}else{SH.nc=SHS.sel;shSave();csPub()}shRender()}
       else if(a==='off'){if(SHS.tab==='tt')ttSet('');else{SH.nc='';shSave();csPub()}shRender()}});
     shEl.addEventListener('pointerdown',whlDown);shEl.addEventListener('pointermove',e=>{if(SHS.drag)whlMove(e)});shEl.addEventListener('pointerup',whlEnd);shEl.addEventListener('pointercancel',whlEnd);
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&shOpen())shHide()})}
-  SHS.tab='mn';SHS.sel='';SHS.tsel='';SHS.arm=0;SHS.cc=SH.cc;SHS.hsv=hex2hsv(SH.cc);SHS.drag='';shEl.hidden=false;shRender()}
+  SHS.tab='mn';SHS.sel='';SHS.tsel='';SHS.qsel='';SHS.arm=0;SHS.cc=SH.cc;SHS.hsv=hex2hsv(SH.cc);SHS.drag='';shEl.hidden=false;shRender()}
 function shHide(){if(shEl)shEl.hidden=true}
 /* 업적 */
 function acRender(){
@@ -11029,7 +11149,7 @@ var WC={L:[],r:0};try{const v=JSON.parse(localStorage.getItem('bftWc')||'null');
 var WCLOG=[];try{if(admIs())WCLOG=JSON.parse(localStorage.getItem('bftWcLog')||'[]').filter(x=>x&&x.i).slice(-3000)}catch(e){}
 function wcClean(x){if(!x||typeof x!=='object'||typeof x.i!=='string')return null;const k=['u','ann','poll','pr'].includes(x.k)?x.k:'u';
   const o={i:x.i.slice(0,24),t:+x.t||0,k};
-  if(k==='u'){if(!FRID.test(x.p))return null;o.p=x.p;o.n=String(x.n||'?').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ !?.~()]/g,'').slice(0,NMX)||'?';o.dev=!!x.dev;o.tst=!x.dev&&!!x.tst;o.a=x.a?1:0;
+  if(k==='u'){if(!FRID.test(x.p))return null;o.p=x.p;o.n=String(x.n||'?').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ !?.~()]/g,'').slice(0,NMX)||'?';o.dev=!!x.dev&&dvOk(o.p,o.n,x.ds);o.ds=o.dev?String(x.ds):'';o.tst=!x.dev&&!!x.tst;o.a=x.a?1:0;
     let m=String(x.m||'').replace(/\s+/g,' ').trim().slice(0,60);const mc=modCheck(m);if(mc.pi||mc.bad)m='***';if(!m)return null;o.m=m}
   else if(k==='ann'){o.m=String(x.m||'').slice(0,80);o.n=String(x.n||'').slice(0,NMX);o.ap=String(x.ap||'');o.at=+x.at||0;o.s=typeof x.s==='string'?x.s:'';
     if(!sgOk(['a',o.i.slice(1),o.m,o.ap,o.n,o.at],o.s))return null}   // 공지·투표 줄은 관리자 도장이 맞아야 (지난 채팅으로 가짜 공지를 끼워 넣지 못하게)
@@ -11045,7 +11165,7 @@ function wcMerge(L){if(!Array.isArray(L))return;let ch=false;for(const x of L.sl
 function wcHub(c,d){                                // 모임 자리: 받은 채팅에 시각을 붙여 모두에게
   if(d.t==='wch'){wcMerge(d.L);return}
   const from=c?c._pid:PID;if(!from||typeof d.m!=='string')return;
-  const x=wcClean({i:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),k:'u',p:from,n:d.n,dev:d.dev,tst:d.tst,a:d.a,m:d.m});if(!x)return;
+  const x=wcClean({i:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),k:'u',p:from,n:d.n,dev:d.dev,ds:d.ds,tst:d.tst,a:d.a,m:d.m});if(!x)return;
   wcAdd(x);for(const y of PRES.conns){try{if(y.open)y.send({t:'wc',x})}catch(_){}}}
 function wcGot(d){if(d.t==='wc')wcAdd(d.x);else if(d.t==='wch')wcMerge(d.L)}
 function wcSys(x){wcAdd(Object.assign({t:Date.now()},x))}
@@ -11060,7 +11180,7 @@ function wcSend(){
   const mc=modCheck(t);if(mc.pi){netToast('연락처·링크·아이디는 보낼 수 없어요');return}
   if(mc.bad){penWarn(t,mc.word);inp.value='';netToast('비속어가 감지되어 보내지 않았어요 (경고 '+PEN.w+'회'+(penBanned()?' · 채팅 금지 '+penText():'')+')');return}   // 전체 채팅은 합의 없이 항상 거름
   const now=Date.now();if(now-wcLast<1500){netToast('조금 천천히 보내 주세요');return}wcLast=now;
-  inp.value='';myChatAdd('[전체] '+t);toHub({t:'wc',m:t,n:NET.me.name,dev:!!NET.me.dev,tst:!NET.me.dev&&!!NET.me.tst,a:a?1:0})}
+  inp.value='';myChatAdd('[전체] '+t);toHub({t:'wc',m:t,n:NET.me.name,dev:!!NET.me.dev,ds:NET.me.dev?dvSig():'',tst:!NET.me.dev&&!!NET.me.tst,a:a?1:0})}
 let wcEl=null,wcBtn=null;const wcOpen=()=>!!(wcEl&&!wcEl.hidden);
 function wcBuild(){
   wcBtn=document.createElement('button');wcBtn.type='button';wcBtn.className='wcbtn';wcBtn.setAttribute('aria-label','전체 채팅');
