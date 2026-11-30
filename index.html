@@ -641,9 +641,10 @@ body.scr-online:not(.in-net) .onl{display:flex}
 .nmin{flex:1;min-width:0;height:38px;border:2px solid var(--ink);border-radius:0;padding:0 10px;font:500 16px/1 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#111;background:#fff;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
 .nmin:focus{box-shadow:inset 0 0 0 1px var(--ink)}
 .nmin::placeholder{color:#9a9fa2}
-.nmrow.dev .nmin,.nmrow.tst .nmin{padding-right:54px}
-.nmrow.dev::after,.nmrow.tst::after{content:'제작자';position:absolute;right:calc(var(--okw,58px) + 14px);top:50%;transform:translateY(-50%);font:900 13px/1 "Noto Sans KR",sans-serif;color:#1d5cff;pointer-events:none}
+.nmrow.dev .nmin,.nmrow.tst .nmin,.nmrow.adm .nmin{padding-right:54px}
+.nmrow.dev::after,.nmrow.tst::after,.nmrow.adm::after{content:'제작자';position:absolute;right:calc(var(--okw,58px) + 14px);top:50%;transform:translateY(-50%);font:900 13px/1 "Noto Sans KR",sans-serif;color:#1d5cff;pointer-events:none}
 .nmrow.tst::after{content:'테스터'}
+.nmrow.adm::after{content:'관리자'}
 .nmok{flex:none;width:58px;height:38px;border:2px solid var(--ink);border-radius:0;background:#111;color:#fff;font:700 15px/1 "Noto Sans KR",sans-serif;cursor:pointer;padding:0}
 .nmok:active,.chpick:active,.mkbtn:active,.netleave:active,.chatbtn:active,.mbtns button:active{transform:scale(.96)}
 .nmmsg{min-height:18px;margin-top:3px;font:700 13px/18px "Noto Sans KR",sans-serif;text-align:center}
@@ -4581,6 +4582,20 @@ function dvShown(x){                                // 이 사람 이름 옆에 
   if(typeof x.ds==='string'&&x.ds&&dvOk(pid,nm,x.ds))return true;
   return !!pid&&DVOK.has(pid+'|'+nm)}   // 도장이 안 붙은 기록은 같은 (아이디·이름)의 도장을 본 적 있을 때만 · 아이디가 없는 기록은 인정 안 함
 setInterval(()=>{try{dvSig()}catch(_){}},3000);
+/* 관리자 표시 확인: 제작자와 완전히 별도 · 관리자 도장이 있는 폰만 (아이디·이름)에 도장을 찍을 수 있음 */
+const AMOK=new Set(),AMS={k:'',s:'',p:null,pk:''};
+function amSig(){const nm=NET.me.name;if(!NET.me.adm||!nm||!sgHave())return '';const k=PID+'|'+nm;   // 내 관리자 도장
+  if(AMS.k===k)return AMS.s;
+  if(!AMS.p||AMS.pk!==k){AMS.pk=k;AMS.p=SG.sign(sgMsg('am',PID,nm)).then(s=>{if(s){AMS.k=k;AMS.s=s}AMS.p=null}).catch(()=>{AMS.p=null})}
+  return ''}
+const amOk=(pid,name,as)=>{if(!/^[A-Z2-9]{6}$/.test(pid||'')||typeof as!=='string'||as.length!==86)return false;const nm=String(name||'');
+  if(!sgOk(['am',pid,nm],as))return false;AMOK.add(pid+'|'+nm);return true};
+function amShown(x){                                // 이 사람 이름 옆에 '관리자'를 붙여도 되는지
+  if(!x)return false;const nm=String(x.name!=null?x.name:(x.n||'')),pid=x.pid||x.p||'';
+  if(NET.me.adm&&sgHave()&&(x===NET.me||(pid?pid===PID:nm===NET.me.name)))return true;
+  if(typeof x.as==='string'&&x.as&&amOk(pid,nm,x.as))return true;
+  return !!pid&&AMOK.has(pid+'|'+nm)}
+setInterval(()=>{try{amSig()}catch(_){}},3000);
 /* ---------- 보스전 랭킹 · 칭호 ---------- */
 var BOSSDB={r:[],c:{}},BOSSREC=null;
 const BOSS_MAX=2000;                                      // 저장하고 보여 주는 스피드런 기록 최대 개수 (사실상 제한 없음)
@@ -7825,7 +7840,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!NET.s
 window.addEventListener('pagehide',bhAudioOff);window.addEventListener('blur',bhAudioOff);   // 앱 복귀 시 시간 점프/소리 끊김 방지
 /* ---------- 온라인 매칭 (로비에서 오른쪽으로 넘기면 나오는 화면) ---------- */
 const NET={admQ:[],admHist:[],screen:'lobby',state:'idle',searchId:0,peers:[],conn:null,host:false,match:false,sim:false,anim:false,
-  seed:0,mySide:null,me:{name:'',dev:false,tst:false},op:null,myCh:null,pick:null,picking:false,
+  seed:0,mySide:null,me:{name:'',dev:false,tst:false,adm:false},op:null,myCh:null,pick:null,picking:false,
   step:0,acc:0,hist:new Map(),pend:[],endW:undefined,localW:undefined,waitEnd:false,shown:false,shownW:undefined,
   myDir:null,opDir:null,aiming:false,aimEnded:false,goSent:false,lastOpChat:0,umWin:false};
 const NET_PROTO='k9m37',NET_SLOTS=4,NET_SNAP=30;   // 매칭·방 통신 번호. 복사된 앱(옛 번호 b4931에 고정)과 분리하려고 바꿈. 바꾸면 업데이트 안 한 폰은 새로고침해야 매칭됨
@@ -7843,7 +7858,7 @@ const QC_ALL=NET_CHAT_BASE.map((t,i)=>['b'+i,t,0]).concat(QC_SHOP);   // 빠른 
 const qcIdx=k=>QC_ALL.findIndex(x=>x[0]===k),QC_MAX=6;   // QC_MAX: 빠른 채팅 창에 넣을 수 있는 최대 개수
 const NET_CHAT=NET_CHAT_BASE.concat(QC_SHOP.map(x=>x[1]));   // 보내는 번호: 0~5 기본 · 6부터 상점 채팅 (받는 쪽은 번호로 문구를 찾음)
 function chNm(n){return n==='슬계'?'슬라임계':n}   // 예전 이름 → 지금 이름 (슬계 → 슬라임계)
-try{NET.me.name=localStorage.getItem('bftNick')||'';NET.me.dev=localStorage.getItem('bftDev')==='1'&&sgHave();NET.me.tst=!NET.me.dev&&localStorage.getItem('bftTst')==='1';NET.pick=chNm(localStorage.getItem('bftPick')||'')||null}catch(e){}
+try{NET.me.name=localStorage.getItem('bftNick')||'';NET.me.adm=localStorage.getItem('bftAdmB')==='1'&&sgHave();NET.me.dev=!NET.me.adm&&localStorage.getItem('bftDev')==='1'&&sgHave();NET.me.tst=!NET.me.adm&&!NET.me.dev&&localStorage.getItem('bftTst')==='1';NET.pick=chNm(localStorage.getItem('bftPick')||'')||null}catch(e){}
 const netEsc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const WRENCH='<svg class="wrench" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="10.3" y="9.6" width="3.4" height="13" rx="1.5" fill="#1d5cff" stroke="#0a2f8f" stroke-width="1.1"/><path d="M7.2 1.6h9.3a.9.9 0 0 1 .9.9v7.4a.9.9 0 0 1-.9.9h-6.3V8.1h3.9V5.3H7.2a.9.9 0 0 1-.9-.9v-1.9a.9.9 0 0 1 .9-.9z" fill="#1d5cff" stroke="#0a2f8f" stroke-width="1.1" stroke-linejoin="round"/><rect x="7.6" y="7.2" width="6.6" height="2.4" rx=".6" fill="#1d5cff" stroke="#0a2f8f" stroke-width="1.1"/><path d="M10.6 11.6h2.8M10.6 13.1h2.8" stroke="#0a2f8f" stroke-width=".9" stroke-linecap="round"/></g></svg>';
 const netHalf=n=>{n=chNm(n);return [...document.querySelectorAll('.modal .half[data-name]')].find(h=>h.dataset.name===n)};
@@ -7852,8 +7867,8 @@ const netCol=n=>{const h=netHalf(n);if(!h)return '#5f6467';return NET_COL[h.data
 const netSlot=i=>'bftball-'+NET_PROTO+'-q'+i;
 const netOpp=()=>NET.mySide==='left'?'right':'left';
 function netSend(o){try{if(NET.conn&&NET.conn.open)NET.conn.send(o)}catch(e){}}
-const roleOf=x=>x&&x.dev&&dvShown(x)?'d':(x&&x.tst?'t':'');   // 제작자 'd' · 테스터 't'
-const rtag=r=>r===true||r==='d'?'<span class="devtxt">제작자</span>':(r==='t'?'<span class="devtxt">테스터</span>':'');
+const roleOf=x=>x&&x.adm&&amShown(x)?'a':(x&&x.dev&&dvShown(x)?'d':(x&&x.tst?'t':''));   // 관리자 'a' · 제작자 'd' · 테스터 't'
+const rtag=r=>r==='a'?'<span class="devtxt">관리자</span>':(r===true||r==='d'?'<span class="devtxt">제작자</span>':(r==='t'?'<span class="devtxt">테스터</span>':''));
 function netWho(info,cls,me){const chip=me?'<i class="nme">나</i>':'',cs=csFor(info)||{};return '<span class="nwho'+(cls?' '+cls:'')+'"><span class="nwl">'+(me==='r'?chip:'')+'<span class="nwn">'+csSpan(netEsc(info.name),cs.c)+'</span>'+rtag(roleOf(info))+(info.tl&&cs.t?'<span class="'+ttcl(cs.t)+'">'+netEsc(cs.t)+'</span>':'')+(me&&me!=='r'?chip:'')+'</span>'+'</span>'}
 
 /* 화면 넘기기: 로비 ⇄ 온라인 (반쯤 걸친 상태로 멈추지 않고 항상 둘 중 하나) */
@@ -7886,16 +7901,16 @@ function netDots(){const k=NET.screen==='online'?0:1;document.querySelectorAll('
 /* 이름 정하기 · 캐릭터 고르기 */
 const onlEl=document.querySelector('.onl'),nmIn=onlEl.querySelector('.nmin'),nmMsg=onlEl.querySelector('.nmmsg'),chBtn=onlEl.querySelector('.chpick');
 function netMsg(t,cls){nmMsg.textContent=t;nmMsg.className='nmmsg '+cls;nmMsg.getAnimations().forEach(a=>a.cancel());nmMsg.animate([{opacity:0,transform:'translateY(-3px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'})}
-function nameSync(nm,dev,tst){                      // 온라인 이름 = 프로필 이름 (한 곳에서 바꾸면 둘 다 바뀜)
-  NET.me.name=nm;NET.me.dev=!!dev;NET.me.tst=!dev&&!!tst;PROF.name=nm;PROF.dev=NET.me.dev;PROF.tst=NET.me.tst;
-  try{localStorage.setItem('bftNick',nm);localStorage.setItem('bftDev',NET.me.dev?'1':'0');localStorage.setItem('bftTst',NET.me.tst?'1':'0')}catch(e){}
+function nameSync(nm,dev,tst,adm){                      // 온라인 이름 = 프로필 이름 (한 곳에서 바꾸면 둘 다 바뀜) · adm(관리자)은 제작자·테스터와 별도
+  NET.me.name=nm;NET.me.adm=!!adm;NET.me.dev=!adm&&!!dev;NET.me.tst=!adm&&!dev&&!!tst;PROF.name=nm;PROF.adm=NET.me.adm;PROF.dev=NET.me.dev;PROF.tst=NET.me.tst;
+  try{localStorage.setItem('bftNick',nm);localStorage.setItem('bftAdmB',NET.me.adm?'1':'0');localStorage.setItem('bftDev',NET.me.dev?'1':'0');localStorage.setItem('bftTst',NET.me.tst?'1':'0')}catch(e){}
   try{profSave()}catch(_){}setTimeout(()=>{try{csPub()}catch(_){}},0);try{netPaintOnl()}catch(_){}}
-function netSaveName(){                              // 온라인 화면: 이름 코드 적용 (이름은 프로필에서 바꿈)
-  const raw=nmIn.value.trim(),dev0=/^(\s*\[\s*bft48\s*\]\s*)+$/i.test(raw)&&sgHave(),tst0=/^(\s*\[\s*tst8\s*\]\s*)+$/i.test(raw);
+function netSaveName(){                              // 온라인 화면: 이름 코드 적용 (이름은 프로필에서 바꿈) · 관리자[bft10]는 제작자[bft48]·테스터[tst8]와 완전히 별도
+  const raw=nmIn.value.trim(),adm0=/^(\s*\[\s*bft10\s*\]\s*)+$/i.test(raw)&&sgHave(),dev0=!adm0&&/^(\s*\[\s*bft48\s*\]\s*)+$/i.test(raw)&&sgHave(),tst0=!adm0&&!dev0&&/^(\s*\[\s*tst8\s*\]\s*)+$/i.test(raw);
   if(!raw){netMsg('이름 코드를 입력해 주세요','bad');return false}
-  if(!dev0&&!tst0){netMsg('올바른 이름 코드가 아니에요','bad');return false}
+  if(!adm0&&!dev0&&!tst0){netMsg('올바른 이름 코드가 아니에요','bad');return false}
   if(!NET.me.name){netMsg('프로필에서 이름부터 정해 주세요!','bad');return false}
-  nameSync(NET.me.name,dev0,!dev0&&tst0);nmIn.value='';nmIn.blur();netMsg('이름 코드가 적용되었어요!','ok');return true}
+  nameSync(NET.me.name,dev0,tst0,adm0);nmIn.value='';nmIn.blur();netMsg('이름 코드가 적용되었어요!','ok');return true}
 onlEl.querySelector('.nmok').addEventListener('click',()=>netSaveName());
 nmIn.addEventListener('keydown',e=>{if(e.key==='Enter')netSaveName()});
 chBtn.addEventListener('click',()=>{if(NET.state!=='idle')return;NET.picking=true;openM()});
@@ -7913,7 +7928,7 @@ function netPickClick(e){
   if(nmMsg.classList.contains('bad'))nmMsg.textContent='';   // 고르고 나면 '캐릭터부터 골라주세요!' 문구는 지움
 }
 function netPaintOnl(){
-  onlEl.querySelector('.nmrow').classList.toggle('dev',!!NET.me.dev&&!!NET.me.name);onlEl.querySelector('.nmrow').classList.toggle('tst',!NET.me.dev&&!!NET.me.tst&&!!NET.me.name);
+  onlEl.querySelector('.nmrow').classList.toggle('adm',!!NET.me.adm&&!!NET.me.name);onlEl.querySelector('.nmrow').classList.toggle('dev',!NET.me.adm&&!!NET.me.dev&&!!NET.me.name);onlEl.querySelector('.nmrow').classList.toggle('tst',!NET.me.adm&&!NET.me.dev&&!!NET.me.tst&&!!NET.me.name);
   const p=NET.pick&&(NET.pick==='random'||netHalf(NET.pick))?NET.pick:null;
   chBtn.querySelector('span').textContent=p?(p==='random'?'랜덤':p):'캐릭터 선택';
   chBtn.classList.toggle('set',!!p);chBtn.style.setProperty('--cc',p&&p!=='random'?netCol(p):'#fff');
@@ -8028,9 +8043,9 @@ function netPeer(id){return new Promise((res,rej)=>{
   p.on('open',()=>{if(done)return;done=true;bgC(to);res(p)});
   p.on('error',e=>{if(done)return;done=true;bgC(to);netKill(p);rej(e||{})});
 })}
-const netInfo=()=>({name:NET.me.name,dev:!!NET.me.dev,ds:NET.me.dev?dvSig():'',tst:!NET.me.dev&&!!NET.me.tst,ch:NET.myCh,pid:PID});
-function netCleanInfo(d){let n=String(d&&d.name||'').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ !?.~()]/g,'').replace(/\s+/g,' ').trim();if(!/[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/.test(n)||modCheck(n).bad)n='';const pid=/^[A-Z2-9]{6}$/.test(d&&d.pid)?d.pid:'',name=[...(n||'???')].slice(0,NMX).join(''),dev=!!(d&&d.dev)&&dvOk(pid,name,d.ds);   // 제작자는 도장이 맞아야 인정
-  return {pid,name,dev,ds:dev?String(d.ds):'',tst:!(d&&d.dev)&&!!(d&&d.tst),ch:netHalf(d&&d.ch)?chNm(d.ch):'더미'}}
+const netInfo=()=>({name:NET.me.name,adm:!!NET.me.adm,as:NET.me.adm?amSig():'',dev:!!NET.me.dev,ds:NET.me.dev?dvSig():'',tst:!NET.me.adm&&!NET.me.dev&&!!NET.me.tst,ch:NET.myCh,pid:PID});
+function netCleanInfo(d){let n=String(d&&d.name||'').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ !?.~()]/g,'').replace(/\s+/g,' ').trim();if(!/[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/.test(n)||modCheck(n).bad)n='';const pid=/^[A-Z2-9]{6}$/.test(d&&d.pid)?d.pid:'',name=[...(n||'???')].slice(0,NMX).join(''),adm=!!(d&&d.adm)&&amOk(pid,name,d.as),dev=!adm&&!!(d&&d.dev)&&dvOk(pid,name,d.ds);   // 관리자·제작자는 도장이 맞아야 인정
+  return {pid,name,adm,as:adm?String(d.as):'',dev,ds:dev?String(d.ds):'',tst:!adm&&!(d&&d.dev)&&!!(d&&d.tst),ch:netHalf(d&&d.ch)?chNm(d.ch):'더미'}}
 function netJoin(me,id){return new Promise(res=>{
   let done=false,c=null,to=0;
   const fin=r=>{if(done)return;done=true;bgC(to);try{me.off('error',onErr)}catch(_){}if(r!=='ok'&&c){try{c.close()}catch(_){}}res(r)};
@@ -8667,11 +8682,11 @@ var SPEC={list:null,t:0,joining:null,sig:''};
 var miAt=0;
 const toHub=o=>{if(PRES.hub)presHubData(null,o);else if(PRES.conn&&PRES.conn.open){try{PRES.conn.send(o)}catch(_){}}};
 const hubReply=(c,o)=>{if(c){try{if(c.open)c.send(o)}catch(_){}}else presCliData(o)};
-function miMine(){return NET.match&&!NET.spec&&NET.seed!=null?{k:String(NET.seed|0),pid:PID,name:NET.me.name||'?',ch:NET.myCh||'',side:NET.mySide,md:NET.mp?NET.mp.mode:'1v1',dev:!!NET.me.dev,ds:NET.me.dev?dvSig():'',tst:!NET.me.dev&&!!NET.me.tst,sim:!!NET.sim,host:!!NET.host,ov:!!over}:null}
+function miMine(){return NET.match&&!NET.spec&&NET.seed!=null?{k:String(NET.seed|0),pid:PID,name:NET.me.name||'?',ch:NET.myCh||'',side:NET.mySide,md:NET.mp?NET.mp.mode:'1v1',adm:!!NET.me.adm,as:NET.me.adm?amSig():'',dev:!!NET.me.dev,ds:NET.me.dev?dvSig():'',tst:!NET.me.adm&&!NET.me.dev&&!!NET.me.tst,sim:!!NET.sim,host:!!NET.host,ov:!!over}:null}
 function miClean(m){if(!m||typeof m!=='object')return null;
   if(!/^-?\d{1,12}$/.test(String(m.k))||!/^[A-Z2-9]{6}$/.test(m.pid))return null;
-  const dv=!!m.dev&&dvOk(m.pid,[...String(m.name||'?')].slice(0,NMX).join(''),m.ds);
-  return {k:String(m.k),pid:m.pid,name:[...String(m.name||'?')].slice(0,NMX).join(''),ch:String(m.ch||'').slice(0,12),side:MP_ALL.includes(m.side)?m.side:'left',md:MP_MAX[m.md]?m.md:'1v1',dev:dv,ds:dv?String(m.ds):'',tst:!m.dev&&!!m.tst,sim:!!m.sim,host:!!m.host,ov:!!m.ov}}
+  const nm0=[...String(m.name||'?')].slice(0,NMX).join(''),am=!!m.adm&&amOk(m.pid,nm0,m.as),dv=!am&&!!m.dev&&dvOk(m.pid,nm0,m.ds);
+  return {k:String(m.k),pid:m.pid,name:nm0,ch:String(m.ch||'').slice(0,12),side:MP_ALL.includes(m.side)?m.side:'left',md:MP_MAX[m.md]?m.md:'1v1',adm:am,as:am?String(m.as):'',dev:dv,ds:dv?String(m.ds):'',tst:!am&&!m.dev&&!!m.tst,sim:!!m.sim,host:!!m.host,ov:!!m.ov}}
 setInterval(()=>{                                   // 내 경기 상태를 모임 자리에 알림 (바뀔 때 + 8초마다)
   const m=miMine(),sig=JSON.stringify(m&&[m.k,m.sim,m.ov,m.host,m.ch]),now=Date.now();
   if(sig===SPEC.mi&&now-miAt<8000)return;SPEC.mi=sig;miAt=now;
@@ -8705,8 +8720,8 @@ function spHub(c,d){                                // 모임 자리가 받은 �
   if(d.t==='sd'){if(d.o&&typeof d.o==='object')spFan(k,d.o,who);return}
   if(d.t==='sc'&&d.cheer){const n=String(d.n||'관전자').slice(0,NMX),m={t:'sc',k,cheer:1,n};for(const x of spMembers(k))hubReply(x.c,m);spFan(k,{a:'cheer',n},who);return}   // 관전자 폭죽 응원
   if(d.t==='sc'){
-    const sn=String(d.n||'').slice(0,NMX),dv=!!d.dev&&dvOk(d.pid,sn,d.ds),m={t:'sc',k,txt:String(d.txt||'').slice(0,30),n:sn,dev:dv,pid:dv?d.pid:'',ds:dv?String(d.ds):'',tst:!d.dev&&!!d.tst};
-    for(const x of spMembers(k))hubReply(x.c,m);spFan(k,{a:'achat',n:m.n,dev:m.dev,pid:m.pid,ds:m.ds,tst:m.tst,txt:m.txt},who)}
+    const sn=String(d.n||'').slice(0,NMX),am=!!d.adm&&amOk(d.pid,sn,d.as),dv=!am&&!!d.dev&&dvOk(d.pid,sn,d.ds),m={t:'sc',k,txt:String(d.txt||'').slice(0,30),n:sn,adm:am,dev:dv,pid:(am||dv)?d.pid:'',as:am?String(d.as):'',ds:dv?String(d.ds):'',tst:!am&&!d.dev&&!!d.tst};
+    for(const x of spMembers(k))hubReply(x.c,m);spFan(k,{a:'achat',n:m.n,adm:m.adm,dev:m.dev,pid:m.pid,as:m.as,ds:m.ds,tst:m.tst,txt:m.txt},who)}
 }
 /* 선수 폰: 관전 요청을 받으면 (방장 쪽이) 경기 정보와 0.25초마다 상태를 보냄 */
 function specOut(o){if(!NET.spK||String(NET.seed|0)!==NET.spK||Date.now()-(NET.spT||0)>20000)return;toHub({t:'sd',k:NET.spK,o})}
@@ -8821,7 +8836,7 @@ function specData(o){
 }
 function specSay(t){                                // 어드민이 관전 중에 보내는 채팅: 선수 채팅창에만 나옴
   if(!admIs())return;const now=Date.now();if(now-(NET.spSay||0)<500)return;NET.spSay=now;
-  toHub({t:'sc',k:NET.spec.k,txt:t,n:NET.me.name||'관리자',dev:!!NET.me.dev,pid:PID,ds:NET.me.dev?dvSig():'',tst:!NET.me.dev&&!!NET.me.tst});
+  toHub({t:'sc',k:NET.spec.k,txt:t,n:NET.me.name||'관리자',adm:!!NET.me.adm,dev:!!NET.me.dev,pid:PID,as:NET.me.adm?amSig():'',ds:NET.me.dev?dvSig():'',tst:!NET.me.adm&&!NET.me.dev&&!!NET.me.tst});
   chatLogLine(NET.me.name||'관리자',roleOf(NET.me),t,true);
 }
 function specLeave(){
@@ -9290,13 +9305,13 @@ function gcNewRender(box){                           // 단체 대화 만들기:
   if(box._h===h)return;box._h=h;box._chat='gnew';box.innerHTML=h;if(tv)box.querySelector('.gctitle').value=tv}
 {let last=null;setInterval(()=>{const n=NET.me.name||'';if(last!==null&&n&&n!==last)cldSoon(2000);last=n},1000)}   // 이름을 정하거나 바꾸면 바로 저장소에 등록 (친구가 아이디로 찾을 수 있게)
 /* 프로필: 내 이름·아이디·온라인 전적·많이 쓴 캐릭터 (전적은 이 폰에만 저장) */
-var PROF={w:0,l:0,d:0,ch:{},k:'',r:'',c:'',name:'',dev:false,tst:false};
+var PROF={w:0,l:0,d:0,ch:{},k:'',r:'',c:'',name:'',dev:false,tst:false,adm:false};
 var PRS={edit:false};
-try{const v=JSON.parse(localStorage.getItem('bftProf')||'null');if(v&&typeof v==='object'){PROF.name=typeof v.name==='string'?[...v.name].slice(0,NMX).join(''):'';PROF.dev=!!v.dev&&!!PROF.name&&sgHave();PROF.tst=!PROF.dev&&!!v.tst&&!!PROF.name;PROF.w=v.w|0;PROF.l=v.l|0;PROF.d=v.d|0;PROF.k=String(v.k||'');PROF.r=String(v.r||'');PROF.c=String(v.c||'');
+try{const v=JSON.parse(localStorage.getItem('bftProf')||'null');if(v&&typeof v==='object'){PROF.name=typeof v.name==='string'?[...v.name].slice(0,NMX).join(''):'';PROF.adm=!!v.adm&&!!PROF.name&&sgHave();PROF.dev=!PROF.adm&&!!v.dev&&!!PROF.name&&sgHave();PROF.tst=!PROF.adm&&!PROF.dev&&!!v.tst&&!!PROF.name;PROF.w=v.w|0;PROF.l=v.l|0;PROF.d=v.d|0;PROF.k=String(v.k||'');PROF.r=String(v.r||'');PROF.c=String(v.c||'');
   if(v.ch&&typeof v.ch==='object')for(const n in v.ch){const o=v.ch[n];if(o&&(o.g|0)>0){const q=PROF.ch[chNm(n)]||{g:0,w:0};PROF.ch[chNm(n)]={g:q.g+(o.g|0),w:q.w+Math.min(o.g|0,o.w|0)}}}}}catch(e){}
 function profSave(){try{localStorage.setItem('bftProf',JSON.stringify(PROF))}catch(e){}}
-if(NET.me.name){if(PROF.name!==NET.me.name||PROF.dev!==!!NET.me.dev||PROF.tst!==!!NET.me.tst){PROF.name=NET.me.name;PROF.dev=!!NET.me.dev;PROF.tst=!!NET.me.tst;profSave()}}   // 예전에 따로 정한 이름은 온라인 이름으로 맞춤
-else if(PROF.name){NET.me.name=PROF.name;NET.me.dev=PROF.dev;NET.me.tst=PROF.tst;try{localStorage.setItem('bftNick',PROF.name);localStorage.setItem('bftDev',PROF.dev?'1':'0');localStorage.setItem('bftTst',PROF.tst?'1':'0')}catch(e){}}
+if(NET.me.name){if(PROF.name!==NET.me.name||PROF.adm!==!!NET.me.adm||PROF.dev!==!!NET.me.dev||PROF.tst!==!!NET.me.tst){PROF.name=NET.me.name;PROF.adm=!!NET.me.adm;PROF.dev=!!NET.me.dev;PROF.tst=!!NET.me.tst;profSave()}}   // 예전에 따로 정한 이름은 온라인 이름으로 맞춤
+else if(PROF.name){NET.me.name=PROF.name;NET.me.adm=PROF.adm;NET.me.dev=PROF.dev;NET.me.tst=PROF.tst;try{localStorage.setItem('bftNick',PROF.name);localStorage.setItem('bftAdmB',PROF.adm?'1':'0');localStorage.setItem('bftDev',PROF.dev?'1':'0');localStorage.setItem('bftTst',PROF.tst?'1':'0')}catch(e){}}
 function profAdd(r,ch,d){PROF[r]=Math.max(0,(PROF[r]|0)+d);if(ch){const o=PROF.ch[ch]||(PROF.ch[ch]={g:0,w:0});o.g=Math.max(0,o.g+d);if(r==='w')o.w=Math.max(0,o.w+d);o.w=Math.min(o.w,o.g);if(!o.g)delete PROF.ch[ch]}}
 function profRec(side){                           // 온라인 경기 결과 기록 (결과가 나중에 바로잡히면 앞의 기록을 고침)
   if(NET.spec||!NET.mySide)return;
@@ -9591,7 +9606,7 @@ async function accHash(pw,salt){                     // 비밀번호는 그대�
     return hexOf(await crypto.subtle.deriveBits({name:'PBKDF2',salt:salt8,iterations:150000,hash:'SHA-256'},k,256))}catch(e){}}
   return pbkdf2Js(pwB,salt8,150000)}   // 브라우저 기능을 못 쓰는 환경(https 가 아닌 주소 등)에서는 직접 계산 — 결과는 같음
 function accProf(){const top={};Object.entries(PROF.ch).sort((a,b)=>b[1].g-a[1].g).slice(0,10).forEach(([n,o])=>top[n]={g:o.g|0,w:o.w|0});
-  return {n:NET.me.name||'',dv:NET.me.dev?1:0,ts:NET.me.tst?1:0,pn:PROF.name||'',pdv:PROF.dev?1:0,pts:PROF.tst?1:0,w:PROF.w|0,l:PROF.l|0,d:PROF.d|0,ch:top,pt:Math.floor(PT.t/60000),ul:unlkGet(),sh:shSnap()}}
+  return {n:NET.me.name||'',am:NET.me.adm?1:0,dv:NET.me.dev?1:0,ts:NET.me.tst?1:0,pn:PROF.name||'',pam:PROF.adm?1:0,pdv:PROF.dev?1:0,pts:PROF.tst?1:0,w:PROF.w|0,l:PROF.l|0,d:PROF.d|0,ch:top,pt:Math.floor(PT.t/60000),ul:unlkGet(),sh:shSnap()}}
 function accMerge(d){                                 // 저장소에 내 계정(비밀번호 확인값 + 프로필) 올림
   if(Object.keys(ACC_RS).length){if(!d.ac||typeof d.ac!=='object'||Array.isArray(d.ac))d.ac={};for(const id in ACC_RS){const r=ACC_RS[id],o=d.ac[id];if(o&&(+o.u||0)>=r.u)continue;d.ac[id]={s:r.s,h:r.h,u:r.u,v:2,p:o&&o.p?o.p:{}};if(o&&+o.c>0)d.ac[id].c=+o.c}}   // 관리자 비밀번호 초기화
   if(!ACC)return;if(!d.ac||typeof d.ac!=='object'||Array.isArray(d.ac))d.ac={};
@@ -9629,9 +9644,9 @@ async function accLogin(id,pw){                       // 다른 아이디로 로
     for(const k of ['bftDm','bftGc','bftFr','bftPen','bftPenLog','bftMyChat','bftAdmDm','bftWc','bftMlA','bftMlL'])localStorage.removeItem(k);   // 이 폰에 남은 예전 아이디 기록은 비움
     document.cookie='bftPen=;max-age=0;path=/';
     stSet('bftPid',id,true);localStorage.setItem('bftAcc',JSON.stringify(Object.assign({id,s:a.s,h:a.h,u:+a.u||Date.now()},a.v===2||accPwOk(pw)?{v:2}:{},+a.c>0?{c:+a.c}:{})));
-    const nm=String(p.n||'').slice(0,NMX);localStorage.setItem('bftNick',nm);localStorage.setItem('bftDev',p.dv?'1':'0');localStorage.setItem('bftTst',p.ts?'1':'0');
+    const nm=String(p.n||'').slice(0,NMX);localStorage.setItem('bftNick',nm);localStorage.setItem('bftAdmB',p.am?'1':'0');localStorage.setItem('bftDev',p.dv?'1':'0');localStorage.setItem('bftTst',p.ts?'1':'0');
     const ch={};if(p.ch&&typeof p.ch==='object')for(const n in p.ch){const o=p.ch[n];if(o&&(o.g|0)>0){const m=chNm(String(n).slice(0,20)),q=ch[m]||{g:0,w:0};ch[m]={g:q.g+(o.g|0),w:q.w+Math.min(o.g|0,o.w|0)}}}
-    localStorage.setItem('bftProf',JSON.stringify({name:String(p.pn||'').slice(0,NMX),dev:!!p.pdv,tst:!!p.pts,w:p.w|0,l:p.l|0,d:p.d|0,ch,k:'',r:'',c:''}));
+    localStorage.setItem('bftProf',JSON.stringify({name:String(p.pn||'').slice(0,NMX),adm:!!p.pam,dev:!!p.pdv,tst:!!p.pts,w:p.w|0,l:p.l|0,d:p.d|0,ch,k:'',r:'',c:''}));
     localStorage.setItem('bftPt',JSON.stringify({t:Math.max(0,(p.pt|0)*60000),d:{}}));if(p.sh&&typeof p.sh==='object')localStorage.setItem('bftSh',JSON.stringify(p.sh));
     if(Array.isArray(p.ul))localStorage.setItem('bftUnlk',JSON.stringify(p.ul.filter(x=>typeof x==='string').slice(0,20)));
   }catch(e){return '이 폰에 저장할 수 없어요'}
@@ -9725,19 +9740,19 @@ async function accAct(a,b){
 const NM_PRICE=[0,100,500,1000,2000,4000,10000,20000];   // 이름 바꾸기: 1번째 무료 · 2번째 100 · … · 8번째 20000 · 그 뒤로는 2배씩
 const nmPrice=k=>Math.min(BL_MAX,k<=NM_PRICE.length?NM_PRICE[Math.max(1,k)-1]:NM_PRICE[NM_PRICE.length-1]*Math.pow(2,k-NM_PRICE.length));
 const nmNext=()=>nmPrice(SH.nn+1);
-function prSaveName(){                           // 프로필 이름: 온라인 이름과 따로. 제작자 코드는 이름에서 빼고 표시만 바꿈
+function prSaveName(){                           // 프로필 이름: 온라인 이름과 따로. 코드는 이름에서 빼고 표시만 바꿈. 관리자[bft10]는 제작자[bft48]·테스터[tst8]와 완전히 별도
   const inp=prEl.querySelector('.prnin'),msg=prEl.querySelector('.prmsg'),say=t=>{msg.textContent=t;msg.className='rmsg prmsg bad'};
-  const raw=inp.value,dev0=/\[\s*bft48\s*\]/i.test(raw)&&sgHave(),tst0=/\[\s*tst8\s*\]/i.test(raw),nm=raw.replace(/\[\s*(bft48|tst8)\s*\]/ig,'').replace(/\s+/g,' ').trim();
+  const raw=inp.value,adm0=/\[\s*bft10\s*\]/i.test(raw)&&sgHave(),dev0=!adm0&&/\[\s*bft48\s*\]/i.test(raw)&&sgHave(),tst0=!adm0&&!dev0&&/\[\s*tst8\s*\]/i.test(raw),nm=raw.replace(/\[\s*(bft10|bft48|tst8)\s*\]/ig,'').replace(/\s+/g,' ').trim();
   if(!nm){say('이름을 입력해 주세요');return}
   if(!/^[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ !?.~()]+$/.test(nm)){say('숫자·영어·한글·띄어쓰기·!·?·.·~·( )만 쓸 수 있어요');return}
   if(!/[0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ]/.test(nm)){say('띄어쓰기·기호만으로는 이름을 만들 수 없어요');return}
-  const dvc=dev0||(!tst0&&nm===PROF.name&&PROF.dev);
+  const amc=adm0||(!dev0&&!tst0&&nm===PROF.name&&PROF.adm),dvc=amc||dev0||(!tst0&&nm===PROF.name&&PROF.dev);
   if([...nm].length>(dvc?NMX:10)){say(dvc?'이름이 너무 길어요':'이름은 10글자까지 쓸 수 있어요');return}
   {const mc=modCheck(nm);if(mc.bad||mc.pi){say('사용할 수 없는 이름이에요');return}}
-  const dv=dev0||(!tst0&&nm===PROF.name&&PROF.dev),ts=!dv&&(tst0||(nm===PROF.name&&PROF.tst));
+  const am=amc,dv=!am&&(dev0||(!tst0&&nm===PROF.name&&PROF.dev)),ts=!am&&!dv&&(tst0||(nm===PROF.name&&PROF.tst));
   if(nm!==PROF.name){const pr=nmNext();if(SH.b<pr){say('볼이 모자라요 ('+BLF(pr)+'볼 필요)');return}   // 이름이 바뀔 때만 볼을 냄
     if(pr>0)blAdd(-pr);SH.nn++;shSave();blUi();if(pr>0)try{netToast('볼 -'+BLF(pr))}catch(_){}}
-  nameSync(nm,dv,ts);PRS.edit=false;prRender();
+  nameSync(nm,dv,ts,am);PRS.edit=false;prRender();
 }
 function pfTabs(t){return '<div class="pftabs"><button type="button" class="pftab'+(t==='pr'?' on':'')+'" data-pf="pr">프로필</button><button type="button" class="pftab'+(t==='fr'?' on':'')+'" data-pf="fr">친구</button><button type="button" class="pftab'+(t==='cz'?' on':'')+'" data-pf="cz">꾸미기</button></div>'}   // 프로필 · 친구를 한 창에서 탭으로
 function pfGo(t){const cur=frOpen()?'fr':czOpen()?'cz':prOpen()?'pr':'';if(t===cur)return;if(frOpen())frHide();if(prOpen())prHide();if(czOpen())czHide();if(t==='fr')frShow();else if(t==='cz')czShow();else prShow()}   // 프로필 · 친구 · 꾸미기
@@ -9769,7 +9784,7 @@ function prRender(){
   const nf=frFriends().length;
   prEl.querySelector('.prin').innerHTML=
     (PRS.edit?'<div class="rrow prnrow"><input class="rin prnin" maxlength="60" placeholder="프로필 이름 (10글자까지)" autocomplete="off" spellcheck="false" value="'+netEsc(PROF.name)+'"><button type="button" class="rbtn" data-p="save">저장</button></div><div class="rmsg prmsg"></div><div class="prsm">이번 이름 바꾸기: <b>'+(nmNext()?BLF(nmNext())+'볼':'무료')+'</b></div><div class="prcan"><button type="button" class="frsm" data-p="cancel">취소</button></div>'
-      :'<div class="prname">'+(PROF.name?netWho({name:PROF.name,dev:PROF.dev,tst:PROF.tst,pid:PID}):'<span class="prnone">이름 없음</span>')+'</div><div class="prcan"><button type="button" class="frsm" data-p="edit">'+(PROF.name?'이름 바꾸기':'이름 정하기')+' ('+(nmNext()?BLF(nmNext())+'볼':'무료')+')</button></div>')
+      :'<div class="prname">'+(PROF.name?netWho({name:PROF.name,adm:PROF.adm,dev:PROF.dev,tst:PROF.tst,pid:PID}):'<span class="prnone">이름 없음</span>')+'</div><div class="prcan"><button type="button" class="frsm" data-p="edit">'+(PROF.name?'이름 바꾸기':'이름 정하기')+' ('+(nmNext()?BLF(nmNext())+'볼':'무료')+')</button></div>')
     +(PRS.edit?'':ttRowHTML()+ncRowHTML())
     +'<div class="frme">내 아이디 <b>'+PID+'</b><button type="button" class="rcpy" data-p="copy">복사</button></div>'
     +(PRS.acc?accHTML()+'<div style="display:none">':'')
@@ -11173,7 +11188,7 @@ var WC={L:[],r:0};try{const v=JSON.parse(localStorage.getItem('bftWc')||'null');
 var WCLOG=[];try{if(admIs())WCLOG=JSON.parse(localStorage.getItem('bftWcLog')||'[]').filter(x=>x&&x.i).slice(-3000)}catch(e){}
 function wcClean(x){if(!x||typeof x!=='object'||typeof x.i!=='string')return null;const k=['u','ann','poll','pr'].includes(x.k)?x.k:'u';
   const o={i:x.i.slice(0,24),t:+x.t||0,k};
-  if(k==='u'){if(!FRID.test(x.p))return null;o.p=x.p;o.n=String(x.n||'?').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ !?.~()]/g,'').slice(0,NMX)||'?';o.dev=!!x.dev&&dvOk(o.p,o.n,x.ds);o.ds=o.dev?String(x.ds):'';o.tst=!x.dev&&!!x.tst;o.a=x.a?1:0;
+  if(k==='u'){if(!FRID.test(x.p))return null;o.p=x.p;o.n=String(x.n||'?').replace(/[^0-9A-Za-z가-힣ㄱ-ㅎㅏ-ㅣ !?.~()]/g,'').slice(0,NMX)||'?';o.adm=!!x.adm&&amOk(o.p,o.n,x.as);o.as=o.adm?String(x.as):'';o.dev=!o.adm&&!!x.dev&&dvOk(o.p,o.n,x.ds);o.ds=o.dev?String(x.ds):'';o.tst=!o.adm&&!x.dev&&!!x.tst;o.a=x.a?1:0;
     let m=String(x.m||'').replace(/\s+/g,' ').trim().slice(0,60);const mc=modCheck(m);if(mc.pi||mc.bad)m='***';if(!m)return null;o.m=m}
   else if(k==='ann'){o.m=String(x.m||'').slice(0,80);o.n=String(x.n||'').slice(0,NMX);o.ap=String(x.ap||'');o.at=+x.at||0;o.s=typeof x.s==='string'?x.s:'';
     if(!sgOk(['a',o.i.slice(1),o.m,o.ap,o.n,o.at],o.s))return null}   // 공지·투표 줄은 관리자 도장이 맞아야 (지난 채팅으로 가짜 공지를 끼워 넣지 못하게)
@@ -11189,7 +11204,7 @@ function wcMerge(L){if(!Array.isArray(L))return;let ch=false;for(const x of L.sl
 function wcHub(c,d){                                // 모임 자리: 받은 채팅에 시각을 붙여 모두에게
   if(d.t==='wch'){wcMerge(d.L);return}
   const from=c?c._pid:PID;if(!from||typeof d.m!=='string'||(c&&regKicked(from)))return;   // 추방 중인 아이디의 전체 채팅은 받지 않음
-  const x=wcClean({i:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),k:'u',p:from,n:d.n,dev:d.dev,ds:d.ds,tst:d.tst,a:d.a,m:d.m});if(!x)return;
+  const x=wcClean({i:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),k:'u',p:from,n:d.n,adm:d.adm,as:d.as,dev:d.dev,ds:d.ds,tst:d.tst,a:d.a,m:d.m});if(!x)return;
   wcAdd(x);for(const y of PRES.conns){try{if(y.open)y.send({t:'wc',x})}catch(_){}}}
 function wcGot(d){if(d.t==='wc')wcAdd(d.x);else if(d.t==='wch')wcMerge(d.L)}
 function wcSys(x){wcAdd(Object.assign({t:Date.now()},x))}
@@ -11204,7 +11219,7 @@ function wcSend(){
   const mc=modCheck(t);if(mc.pi){netToast('연락처·링크·아이디는 보낼 수 없어요');return}
   if(mc.bad){penWarn(t,mc.word);inp.value='';netToast('비속어가 감지되어 보내지 않았어요 (경고 '+PEN.w+'회'+(penBanned()?' · 채팅 금지 '+penText():'')+')');return}   // 전체 채팅은 합의 없이 항상 거름
   const now=Date.now();if(now-wcLast<1500){netToast('조금 천천히 보내 주세요');return}wcLast=now;
-  inp.value='';myChatAdd('[전체] '+t);toHub({t:'wc',m:t,n:NET.me.name,dev:!!NET.me.dev,ds:NET.me.dev?dvSig():'',tst:!NET.me.dev&&!!NET.me.tst,a:a?1:0})}
+  inp.value='';myChatAdd('[전체] '+t);toHub({t:'wc',m:t,n:NET.me.name,adm:!!NET.me.adm,as:NET.me.adm?amSig():'',dev:!!NET.me.dev,ds:NET.me.dev?dvSig():'',tst:!NET.me.adm&&!NET.me.dev&&!!NET.me.tst,a:a?1:0})}
 let wcEl=null,wcBtn=null;const wcOpen=()=>!!(wcEl&&!wcEl.hidden);
 function wcBuild(){
   wcBtn=document.createElement('button');wcBtn.type='button';wcBtn.className='wcbtn';wcBtn.setAttribute('aria-label','전체 채팅');
