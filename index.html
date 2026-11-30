@@ -7828,7 +7828,7 @@ const NET={admQ:[],admHist:[],screen:'lobby',state:'idle',searchId:0,peers:[],co
   seed:0,mySide:null,me:{name:'',dev:false,tst:false},op:null,myCh:null,pick:null,picking:false,
   step:0,acc:0,hist:new Map(),pend:[],endW:undefined,localW:undefined,waitEnd:false,shown:false,shownW:undefined,
   myDir:null,opDir:null,aiming:false,aimEnded:false,goSent:false,lastOpChat:0,umWin:false};
-const NET_PROTO='b4931',NET_SLOTS=4,NET_SNAP=30;
+const NET_PROTO='k9m37',NET_SLOTS=4,NET_SNAP=30;   // 매칭·방 통신 번호. 복사된 앱(옛 번호 b4931에 고정)과 분리하려고 바꿈. 바꾸면 업데이트 안 한 폰은 새로고침해야 매칭됨
 /* 온라인 모드: 1대1 · 2대2 · 1대1대1. 자리 순서 = 캐릭터를 놓는 순서 (모든 폰이 같아야 계산이 같음) */
 const MP_MAX={'1v1':2,'2v2':4,'ffa':4,'boss':4},MP_MIN={'1v1':2,'2v2':4,'ffa':3,'boss':1},MP_NAME={'1v1':'1대1','2v2':'2대2','ffa':'1대1대1대1','boss':'보스전'};
 const MP_SIDES={'2v2':['left','left2','right','right2'],'ffa':['left','right','left2','right2'],'boss':['left','right','left2','right2']};
@@ -11318,7 +11318,7 @@ setInterval(()=>{const s=presMy(),n=NET.me.name||'',qm=presQm(),sg=s+'|'+n+'|'+q
 function presMax(n){return ccuSet(ccuDay(),n,Date.now())}
 const presMy=()=>NET.spec?'i':(NET.state==='search'?'q':(NET.match?'m':(NET.room?'r':'i')));   // 내 상태: 매칭 중 / 경기 중 / 그 외
 const PRES={q:0,mt:0,st:'온라인 기능 불러오는 중',peer:null,conns:new Set(),hub:false,n:0,gen:0,to:0,last:0,conn:null};   // 15초마다 서로 신호를 주고받고, 40초 동안 소식이 없으면 끊긴 것으로 봄
-const PRES_ID='bftball-hub-4';   // 3.8.13부터 새 모임 자리 (예전 버전 폰이 자리를 맡으면 친구 상태·대화가 전달되지 않아서 분리)
+const PRES_ID='bftball-hub-5';   // 모임 자리(전체 채팅·친구). hub-4를 복사한 앱과 분리하려고 hub-5로 올림 (예전 버전 폰이 자리를 맡으면 친구 상태·대화가 전달되지 않아서 분리)
 function presKill(){clearTimeout(PRES.to);PRES.conn=null;if(PRES.peer){try{PRES.peer.destroy()}catch(_){}}PRES.peer=null;PRES.hub=false;PRES.conns.clear()}
 function presLater(ms){const g=PRES.gen;clearTimeout(PRES.to);PRES.to=setTimeout(()=>{if(g===PRES.gen)presTry()},ms==null?1200+Math.random()*2500:ms)}
 function presCast(){if(!PRES.hub)return;{const u=new Set([PID]);for(const c of PRES.conns)if(c.open!==false&&c._pid)u.add(c._pid);PRES.n=u.size}   // 동접: 같은 사람(아이디)은 창·연결이 여러 개여도 1명, 끊긴 연결·아직 인사 안 한 연결은 안 셈
