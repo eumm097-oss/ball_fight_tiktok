@@ -6373,7 +6373,7 @@ renderGuide();
    새 버전으로 올릴 때: PATCH_VERSION을 바꾸고, PATCH_NOTES 맨 앞에 새 항목을 추가한다.
    tag: nerf(빨강) / buff(초록) / adj(노랑) / rework(보라, 이펙트·연출을 완전히 갈아엎었을 때만 "리워크"라고만 적는다)
    한 줄에는 변경 한 가지만 적는다(여러 개면 줄을 나눈다). 같은 항목을 같은 버전 안에서 다시 고치면 새 줄을 더하지 말고 기존 줄을 최종 값으로 바꾼다(처음 값 → 최종 값). 이펙트·효과음의 변경 내용은 적지 않는다. chars/fx는 {who,tag,lines:[...]}, sys는 문자열 배열. */
-const PATCH_VERSION='4.13.76';
+const PATCH_VERSION='4.13.77';
 /* 줄 안의 색 표시: {+...} 좋아진 수치(초록) · {-...} 나빠진 수치(빨강) · {~...} 조정이면 중요한 부분(노랑) */
 const PATCH_NOTES=[
   {ver:'4.13.65',date:'2026-11-29',chars:[{who:'숏타민',tag:'buff',lines:['새 스킬 뽕삼뽕삼빠따빠따 {+추가}']},{who:'숏타민',tag:'nerf',lines:['뽕삼뽕삼빠따빠따 지속시간 {-7초 → 6초}','뽕삼뽕삼빠따빠따 중 각목 데미지 {-24 → 20}']}],fx:[],sys:[]},
@@ -7829,7 +7829,7 @@ const NET_CHAT_BASE=['안녕하세요!','줴줴이야','아니','나이스!','�
 const QC_SHOP=[['gg','GG',100],['yoi','요이',100],['gd','굿!',100],['kk','ㅋㅋㅋ',100],['one','한 판 더!',100],['ah','아깝다!',100],['wow','헐',100],['thx','감사합니다',100]];   // 상점에서 사는 빠른 채팅: [열쇠, 문구, 값] · 순서를 바꾸면 번호가 달라져 상대 화면에서 다른 말이 나오니 새 것은 맨 뒤에만 추가
 const qcOf=k=>QC_SHOP.find(x=>x[0]===k);
 const QC_ALL=NET_CHAT_BASE.map((t,i)=>['b'+i,t,0]).concat(QC_SHOP);   // 빠른 채팅 전부: [열쇠, 문구, 값] · 순서 = 보내는 번호
-const qcIdx=k=>QC_ALL.findIndex(x=>x[0]===k),QC_MAX=15;   // QC_MAX: 빠른 채팅 창에 넣을 수 있는 최대 개수
+const qcIdx=k=>QC_ALL.findIndex(x=>x[0]===k),QC_MAX=6;   // QC_MAX: 빠른 채팅 창에 넣을 수 있는 최대 개수
 const NET_CHAT=NET_CHAT_BASE.concat(QC_SHOP.map(x=>x[1]));   // 보내는 번호: 0~5 기본 · 6부터 상점 채팅 (받는 쪽은 번호로 문구를 찾음)
 function chNm(n){return n==='슬계'?'슬라임계':n}   // 예전 이름 → 지금 이름 (슬계 → 슬라임계)
 try{NET.me.name=localStorage.getItem('bftNick')||'';NET.me.dev=localStorage.getItem('bftDev')==='1'&&sgHave();NET.me.tst=!NET.me.dev&&localStorage.getItem('bftTst')==='1';NET.pick=chNm(localStorage.getItem('bftPick')||'')||null}catch(e){}
@@ -10968,11 +10968,11 @@ function shRenderQc(box){                          // 채팅 탭: 사면 빠른 
   const sc=box.querySelector('.shscroll'),st=sc?sc.scrollTop:0,s=SHS.qsel,x=qcOf(s),has=k=>SH.qc.includes(k);
   const h='<div class="shpv"><div class="shpvn"><span class="qcpv">'+netEsc(x?x[1]:'빠른 채팅')+'</span></div><small>'+(x?'미리보기':'사면 빠른 채팅 창에 생겨요')+'</small></div>'
     +'<div class="shsec"><b>빠른 채팅</b><span>'+SH.qc.length+' / '+QC_SHOP.length+'</span></div>'
-    +QC_SHOP.map(([k,n,p])=>'<button type="button" class="shrow'+(s===k?' sel':'')+'" data-sh="qs" data-v="'+k+'"><span class="shtc"><span class="qcpv">'+netEsc(n)+'</span></span><span class="shrt"><b>'+(has(k)?'산 채팅':BLB(p))+'</b></span></button>').join('');
+    +QC_SHOP.map(([k,n,p])=>'<button type="button" class="shrow'+(s===k?' sel':'')+'" data-sh="qs" data-v="'+k+'"><span class="shtc"><span class="qcpv">'+netEsc(n)+'</span></span><span class="shrt"><b>'+(has(k)?'':BLB(p))+'</b></span></button>').join('');
   let act;
   if(!x)act='<div class="shact"><span class="shat">눌러서 미리 보기</span></div>';
   else if(!has(s)){const can=SH.b>=x[2];act='<div class="shact"><span class="shat"><b>'+netEsc(x[1])+'</b> '+BLB(x[2])+'</span><button type="button" class="rbtn rgo shbuy" data-sh="buy"'+(can?'':' disabled')+'>'+(can?(BLF(x[2])+'볼로 사기'):'볼이 모자라요')+'</button></div>'}
-  else act='<div class="shact"><span class="shat"><b>'+netEsc(x[1])+'</b> 가지고 있어요 · 빠른 채팅에서 써요</span></div>';
+  else act='<div class="shact"><span class="shat"><b>'+netEsc(x[1])+'</b> 가지고 있어요 · 프로필 꾸미기에서 빠른 채팅에 넣어요</span></div>';
   box.innerHTML='<div class="shscroll">'+h+'</div>'+act;
   const n=box.querySelector('.shscroll');if(n)n.scrollTop=st}
 function shRenderMn(box){                          // 메인 탭: 일일 무료 볼
@@ -11011,7 +11011,7 @@ function shRender(){
   const n=box.querySelector('.shscroll');if(n)n.scrollTop=st}
 function shBuy(){
   if(SHS.tab==='qc'){const q=qcOf(SHS.qsel);if(!q||SH.qc.includes(q[0])||SH.b<q[2])return;
-    SHS.arm=0;clearTimeout(SHS.armT);blAdd(-q[2]);SH.qc.push(q[0]);if(SH.ql.length&&SH.ql.length<QC_MAX)SH.ql.push(q[0]);SH.bn++;shSave();csPub();blUi();try{acNote()}catch(_){}try{chatQ()}catch(_){}shRender();try{netToast('샀어요! 빠른 채팅에 생겼어요')}catch(_){}return}
+    SHS.arm=0;clearTimeout(SHS.armT);blAdd(-q[2]);SH.qc.push(q[0]);if(SH.ql.length&&SH.ql.length<QC_MAX)SH.ql.push(q[0]);SH.bn++;shSave();csPub();blUi();try{acNote()}catch(_){}try{chatQ()}catch(_){}shRender();try{netToast(qcLay().includes(q[0])?'샀어요! 빠른 채팅에 생겼어요':'샀어요! 빠른 채팅이 가득 차서 프로필 꾸미기에서 바꿔 넣어요')}catch(_){}return}
   const tt=SHS.tab==='tt',s=tt?SHS.tsel:SHS.sel;if(!s)return;
   const x=tt?ttShopOf(s):null,price=tt?(x?x[2]:0):BL_PRICE[s==='cu'||s==='rb'?s:'c'];
   if(tt?(!x||SH.ti.includes(s)):(s!=='cu'&&SH.own.includes(s)))return;if(SH.b<price)return;
