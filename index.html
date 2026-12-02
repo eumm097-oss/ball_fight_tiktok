@@ -6739,11 +6739,17 @@ document.querySelector('.more').addEventListener('click',()=>{const g=document.g
     if(t-lt<=400){lt=0;if(e.pointerType==='touch'){arm=true;setTimeout(()=>{if(arm){arm=false;admGate()}},700)}else admGate()}else lt=t});
   document.addEventListener('touchend',e=>{if(!arm)return;arm=false;if(e.cancelable)e.preventDefault();admGate()},{passive:false,capture:true});   // 폰: 두 번째 터치에서 손을 뗄 때 열고, 뒤따르는 마우스 이벤트를 막아서 키패드가 바로 닫히지 않게
   document.addEventListener('contextmenu',e=>{if(e.target.closest('.fxic'))e.preventDefault()});
+  let clt=0;                            // 일부 앱(웹뷰)은 pointer 이벤트가 안 와서, click 이벤트로도 똑같이 감지 (admGate는 중복 호출에 안전)
+  document.addEventListener('click',e=>{if(!e.target.closest('.credit'))return;
+    const t=performance.now();if(t-clt<=500){clt=0;admGate()}else clt=t});
   let gl=0,ga=false;                  // 얼음(슬로우II) 아이콘을 0.4초 안에 두 번 톡톡 누르면 게임 전용 패널
   document.addEventListener('pointerdown',e=>{if(!e.target.closest('.fxic[data-fx="슬로우II"]'))return;
     const t=performance.now();if(t-gl<=400){gl=0;ga=true}else{gl=t;ga=false}});
   document.addEventListener('pointerup',()=>{if(ga){ga=false;openAdmin(true)}});
   document.addEventListener('pointercancel',()=>{ga=false});
+  let gcl=0;                            // 위와 같은 이유: 얼음 아이콘도 click 이벤트로 한 번 더 감지
+  document.addEventListener('click',e=>{if(!e.target.closest('.fxic[data-fx="슬로우II"]'))return;
+    const t=performance.now();if(t-gcl<=500){gcl=0;openAdmin(true)}else gcl=t});
 })();
 const SFX_PRE=[['기본',[['punch','펀치'],['pop','쓰러짐']]],
   ['어둠속성 김켈리',[['bhSummon','우주의 반응'],['bhEnd','우주의 반응 끝'],['truth','진실이 거짓으로']]],
