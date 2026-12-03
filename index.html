@@ -6742,10 +6742,10 @@ document.querySelector('.more').addEventListener('click',()=>{const g=document.g
   let clt=0;                            // 일부 앱(웹뷰)은 pointer 이벤트가 안 와서, click 이벤트로도 똑같이 감지 (admGate는 중복 호출에 안전)
   document.addEventListener('click',e=>{if(!e.target.closest('.credit'))return;
     const t=performance.now();if(t-clt<=500){clt=0;admGate()}else clt=t});
-  let lpT=null,lpX=0,lpY=0;             // 일부 앱(웹뷰)은 더블탭 자체를 확대 제스처로 가로채서, 길게 누르기(0.8초)로도 열리게 함
+  let lpT=null,lpX=0,lpY=0;             // 일부 앱(웹뷰)은 더블탭 자체를 확대 제스처로 가로채서, 길게 누르기(0.4초)로도 열리게 함 · 앱의 네이티브 길게 누르기(보통 0.5초, 진동 발생)가 먼저 가로채 touchcancel을 보내기 전에 먼저 열려야 해서 그보다 짧게 둠
   const lpClear=()=>{if(lpT){clearTimeout(lpT);lpT=null}};
   document.addEventListener('touchstart',e=>{if(!e.target.closest('.credit'))return;lpClear();
-    const tc=e.touches[0];lpX=tc.clientX;lpY=tc.clientY;lpT=setTimeout(()=>{lpT=null;admGate()},800)},{passive:true});
+    const tc=e.touches[0];lpX=tc.clientX;lpY=tc.clientY;lpT=setTimeout(()=>{lpT=null;admGate()},400)},{passive:true});
   document.addEventListener('touchmove',e=>{if(!lpT)return;const tc=e.touches[0];if(Math.abs(tc.clientX-lpX)>12||Math.abs(tc.clientY-lpY)>12)lpClear()},{passive:true});
   document.addEventListener('touchend',lpClear);document.addEventListener('touchcancel',lpClear);
   let gl=0,ga=false;                  // 얼음(슬로우II) 아이콘을 0.4초 안에 두 번 톡톡 누르면 게임 전용 패널
@@ -6756,10 +6756,10 @@ document.querySelector('.more').addEventListener('click',()=>{const g=document.g
   let gcl=0;                            // 위와 같은 이유: 얼음 아이콘도 click 이벤트로 한 번 더 감지
   document.addEventListener('click',e=>{if(!e.target.closest('.fxic[data-fx="슬로우II"]'))return;
     const t=performance.now();if(t-gcl<=500){gcl=0;openAdmin(true)}else gcl=t});
-  let glpT=null,glpX=0,glpY=0;          // 얼음 아이콘도 길게 누르기(0.8초)로 열리게
+  let glpT=null,glpX=0,glpY=0;          // 얼음 아이콘도 길게 누르기(0.4초, 이유는 위 .credit과 같음)로 열리게
   const glpClear=()=>{if(glpT){clearTimeout(glpT);glpT=null}};
   document.addEventListener('touchstart',e=>{if(!e.target.closest('.fxic[data-fx="슬로우II"]'))return;glpClear();
-    const tc=e.touches[0];glpX=tc.clientX;glpY=tc.clientY;glpT=setTimeout(()=>{glpT=null;openAdmin(true)},800)},{passive:true});
+    const tc=e.touches[0];glpX=tc.clientX;glpY=tc.clientY;glpT=setTimeout(()=>{glpT=null;openAdmin(true)},400)},{passive:true});
   document.addEventListener('touchmove',e=>{if(!glpT)return;const tc=e.touches[0];if(Math.abs(tc.clientX-glpX)>12||Math.abs(tc.clientY-glpY)>12)glpClear()},{passive:true});
   document.addEventListener('touchend',glpClear);document.addEventListener('touchcancel',glpClear);
 })();
