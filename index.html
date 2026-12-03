@@ -341,7 +341,7 @@ body.scr-2v2 .hud>div.bleeding .status,body.in-mp .hud>div.bleeding .status{marg
 .credit{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:auto;bottom:calc(58px + env(safe-area-inset-bottom,0px));padding:4px 6px;margin-top:-4px;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:800 12px/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif;color:#6f7477;opacity:.55;letter-spacing:.2px;pointer-events:auto;user-select:none;z-index:3}
 .pidtag{position:absolute;left:14px;bottom:12px;font:500 11px/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif;color:#aaa;user-select:text;-webkit-user-select:text;letter-spacing:.03em}
 body.in-net .pidtag,.stage:has(.end:not([hidden])) .pidtag{display:none}
-.vtag{position:absolute;right:14px;bottom:12px;font:400 11px/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif;color:#aaa;pointer-events:auto;user-select:none}
+.vtag{position:absolute;right:14px;bottom:12px;font:400 11px/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif;color:#aaa;pointer-events:auto;user-select:none;touch-action:manipulation}
 .pnbtn{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top,0px));width:38px;height:38px;padding:5px;background:none;border:0;color:#8a8f92;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pnbtn svg{display:block;width:100%;height:100%}
 .pnbtn:active{color:#444}
@@ -6736,18 +6736,15 @@ document.querySelector('.more').addEventListener('click',()=>{const g=document.g
 /* ---------- 관리자 패널 ---------- */
 (function(){                           // 관리자 패널: 더블탭·길게누르기는 앱(웹뷰)이 자기 제스처로 가로채서(진동만 나고 안 열림) 다 빼고, 평범한 탭을 여러 번 세는 방식만 씀
   document.addEventListener('contextmenu',e=>{if(e.target.closest('.fxic'))e.preventDefault()});
-  let ctN=0,ctT=0;                      // 크레딧 글자를 평범하게(한 번씩 따로따로) 5번 톡톡 누르면 열림 (탭 사이 2초 넘으면 처음부터 다시 셈)
-  const ctTap=()=>{const t=performance.now();if(t-ctT>2000)ctN=0;ctT=t;ctN++;if(ctN>=5){ctN=0;admGate()}};
-  document.addEventListener('click',e=>{if(e.target.closest('.credit'))ctTap()});
-  document.addEventListener('touchend',e=>{if(e.target.closest('.credit'))ctTap()});
-  let gtN=0,gtT=0;                      // 얼음(슬로우II) 아이콘도 평범하게 5번 톡톡
-  const gtTap=()=>{const t=performance.now();if(t-gtT>2000)gtN=0;gtT=t;gtN++;if(gtN>=5){gtN=0;openAdmin(true)}};
-  document.addEventListener('click',e=>{if(e.target.closest('.fxic[data-fx="슬로우II"]'))gtTap()});
-  document.addEventListener('touchend',e=>{if(e.target.closest('.fxic[data-fx="슬로우II"]'))gtTap()});
-  let vtN=0,vtT=0;                      // 버전 글자(v4.x.x)를 평범하게 3번 톡톡 누르면 열림
-  const vtTap=()=>{const t=performance.now();if(t-vtT>2000)vtN=0;vtT=t;vtN++;if(vtN>=3){vtN=0;admGate()}};
-  document.addEventListener('click',e=>{if(e.target.closest('#vtag'))vtTap()});
-  document.addEventListener('touchend',e=>{if(e.target.closest('#vtag'))vtTap()});
+  let lastTE=0;                         // 폰은 한 번 탭하면 touchend 다음에 click이 또 와서 한 번 탭이 두 번으로 세졌음(그래서 2번째 탭에 열리고 3번째 탭이 바깥을 눌러 바로 닫힘) → touchend 뒤 0.8초 안에 오는 click은 같은 탭으로 보고 안 셈
+  document.addEventListener('touchend',()=>{lastTE=performance.now()},true);
+  const tapper=(sel,need,fn)=>{let n=0,t0=0;            // sel을 평범하게 need번 톡톡 누르면 fn (탭 사이 2초 넘으면 처음부터 다시 셈)
+    const hit=()=>{const t=performance.now();if(t-t0>2000)n=0;t0=t;if(++n>=need){n=0;fn()}};
+    document.addEventListener('touchend',e=>{if(e.target.closest&&e.target.closest(sel))hit()},true);
+    document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest(sel)&&performance.now()-lastTE>800)hit()},true)};
+  tapper('.credit',5,()=>admGate());                     // 크레딧 글자 5번
+  tapper('.fxic[data-fx="슬로우II"]',5,()=>openAdmin(true));   // 얼음(슬로우II) 아이콘 5번: 게임 전용 패널
+  tapper('#vtag',3,()=>admGate());                       // 버전 글자(v4.x.x) 3번
 })();
 const SFX_PRE=[['기본',[['punch','펀치'],['pop','쓰러짐']]],
   ['어둠속성 김켈리',[['bhSummon','우주의 반응'],['bhEnd','우주의 반응 끝'],['truth','진실이 거짓으로']]],
@@ -6840,9 +6837,9 @@ function admGate(){                              // 어드민 패널: 두 번 �
         ADM_OK=true;close();openAdmin();netToast('관리자 도장을 이 폰에 저장했어요')});return}
     if(h('bft:'+inp.value)===542645959){ADM_OK=true;close();openAdmin()}else{err.textContent='비밀번호가 틀렸습니다.';inp.value='';inp.focus()}};
   m.querySelector('.pwyes').addEventListener('click',ok);m.querySelector('.pwno').addEventListener('click',close);
-  const t0=performance.now();   // 열리자마자 들어온 바깥 터치로 닫히지 않게
-  m.addEventListener('pointerdown',e=>{if(e.target===m&&performance.now()-t0<350)e.preventDefault()});
-  m.addEventListener('click',e=>{if(e.target===m&&performance.now()-t0>=350)close()});inp.addEventListener('keydown',e=>{if(e.key==='Enter')ok();if(e.key==='Escape')close()});
+  m.addEventListener('pointerdown',e=>{if(e.target===m)e.preventDefault()});   // 바깥(어두운 곳)을 눌러도 안 닫히고 입력칸 포커스도 안 뺏김: 톡톡 누르다 한 번 더 누르면 바로 닫혀버려서 · 닫기는 '취소'로
+  m.addEventListener('mousedown',e=>{if(e.target===m)e.preventDefault()});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')ok();if(e.key==='Escape')close()});
   inp.focus();setTimeout(()=>{if(m.isConnected&&document.activeElement!==inp)inp.focus()},30);
 }
 let BOSS_UNLK=false;try{BOSS_UNLK=sessionStorage.getItem('bftBossAdm')==='1'&&sgHave()}catch(e){}
