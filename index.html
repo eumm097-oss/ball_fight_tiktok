@@ -6845,8 +6845,9 @@ function admGate(){                              // 어드민 패널: 두 번 �
 let BOSS_UNLK=false;try{BOSS_UNLK=sessionStorage.getItem('bftBossAdm')==='1'&&sgHave()}catch(e){}
 let BAG_UNLK=false;try{BAG_UNLK=sessionStorage.getItem('bftBagAdm')==='1'&&sgHave()}catch(e){}   // 샌드백: 비밀번호 1957
 const admBossNo=()=>ADM_G&&((MODE==='boss'&&!BOSS_UNLK)||(MODE==='bag'&&!BAG_UNLK));   // 이벤트(보스전·샌드백): 게임 전용 패널만 잠김 (보스 129 · 샌드백 1957을 넣어야 풀림) · 그냥 관리자 패널은 안 잠김
+const ADM_PID='9AEVCK';                           // 이 아이디만 전체 관리자 패널을 씀 · 다른 아이디는 도장이 있어도 게임 전용 패널(게임·캐릭터 탭)만 (아이디는 폰에서 바꿀 수 있어서, 아이디만으로는 절대 안 열리고 관리자 도장이 꼭 있어야 함)
 function openAdmin(g){
-  g=g===true;
+  g=g===true||PID!==ADM_PID;
   if(!g)try{localStorage.setItem('bftAdm','1')}catch(e){}                  // 떠 있는 관리자 창: 뒤를 막지 않아서 게임과 번갈아 터치 가능, 끌어서 옮기고 네모 아이콘으로 접기
   let w=document.querySelector('.adm');
   if(w&&!g&&w.classList.contains('admg')){clearInterval(w._iv);w.remove();w=null}   // 게임 전용이 떠 있으면 전체 패널로 바꿈
@@ -11300,8 +11301,9 @@ setInterval(()=>{if(wcOpen())wcRender()},1000);
 setInterval(()=>{const top=document.body.classList.contains('in-net')||!!document.querySelector('.rmodal:not([hidden]),.frmodal:not([hidden]),.mmodal:not([hidden]),.modal:not([hidden]),.pnmodal:not([hidden])');if(document.body.classList.contains('wc-top')!==top){document.body.classList.toggle('wc-top',top);if(wcBtn)wcBtnFit()}},300);   // 경기 중이나 창이 떠 있으면 버튼을 오른쪽 위로 비켜 둠
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wcBuild);else wcBuild();
 /* 관리자 도장이 있는 폰: 들어오면 관리자 패널이 기본으로 떠 있음 (비밀번호 없이 · 접으면 네모 아이콘) */
-(()=>{let done=false;const go=()=>{if(done)return;done=true;setTimeout(()=>{try{if(!sgHave()||document.querySelector('.adm'))return;
-  if(document.querySelector('.pwmodal'))return;ADM_OK=true;openAdmin()}catch(e){}},900)};
+(()=>{let done=false;const go=()=>{if(done)return;done=true;setTimeout(()=>{try{if(document.querySelector('.adm')||document.querySelector('.pwmodal'))return;
+  if(sgHave()){ADM_OK=true;openAdmin(PID!==ADM_PID);return}      // 도장이 있는 폰: 내 아이디면 전체 패널, 다른 아이디면 게임 전용 패널
+  if(PID===ADM_PID)admGate()}catch(e){}},900)};                  // 내 아이디인데 이 폰에 도장이 없으면 도장 코드 입력창이 바로 뜸
   if(document.readyState==='complete')go();else addEventListener('load',go)})();
 function srvWcRender(force){                         // 어드민 서버 탭: 접속자 · 전체 채팅 기록 (펼치고 접기)
   const w=document.querySelector('.adm');if(!w)return;const bx=w.querySelector('.srvwc'),n=w.querySelector('.srvwcn'),nw=w.querySelector('.srvnow');
