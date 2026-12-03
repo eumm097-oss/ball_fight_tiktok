@@ -646,6 +646,8 @@ body.scr-online:not(.in-net) .onl{display:flex}
 .nmrow.tst::after{content:'테스터'}
 .nmrow.adm::after{content:'관리자'}
 .nmok{flex:none;width:58px;height:38px;border:2px solid var(--ink);border-radius:0;background:#111;color:#fff;font:700 15px/1 "Noto Sans KR",sans-serif;cursor:pointer;padding:0}
+.nmrm{display:none;flex:none;width:58px;height:38px;border:2px solid var(--ink);border-radius:0;background:#fff;color:#111;font:700 13px/1 "Noto Sans KR",sans-serif;cursor:pointer;padding:0}
+.nmrow.dev .nmrm,.nmrow.tst .nmrm,.nmrow.adm .nmrm{display:block}
 .nmok:active,.chpick:active,.mkbtn:active,.netleave:active,.chatbtn:active,.mbtns button:active{transform:scale(.96)}
 .nmmsg{min-height:18px;margin-top:3px;font:700 13px/18px "Noto Sans KR",sans-serif;text-align:center}
 .nmmsg.ok{color:#1f9d4c}.nmmsg.bad{color:#d32f2f}
@@ -943,7 +945,7 @@ body.scr-2v2.bn2 .p3,body.scr-2v2.bn2 .p4,body.scr-2v2.bn1 .p2,body.scr-2v2.bn1 
   </div>
   <div class="end-row"><button class="start" type="button">시작하기</button><button class="end" type="button" hidden>나가기</button></div>
   <div class="netrow"><button class="chatbtn" type="button" aria-label="빠른 채팅"><svg class="cbase" viewBox="0 0 24 24"><path d="M4 3.5h16a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-9l-5 4.5v-4.5H4a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/></svg><svg class="cfill" viewBox="0 0 24 24"><path d="M4 3.5h16a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-9l-5 4.5v-4.5H4a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/></svg></button><button class="netleave" type="button">나가기</button><a class="netkk" href="https://open.kakao.com/o/gi4UJORi" target="_blank" rel="noopener" hidden>오픈채팅</a><div class="chatmenu" hidden></div></div>
-  <div class="onl"><div class="nmrow"><input class="nmin" type="text" maxlength="30" placeholder="이름 코드 입력" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="이름 코드"><button class="nmok" type="button">적용</button></div><div class="nmmsg" aria-live="polite"></div><button class="chpick" type="button"><i></i><span>캐릭터 선택</span></button><div class="mdrow"><button type="button" data-md="1v1">1대1</button><button type="button" data-md="2v2">2대2</button><button type="button" data-md="ffa">1대1대1대1</button><button type="button" class="mdmu" data-mu="1">복수<br>선택</button></div><div class="mkrow"><button class="mkbtn" type="button">빠른 매칭</button><button class="rmbtn" type="button">방</button></div></div>
+  <div class="onl"><div class="nmrow"><input class="nmin" type="text" maxlength="30" placeholder="이름 코드 입력" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="이름 코드"><button class="nmok" type="button">적용</button><button class="nmrm" type="button">지우기</button></div><div class="nmmsg" aria-live="polite"></div><button class="chpick" type="button"><i></i><span>캐릭터 선택</span></button><div class="mdrow"><button type="button" data-md="1v1">1대1</button><button type="button" data-md="2v2">2대2</button><button type="button" data-md="ffa">1대1대1대1</button><button type="button" class="mdmu" data-mu="1">복수<br>선택</button></div><div class="mkrow"><button class="mkbtn" type="button">빠른 매칭</button><button class="rmbtn" type="button">방</button></div></div>
 <div class="pgdots" aria-hidden="true"><i></i><i class="on"></i></div>
 </div><button class="more" type="button">도움말<span class="marr">↓</span></button><button class="blpill" id="blpill" type="button" aria-label="내 볼 (누르면 상점)"><b class="bln">0</b></button><button class="shbtn" id="shbtn" type="button" aria-label="상점"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 10.8V19a1.5 1.5 0 0 0 1.5 1.5h11.8a1.5 1.5 0 0 0 1.5-1.5v-8.2"/><path d="M3.2 8.7 5 3.6h14l1.8 5.1"/><path d="M3.2 8.7a2.93 2.93 0 0 0 5.87 0a2.93 2.93 0 0 0 5.86 0a2.93 2.93 0 0 0 5.87 0"/><path d="M9.8 20.5v-4.7h4.4v4.7"/></svg></button><button class="kkbtn" id="kkbtn" type="button" aria-label="오픈채팅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.4 1.6 4.5 4 5.7l-.9 3.3 3.8-2.5c.5.1 1 .1 1.6.1 4.7 0 8.5-3 8.5-6.6S16.7 4.5 12 4.5z"/></svg></button><div class="kkpop" id="kkpop" hidden><div class="kkl"><span>문의:</span><a href="https://open.kakao.com/o/sJsBKORi" target="_blank" rel="noopener">https://open.kakao.com/o/sJsBKORi</a></div><div class="kkl"><span>공식 방:</span><a href="https://open.kakao.com/o/gi4UJORi" target="_blank" rel="noopener">https://open.kakao.com/o/gi4UJORi</a></div></div><button class="pnbtn" id="pnbtn" type="button" aria-label="패치노트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5v13.2H7.3a1.8 1.8 0 0 0-1.8 1.8"/><path d="M5.5 19.5V4.5A1.5 1.5 0 0 1 7 3"/><path d="M5.5 19.5A1.5 1.5 0 0 0 7 21h12v-3.3"/><path d="M9.5 7.5h6M9.5 10.5h4"/></svg></button><button class="prbtn" id="prbtn" type="button" aria-label="프로필"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.7 18.4c1.2-2.1 3-3.2 5.3-3.2s4.1 1.1 5.3 3.2"/></svg></button><button class="acbtn" id="acbtn" type="button" aria-label="업적"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 2.6l2.9 5.9M15.8 2.6l-2.9 5.9"/><circle cx="12" cy="14.8" r="6.3"/><path d="M12 11.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" stroke-width="1.2"/></svg></button><button class="mlbtn" id="mlbtn" type="button" aria-label="우편함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.3" width="18.4" height="13.4" rx="2.2"/><path d="M3.6 6.5 12 12.7l8.4-6.2"/><path d="M3.7 17.6l5.8-5.3M20.3 17.6l-5.8-5.3"/></svg><span class="mlbg" hidden></span></button><button class="cabtn" id="cabtn" type="button" aria-label="출석"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.2"/><path d="M3.4 10.2h17.2M8 3v4.2M16 3v4.2"/><path d="M8.4 14.9l2.3 2.3 4.5-4.6"/></svg></button><button class="tvbtn" id="tvbtn" type="button" aria-label="경기 관전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 2.6L12 5.6l3.4-3"/><rect x="2.6" y="5.6" width="18.8" height="13.2" rx="2.6"/><path d="M8.5 21.4h7"/><text x="12" y="15.5" text-anchor="middle" font-size="7.6" font-weight="900" font-style="italic" font-family="Arial Black,Arial,Helvetica,sans-serif" fill="currentColor" stroke="currentColor" stroke-width=".55" letter-spacing="-.2">VS</text></svg></button><div class="recwarn">⚠ 인게임 화면을 녹화 후 영상으로 사용하는 행위는 엄격히 금지됩니다</div><div class="vtag" id="vtag"></div><div class="pidtag" id="pidtag"></div></div>
 <div class="pnmodal" id="pnmodal" hidden><div class="pnpanel" role="dialog" aria-modal="true" aria-label="패치노트"><div class="pntitle">패치노트</div><button class="pnclose" id="pnclose" type="button" aria-label="닫기">✕</button><div id="pnbody"></div></div></div>
@@ -6732,36 +6734,16 @@ const PATCH_NOTES=[
 document.querySelector('.more').addEventListener('click',()=>{const g=document.getElementById('guide');if(g)g.scrollIntoView({behavior:'smooth',block:'start'})});
 
 /* ---------- 관리자 패널 ---------- */
-(function(){                           // 관리자 패널: 위쪽 'created by ball_fight_tiktok' 글자를 0.4초 안에 두 번 톡톡 누르면 열림
-  let lt=0,arm=false;
-  document.addEventListener('pointerdown',e=>{const ic=e.target.closest('.credit');if(!ic)return;
-    const t=performance.now();
-    if(t-lt<=400){lt=0;if(e.pointerType==='touch'){arm=true;setTimeout(()=>{if(arm){arm=false;admGate()}},700)}else admGate()}else lt=t});
-  document.addEventListener('touchend',e=>{if(!arm)return;arm=false;if(e.cancelable)e.preventDefault();admGate()},{passive:false,capture:true});   // 폰: 두 번째 터치에서 손을 뗄 때 열고, 뒤따르는 마우스 이벤트를 막아서 키패드가 바로 닫히지 않게
+(function(){                           // 관리자 패널: 더블탭·길게누르기는 앱(웹뷰)이 자기 제스처로 가로채서(진동만 나고 안 열림) 다 빼고, 평범한 탭을 여러 번 세는 방식만 씀
   document.addEventListener('contextmenu',e=>{if(e.target.closest('.fxic'))e.preventDefault()});
-  let clt=0;                            // 일부 앱(웹뷰)은 pointer 이벤트가 안 와서, click 이벤트로도 똑같이 감지 (admGate는 중복 호출에 안전)
-  document.addEventListener('click',e=>{if(!e.target.closest('.credit'))return;
-    const t=performance.now();if(t-clt<=500){clt=0;admGate()}else clt=t});
-  let lpT=null,lpX=0,lpY=0;             // 일부 앱(웹뷰)은 더블탭 자체를 확대 제스처로 가로채서, 길게 누르기(0.4초)로도 열리게 함 · 앱의 네이티브 길게 누르기(보통 0.5초, 진동 발생)가 먼저 가로채 touchcancel을 보내기 전에 먼저 열려야 해서 그보다 짧게 둠
-  const lpClear=()=>{if(lpT){clearTimeout(lpT);lpT=null}};
-  document.addEventListener('touchstart',e=>{if(!e.target.closest('.credit'))return;lpClear();
-    const tc=e.touches[0];lpX=tc.clientX;lpY=tc.clientY;lpT=setTimeout(()=>{lpT=null;admGate()},400)},{passive:true});
-  document.addEventListener('touchmove',e=>{if(!lpT)return;const tc=e.touches[0];if(Math.abs(tc.clientX-lpX)>12||Math.abs(tc.clientY-lpY)>12)lpClear()},{passive:true});
-  document.addEventListener('touchend',lpClear);document.addEventListener('touchcancel',lpClear);
-  let gl=0,ga=false;                  // 얼음(슬로우II) 아이콘을 0.4초 안에 두 번 톡톡 누르면 게임 전용 패널
-  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.fxic[data-fx="슬로우II"]'))return;
-    const t=performance.now();if(t-gl<=400){gl=0;ga=true}else{gl=t;ga=false}});
-  document.addEventListener('pointerup',()=>{if(ga){ga=false;openAdmin(true)}});
-  document.addEventListener('pointercancel',()=>{ga=false});
-  let gcl=0;                            // 위와 같은 이유: 얼음 아이콘도 click 이벤트로 한 번 더 감지
-  document.addEventListener('click',e=>{if(!e.target.closest('.fxic[data-fx="슬로우II"]'))return;
-    const t=performance.now();if(t-gcl<=500){gcl=0;openAdmin(true)}else gcl=t});
-  let glpT=null,glpX=0,glpY=0;          // 얼음 아이콘도 길게 누르기(0.4초, 이유는 위 .credit과 같음)로 열리게
-  const glpClear=()=>{if(glpT){clearTimeout(glpT);glpT=null}};
-  document.addEventListener('touchstart',e=>{if(!e.target.closest('.fxic[data-fx="슬로우II"]'))return;glpClear();
-    const tc=e.touches[0];glpX=tc.clientX;glpY=tc.clientY;glpT=setTimeout(()=>{glpT=null;openAdmin(true)},400)},{passive:true});
-  document.addEventListener('touchmove',e=>{if(!glpT)return;const tc=e.touches[0];if(Math.abs(tc.clientX-glpX)>12||Math.abs(tc.clientY-glpY)>12)glpClear()},{passive:true});
-  document.addEventListener('touchend',glpClear);document.addEventListener('touchcancel',glpClear);
+  let ctN=0,ctT=0;                      // 크레딧 글자를 평범하게(한 번씩 따로따로) 5번 톡톡 누르면 열림 (탭 사이 2초 넘으면 처음부터 다시 셈)
+  const ctTap=()=>{const t=performance.now();if(t-ctT>2000)ctN=0;ctT=t;ctN++;if(ctN>=5){ctN=0;admGate()}};
+  document.addEventListener('click',e=>{if(e.target.closest('.credit'))ctTap()});
+  document.addEventListener('touchend',e=>{if(e.target.closest('.credit'))ctTap()});
+  let gtN=0,gtT=0;                      // 얼음(슬로우II) 아이콘도 평범하게 5번 톡톡
+  const gtTap=()=>{const t=performance.now();if(t-gtT>2000)gtN=0;gtT=t;gtN++;if(gtN>=5){gtN=0;openAdmin(true)}};
+  document.addEventListener('click',e=>{if(e.target.closest('.fxic[data-fx="슬로우II"]'))gtTap()});
+  document.addEventListener('touchend',e=>{if(e.target.closest('.fxic[data-fx="슬로우II"]'))gtTap()});
 })();
 const SFX_PRE=[['기본',[['punch','펀치'],['pop','쓰러짐']]],
   ['어둠속성 김켈리',[['bhSummon','우주의 반응'],['bhEnd','우주의 반응 끝'],['truth','진실이 거짓으로']]],
@@ -7931,6 +7913,10 @@ function netSaveName(){                              // 온라인 화면: 이름
   nameSync(NET.me.name,dev0,tst0,adm0);nmIn.value='';nmIn.blur();netMsg('이름 코드가 적용되었어요!','ok');return true}
 onlEl.querySelector('.nmok').addEventListener('click',()=>netSaveName());
 nmIn.addEventListener('keydown',e=>{if(e.key==='Enter')netSaveName()});
+function netClearCode(){                             // 이름 코드 지우기: 관리자·제작자·테스터 표시를 한 번에 뗌
+  if(!NET.me.adm&&!NET.me.dev&&!NET.me.tst){netMsg('지울 코드가 없어요','bad');return}
+  nameSync(NET.me.name,false,false,false);netMsg('이름 코드가 지워졌어요','ok')}
+onlEl.querySelector('.nmrm').addEventListener('click',()=>netClearCode());
 chBtn.addEventListener('click',()=>{if(NET.state!=='idle')return;NET.picking=true;openM()});
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.close'))NET.picking=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')NET.picking=false});
