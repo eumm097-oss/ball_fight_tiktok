@@ -341,7 +341,7 @@ body.scr-2v2 .hud>div.bleeding .status,body.in-mp .hud>div.bleeding .status{marg
 .credit{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:auto;bottom:calc(58px + env(safe-area-inset-bottom,0px));padding:4px 6px;margin-top:-4px;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:800 12px/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif;color:#6f7477;opacity:.55;letter-spacing:.2px;pointer-events:auto;user-select:none;z-index:3}
 .pidtag{position:absolute;left:14px;bottom:12px;font:500 11px/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif;color:#aaa;user-select:text;-webkit-user-select:text;letter-spacing:.03em}
 body.in-net .pidtag,.stage:has(.end:not([hidden])) .pidtag{display:none}
-.vtag{position:absolute;right:14px;bottom:12px;font:400 11px/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif;color:#aaa;pointer-events:auto;user-select:none;touch-action:manipulation}
+.vtag{position:absolute;right:2px;bottom:calc(2px + env(safe-area-inset-bottom,0px));padding:10px 12px;font:400 11px/1 "IBM Plex Sans KR","Noto Sans KR",sans-serif;color:#aaa;pointer-events:auto;user-select:none;touch-action:manipulation}
 .pnbtn{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top,0px));width:38px;height:38px;padding:5px;background:none;border:0;color:#8a8f92;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pnbtn svg{display:block;width:100%;height:100%}
 .pnbtn:active{color:#444}
@@ -6741,13 +6741,13 @@ document.querySelector('.more').addEventListener('click',()=>{const g=document.g
   document.addEventListener('contextmenu',e=>{if(e.target.closest('.fxic'))e.preventDefault()});
   let lastTE=0;                         // 폰은 한 번 탭하면 touchend 다음에 click이 또 와서 한 번 탭이 두 번으로 세졌음(그래서 2번째 탭에 열리고 3번째 탭이 바깥을 눌러 바로 닫힘) → touchend 뒤 0.8초 안에 오는 click은 같은 탭으로 보고 안 셈
   document.addEventListener('touchend',()=>{lastTE=performance.now()},true);
-  const tapper=(sel,need,fn)=>{let n=0,t0=0;            // sel을 평범하게 need번 톡톡 누르면 fn (탭 사이 2초 넘으면 처음부터 다시 셈)
-    const hit=()=>{const t=performance.now();if(t-t0>2000)n=0;t0=t;if(++n>=need){n=0;fn()}};
+  const tapper=(sel,need,fn,dbg)=>{let n=0,t0=0;            // sel을 평범하게 need번 톡톡 누르면 fn (탭 사이 2초 넘으면 처음부터 다시 셈)
+    const hit=()=>{const t=performance.now();if(t-t0>2000)n=0;t0=t;if(dbg){try{netToast('탭 '+(n+1)+'/'+need+' · ID '+PID+(sgHave()?' · 도장 있음':' · 도장 없음'))}catch(_){}}if(++n>=need){n=0;fn()}};
     document.addEventListener('touchend',e=>{if(e.target.closest&&e.target.closest(sel))hit()},true);
     document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest(sel)&&performance.now()-lastTE>800)hit()},true)};
   tapper('.credit',5,()=>admGate());                     // 크레딧 글자 5번
   tapper('.fxic[data-fx="슬로우II"]',5,()=>openAdmin(true));   // 얼음(슬로우II) 아이콘 5번: 게임 전용 패널
-  tapper('#vtag',3,()=>admGate());                       // 버전 글자(v4.x.x) 3번
+  tapper('#vtag',3,()=>admGate(),1);                       // 버전 글자(v4.x.x) 3번
 })();
 const SFX_PRE=[['기본',[['punch','펀치'],['pop','쓰러짐']]],
   ['어둠속성 김켈리',[['bhSummon','우주의 반응'],['bhEnd','우주의 반응 끝'],['truth','진실이 거짓으로']]],
