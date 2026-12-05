@@ -7932,6 +7932,9 @@ function netSaveName(){                              // 온라인 화면: 이름
   nameSync(NET.me.name,r==='dev',r==='tst',r==='adm');nmIn.value='';nmIn.blur();netMsg('이름 코드가 적용되었어요!','ok');return true}
 onlEl.querySelector('.nmok').addEventListener('click',()=>netSaveName());
 nmIn.addEventListener('keydown',e=>{if(e.key==='Enter')netSaveName()});
+{const nmRow=onlEl.querySelector('.nmrow');   // 앱(웹뷰)에서 입력칸을 눌러도 키보드가 안 뜨는 경우 대비: 누른 자리가 입력칸 줄이면 직접 포커스
+  const foc=e=>{if(e.target.closest('button'))return;if(document.activeElement!==nmIn){try{nmIn.focus({preventScroll:true})}catch(_){nmIn.focus()}}};
+  nmRow.addEventListener('touchend',foc,{passive:true});nmRow.addEventListener('click',foc)}
 var nmDelOpen=false;
 function nmCodes(){const a=[];                        // 지금 적용된 이름 코드들: [종류, 보여줄 이름]
   if(NET.me.adm)a.push(['role','관리자']);else if(NET.me.dev)a.push(['role','제작자']);else if(NET.me.tst)a.push(['role','테스터']);
