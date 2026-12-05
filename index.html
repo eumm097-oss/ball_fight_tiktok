@@ -635,7 +635,8 @@ body.wc-drag,body.wc-drag *{user-select:none!important;-webkit-user-select:none!
 /* ---------- 온라인 ---------- */
 body.scr-online .hud,body.scr-online .end-row{display:none}
 body.scr-online.in-net .hud{display:grid}
-.onl{display:none;flex-direction:column;align-items:center;margin-top:6px}
+.onl{display:none;flex-direction:column;align-items:center;margin-top:12px}
+body:has(.mmodal:not([hidden])) .onl .nmrow,body:has(.mmodal:not([hidden])) .onl .nmcur,body:has(.mmodal:not([hidden])) .onl .nmdel,body:has(.mmodal:not([hidden])) .onl .nmmsg{visibility:hidden}   /* 매칭 창이 떠 있는 동안 이름 코드 칸은 숨김 (입력칸이 매칭 창 위로 겹쳐 보이던 것 방지) */
 body.scr-online:not(.in-net) .onl{display:flex}
 .nmrow{position:relative;display:flex;gap:6px;width:min(80%,360px)}
 .nmin{flex:1;min-width:0;height:38px;border:2px solid var(--ink);border-radius:0;padding:0 10px;font:500 16px/1 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#111;background:#fff;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
@@ -8029,6 +8030,7 @@ function netOvEl(){
   return m;
 }
 function netOvShow(){
+  try{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()}catch(_){}   // 입력칸에 커서가 남아 있으면 매칭 창 위로 비쳐 보임
   mnKeepOn();const m=netOvEl();m.hidden=false;m.className='mmodal';
   m.querySelector('.mtt1').textContent='매칭 중...';m.querySelector('.mdots').hidden=true;
   m.querySelector('.mfield').hidden=false;m.querySelector('.mtime').hidden=false;m.querySelector('.mvs').hidden=true;m.querySelector('.mstat').hidden=false;
