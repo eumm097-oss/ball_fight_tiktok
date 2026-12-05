@@ -7976,7 +7976,7 @@ function netPickClick(e){
 }
 function netPaintOnl(){
   nmCodePaint();
-  onlEl.querySelector('.nmrow').classList.toggle('adm',!!NET.me.adm&&!!NET.me.name);onlEl.querySelector('.nmrow').classList.toggle('dev',!NET.me.adm&&!!NET.me.dev&&!!NET.me.name);onlEl.querySelector('.nmrow').classList.toggle('tst',!NET.me.adm&&!NET.me.dev&&!!NET.me.tst&&!!NET.me.name);
+  onlEl.querySelector('.nmrow').classList.remove('adm','dev','tst');   // 예전 글자색용 클래스: 'adm'은 관리자 패널 클래스와 같아서 패널 찾기·입력칸을 망쳐 두 번 다시 쓰지 않음
   const p=NET.pick&&(NET.pick==='random'||netHalf(NET.pick))?NET.pick:null;
   chBtn.querySelector('span').textContent=p?(p==='random'?'랜덤':p):'캐릭터 선택';
   chBtn.classList.toggle('set',!!p);chBtn.style.setProperty('--cc',p&&p!=='random'?netCol(p):'#fff');
