@@ -641,13 +641,15 @@ body.scr-online:not(.in-net) .onl{display:flex}
 .nmin{flex:1;min-width:0;height:38px;border:2px solid var(--ink);border-radius:0;padding:0 10px;font:500 16px/1 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#111;background:#fff;outline:none;-webkit-user-select:text;user-select:text;-webkit-appearance:none;appearance:none}
 .nmin:focus{box-shadow:inset 0 0 0 1px var(--ink)}
 .nmin::placeholder{color:#9a9fa2}
-.nmrow.dev .nmin,.nmrow.tst .nmin,.nmrow.adm .nmin{padding-right:54px}
-.nmrow.dev::after,.nmrow.tst::after,.nmrow.adm::after{content:'제작자';position:absolute;right:calc(var(--okw,58px) + 64px + 14px);top:50%;transform:translateY(-50%);font:900 13px/1 "Noto Sans KR",sans-serif;color:#1d5cff;pointer-events:none}
-.nmrow.tst::after{content:'테스터'}
-.nmrow.adm::after{content:'관리자'}
+.nmcur{display:none;margin-top:4px;font:500 12px/14px "Noto Sans KR",sans-serif;color:#6b7073;text-align:center}
+.nmrow.has+.nmcur{display:block}
+.nmdel{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:6px;width:min(80%,360px)}.nmdel[hidden]{display:none}
+.nmdel span{font:500 12px/28px "Noto Sans KR",sans-serif;color:#6b7073}
+.nmdel button{height:28px;padding:0 10px;border:2px solid var(--ink);border-radius:0;background:#fff;color:#111;font:700 12px/1 "Noto Sans KR",sans-serif;cursor:pointer}.nmdel button:active{transform:scale(.96)}
+.nsf,.nsb{display:inline-block;transform-origin:50% 70%}.nsf{transform:skewX(-14deg)}.nsb{transform:skewX(14deg)}   /* 이름 코드 [/] [\] : 이름이 오른쪽 · 왼쪽으로 기울어짐 */
 .nmok{flex:none;width:58px;height:38px;border:2px solid var(--ink);border-radius:0;background:#111;color:#fff;font:700 15px/1 "Noto Sans KR",sans-serif;cursor:pointer;padding:0}
 .nmrm{display:none;flex:none;width:58px;height:38px;border:2px solid var(--ink);border-radius:0;background:#fff;color:#111;font:700 13px/1 "Noto Sans KR",sans-serif;cursor:pointer;padding:0}
-.nmrow.dev .nmrm,.nmrow.tst .nmrm,.nmrow.adm .nmrm{display:block}
+.nmrow.has .nmrm{display:block}
 .nmok:active,.chpick:active,.mkbtn:active,.netleave:active,.chatbtn:active,.mbtns button:active{transform:scale(.96)}
 .nmmsg{min-height:18px;margin-top:3px;font:700 13px/18px "Noto Sans KR",sans-serif;text-align:center}
 .nmmsg.ok{color:#1f9d4c}.nmmsg.bad{color:#d32f2f}
@@ -945,7 +947,7 @@ body.scr-2v2.bn2 .p3,body.scr-2v2.bn2 .p4,body.scr-2v2.bn1 .p2,body.scr-2v2.bn1 
   </div>
   <div class="end-row"><button class="start" type="button">시작하기</button><button class="end" type="button" hidden>나가기</button></div>
   <div class="netrow"><button class="chatbtn" type="button" aria-label="빠른 채팅"><svg class="cbase" viewBox="0 0 24 24"><path d="M4 3.5h16a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-9l-5 4.5v-4.5H4a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/></svg><svg class="cfill" viewBox="0 0 24 24"><path d="M4 3.5h16a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-9l-5 4.5v-4.5H4a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/></svg></button><button class="netleave" type="button">나가기</button><a class="netkk" href="https://open.kakao.com/o/gi4UJORi" target="_blank" rel="noopener" hidden>오픈채팅</a><div class="chatmenu" hidden></div></div>
-  <div class="onl"><div class="nmrow"><input class="nmin" type="text" maxlength="30" placeholder="이름 코드 입력" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="이름 코드"><button class="nmok" type="button">적용</button><button class="nmrm" type="button">지우기</button></div><div class="nmmsg" aria-live="polite"></div><button class="chpick" type="button"><i></i><span>캐릭터 선택</span></button><div class="mdrow"><button type="button" data-md="1v1">1대1</button><button type="button" data-md="2v2">2대2</button><button type="button" data-md="ffa">1대1대1대1</button><button type="button" class="mdmu" data-mu="1">복수<br>선택</button></div><div class="mkrow"><button class="mkbtn" type="button">빠른 매칭</button><button class="rmbtn" type="button">방</button></div></div>
+  <div class="onl"><div class="nmrow"><input class="nmin" type="text" maxlength="30" placeholder="이름 코드 입력" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="이름 코드"><button class="nmok" type="button">적용</button><button class="nmrm" type="button">지우기</button></div><div class="nmcur" aria-live="polite"></div><div class="nmdel" hidden></div><div class="nmmsg" aria-live="polite"></div><button class="chpick" type="button"><i></i><span>캐릭터 선택</span></button><div class="mdrow"><button type="button" data-md="1v1">1대1</button><button type="button" data-md="2v2">2대2</button><button type="button" data-md="ffa">1대1대1대1</button><button type="button" class="mdmu" data-mu="1">복수<br>선택</button></div><div class="mkrow"><button class="mkbtn" type="button">빠른 매칭</button><button class="rmbtn" type="button">방</button></div></div>
 <div class="pgdots" aria-hidden="true"><i></i><i class="on"></i></div>
 </div><button class="more" type="button">도움말<span class="marr">↓</span></button><button class="blpill" id="blpill" type="button" aria-label="내 볼 (누르면 상점)"><b class="bln">0</b></button><button class="shbtn" id="shbtn" type="button" aria-label="상점"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 10.8V19a1.5 1.5 0 0 0 1.5 1.5h11.8a1.5 1.5 0 0 0 1.5-1.5v-8.2"/><path d="M3.2 8.7 5 3.6h14l1.8 5.1"/><path d="M3.2 8.7a2.93 2.93 0 0 0 5.87 0a2.93 2.93 0 0 0 5.86 0a2.93 2.93 0 0 0 5.87 0"/><path d="M9.8 20.5v-4.7h4.4v4.7"/></svg></button><button class="kkbtn" id="kkbtn" type="button" aria-label="오픈채팅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.4 1.6 4.5 4 5.7l-.9 3.3 3.8-2.5c.5.1 1 .1 1.6.1 4.7 0 8.5-3 8.5-6.6S16.7 4.5 12 4.5z"/></svg></button><div class="kkpop" id="kkpop" hidden><div class="kkl"><span>문의:</span><a href="https://open.kakao.com/o/sJsBKORi" target="_blank" rel="noopener">https://open.kakao.com/o/sJsBKORi</a></div><div class="kkl"><span>공식 방:</span><a href="https://open.kakao.com/o/gi4UJORi" target="_blank" rel="noopener">https://open.kakao.com/o/gi4UJORi</a></div></div><button class="pnbtn" id="pnbtn" type="button" aria-label="패치노트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5v13.2H7.3a1.8 1.8 0 0 0-1.8 1.8"/><path d="M5.5 19.5V4.5A1.5 1.5 0 0 1 7 3"/><path d="M5.5 19.5A1.5 1.5 0 0 0 7 21h12v-3.3"/><path d="M9.5 7.5h6M9.5 10.5h4"/></svg></button><button class="prbtn" id="prbtn" type="button" aria-label="프로필"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.7 18.4c1.2-2.1 3-3.2 5.3-3.2s4.1 1.1 5.3 3.2"/></svg></button><button class="acbtn" id="acbtn" type="button" aria-label="업적"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 2.6l2.9 5.9M15.8 2.6l-2.9 5.9"/><circle cx="12" cy="14.8" r="6.3"/><path d="M12 11.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" stroke-width="1.2"/></svg></button><button class="mlbtn" id="mlbtn" type="button" aria-label="우편함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.3" width="18.4" height="13.4" rx="2.2"/><path d="M3.6 6.5 12 12.7l8.4-6.2"/><path d="M3.7 17.6l5.8-5.3M20.3 17.6l-5.8-5.3"/></svg><span class="mlbg" hidden></span></button><button class="cabtn" id="cabtn" type="button" aria-label="출석"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.2"/><path d="M3.4 10.2h17.2M8 3v4.2M16 3v4.2"/><path d="M8.4 14.9l2.3 2.3 4.5-4.6"/></svg></button><button class="tvbtn" id="tvbtn" type="button" aria-label="경기 관전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 2.6L12 5.6l3.4-3"/><rect x="2.6" y="5.6" width="18.8" height="13.2" rx="2.6"/><path d="M8.5 21.4h7"/><text x="12" y="15.5" text-anchor="middle" font-size="7.6" font-weight="900" font-style="italic" font-family="Arial Black,Arial,Helvetica,sans-serif" fill="currentColor" stroke="currentColor" stroke-width=".55" letter-spacing="-.2">VS</text></svg></button><div class="recwarn">⚠ 인게임 화면을 녹화 후 영상으로 사용하는 행위는 엄격히 금지됩니다</div><div class="vtag" id="vtag"></div><div class="pidtag" id="pidtag"></div></div>
 <div class="pnmodal" id="pnmodal" hidden><div class="pnpanel" role="dialog" aria-modal="true" aria-label="패치노트"><div class="pntitle">패치노트</div><button class="pnclose" id="pnclose" type="button" aria-label="닫기">✕</button><div id="pnbody"></div></div></div>
@@ -7861,6 +7863,7 @@ const qcIdx=k=>QC_ALL.findIndex(x=>x[0]===k),QC_MAX=6;   // QC_MAX: 빠른 채�
 const NET_CHAT=NET_CHAT_BASE.concat(QC_SHOP.map(x=>x[1]));   // 보내는 번호: 0~5 기본 · 6부터 상점 채팅 (받는 쪽은 번호로 문구를 찾음)
 function chNm(n){return n==='슬계'?'슬라임계':n}   // 예전 이름 → 지금 이름 (슬계 → 슬라임계)
 try{NET.me.name=localStorage.getItem('bftNick')||'';NET.me.adm=localStorage.getItem('bftAdmB')==='1'&&sgHave();NET.me.dev=!NET.me.adm&&localStorage.getItem('bftDev')==='1'&&sgHave();NET.me.tst=!NET.me.adm&&!NET.me.dev&&localStorage.getItem('bftTst')==='1';NET.pick=chNm(localStorage.getItem('bftPick')||'')||null}catch(e){}
+var NSL=(()=>{try{const v=localStorage.getItem('bftNmSl');return v==='f'||v==='b'?v:''}catch(e){return ''}})();   // 이름 기울기: 이름 코드 [/] = 'f'(오른쪽) · [\] = 'b'(왼쪽) · 둘 중 하나만
 const netEsc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const WRENCH='<svg class="wrench" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><rect x="10.3" y="9.6" width="3.4" height="13" rx="1.5" fill="#1d5cff" stroke="#0a2f8f" stroke-width="1.1"/><path d="M7.2 1.6h9.3a.9.9 0 0 1 .9.9v7.4a.9.9 0 0 1-.9.9h-6.3V8.1h3.9V5.3H7.2a.9.9 0 0 1-.9-.9v-1.9a.9.9 0 0 1 .9-.9z" fill="#1d5cff" stroke="#0a2f8f" stroke-width="1.1" stroke-linejoin="round"/><rect x="7.6" y="7.2" width="6.6" height="2.4" rx=".6" fill="#1d5cff" stroke="#0a2f8f" stroke-width="1.1"/><path d="M10.6 11.6h2.8M10.6 13.1h2.8" stroke="#0a2f8f" stroke-width=".9" stroke-linecap="round"/></g></svg>';
 const netHalf=n=>{n=chNm(n);return [...document.querySelectorAll('.modal .half[data-name]')].find(h=>h.dataset.name===n)};
@@ -7871,7 +7874,7 @@ const netOpp=()=>NET.mySide==='left'?'right':'left';
 function netSend(o){try{if(NET.conn&&NET.conn.open)NET.conn.send(o)}catch(e){}}
 const roleOf=x=>x&&x.adm&&amShown(x)?'a':(x&&x.dev&&dvShown(x)?'d':(x&&x.tst?'t':''));   // 관리자 'a' · 제작자 'd' · 테스터 't'
 const rtag=r=>r==='a'?'<span class="devtxt">관리자</span>':(r===true||r==='d'?'<span class="devtxt">제작자</span>':(r==='t'?'<span class="devtxt">테스터</span>':''));
-function netWho(info,cls,me){const chip=me?'<i class="nme">나</i>':'',cs=csFor(info)||{};return '<span class="nwho'+(cls?' '+cls:'')+'"><span class="nwl">'+(me==='r'?chip:'')+'<span class="nwn">'+csSpan(netEsc(info.name),cs.c)+'</span>'+rtag(roleOf(info))+(info.tl&&cs.t?'<span class="'+ttcl(cs.t)+'">'+netEsc(cs.t)+'</span>':'')+(me&&me!=='r'?chip:'')+'</span>'+'</span>'}
+function netWho(info,cls,me){const chip=me?'<i class="nme">나</i>':'',cs=csFor(info)||{};return '<span class="nwho'+(cls?' '+cls:'')+'"><span class="nwl">'+(me==='r'?chip:'')+'<span class="nwn">'+csSpan(netEsc(info.name),cs.c,cs.s)+'</span>'+rtag(roleOf(info))+(info.tl&&cs.t?'<span class="'+ttcl(cs.t)+'">'+netEsc(cs.t)+'</span>':'')+(me&&me!=='r'?chip:'')+'</span>'+'</span>'}
 
 /* 화면 넘기기: 로비 ⇄ 온라인 (반쯤 걸친 상태로 멈추지 않고 항상 둘 중 하나) */
 function netCanSwipe(){const pn=document.getElementById('pnmodal');return phase==='idle'&&!NET.match&&NET.state==='idle'&&!NET.anim&&modal.hidden&&(!pn||pn.hidden)&&!document.querySelector('.pwmodal')&&!document.querySelector('.frmodal:not([hidden])')}
@@ -7907,18 +7910,47 @@ function nameSync(nm,dev,tst,adm){                      // 온라인 이름 = �
   NET.me.name=nm;NET.me.adm=!!adm;NET.me.dev=!adm&&!!dev;NET.me.tst=!adm&&!dev&&!!tst;PROF.name=nm;PROF.adm=NET.me.adm;PROF.dev=NET.me.dev;PROF.tst=NET.me.tst;
   try{localStorage.setItem('bftNick',nm);localStorage.setItem('bftAdmB',NET.me.adm?'1':'0');localStorage.setItem('bftDev',NET.me.dev?'1':'0');localStorage.setItem('bftTst',NET.me.tst?'1':'0')}catch(e){}
   try{profSave()}catch(_){}setTimeout(()=>{try{csPub()}catch(_){}},0);try{netPaintOnl()}catch(_){}}
-function netSaveName(){                              // 온라인 화면: 이름 코드 적용 (이름은 프로필에서 바꿈) · 관리자[bft10]는 제작자[bft48]·테스터[tst8]와 완전히 별도
-  const raw=nmIn.value.trim(),adm0=/^(\s*\[\s*bft10\s*\]\s*)+$/i.test(raw)&&sgHave(),dev0=!adm0&&/^(\s*\[\s*bft48\s*\]\s*)+$/i.test(raw)&&sgHave(),tst0=!adm0&&!dev0&&/^(\s*\[\s*tst8\s*\]\s*)+$/i.test(raw);
+function netSaveName(){                              // 온라인 화면: 이름 코드 적용 (이름은 프로필에서 바꿈) · 코드는 여러 개 가능 · 관리자[bft10]·제작자[bft48]·테스터[tst8]는 서로 같이 못 쓰고, 기울기 [/] [\]도 둘 중 하나만
+  const raw=nmIn.value.trim();
   if(!raw){netMsg('이름 코드를 입력해 주세요','bad');return false}
-  if(!adm0&&!dev0&&!tst0){netMsg('올바른 이름 코드가 아니에요','bad');return false}
+  if(!/^(\s*\[[^\[\]]*\]\s*)+$/.test(raw)){netMsg('올바른 이름 코드가 아니에요','bad');return false}
+  const roles=new Set(),sl=new Set();let bad=false;
+  for(const m of raw.matchAll(/\[\s*([^\[\]]*?)\s*\]/g)){const t=m[1].toLowerCase();
+    if(t==='bft10'){if(sgHave())roles.add('adm');else bad=true}
+    else if(t==='bft48'){if(sgHave())roles.add('dev');else bad=true}
+    else if(t==='tst8')roles.add('tst');
+    else if(t==='/')sl.add('f');
+    else if(t==='\\')sl.add('b');
+    else bad=true}
+  if(bad){netMsg('올바른 이름 코드가 아니에요','bad');return false}
+  if(roles.size>1){netMsg('관리자 · 제작자 · 테스터는 같이 쓸 수 없어요','bad');return false}
+  if(sl.size>1){netMsg('[/] 와 [\\] 는 같이 쓸 수 없어요','bad');return false}
   if(!NET.me.name){netMsg('프로필에서 이름부터 정해 주세요!','bad');return false}
-  nameSync(NET.me.name,dev0,tst0,adm0);nmIn.value='';nmIn.blur();netMsg('이름 코드가 적용되었어요!','ok');return true}
+  const r=roles.size?[...roles][0]:(NET.me.adm?'adm':NET.me.dev?'dev':NET.me.tst?'tst':'');   // 안 적은 묶음은 지금 것을 그대로 둠
+  if(sl.size){NSL=[...sl][0];try{localStorage.setItem('bftNmSl',NSL)}catch(e){}}
+  nameSync(NET.me.name,r==='dev',r==='tst',r==='adm');nmIn.value='';nmIn.blur();netMsg('이름 코드가 적용되었어요!','ok');return true}
 onlEl.querySelector('.nmok').addEventListener('click',()=>netSaveName());
 nmIn.addEventListener('keydown',e=>{if(e.key==='Enter')netSaveName()});
-function netClearCode(){                             // 이름 코드 지우기: 관리자·제작자·테스터 표시를 한 번에 뗌
-  if(!NET.me.adm&&!NET.me.dev&&!NET.me.tst){netMsg('지울 코드가 없어요','bad');return}
-  nameSync(NET.me.name,false,false,false);netMsg('이름 코드가 지워졌어요','ok')}
+var nmDelOpen=false;
+function nmCodes(){const a=[];                        // 지금 적용된 이름 코드들: [종류, 보여줄 이름]
+  if(NET.me.adm)a.push(['role','관리자']);else if(NET.me.dev)a.push(['role','제작자']);else if(NET.me.tst)a.push(['role','테스터']);
+  if(NSL)a.push(['sl',NSL==='f'?'기울기 /':'기울기 \\']);return a}
+function nmCodePaint(){                               // 입력 줄 아래: 적용된 코드 글씨 · 지우기를 눌렀을 때 고르는 칸
+  const cd=nmCodes(),row=onlEl.querySelector('.nmrow'),cur=onlEl.querySelector('.nmcur'),dl=onlEl.querySelector('.nmdel');
+  row.classList.toggle('has',cd.length>0);cur.textContent=cd.length?'적용된 코드: '+cd.map(x=>x[1]).join(' · '):'';
+  if(!cd.length)nmDelOpen=false;dl.hidden=!nmDelOpen;
+  if(nmDelOpen)dl.innerHTML='<span>지울 코드</span>'+cd.map(x=>'<button type="button" data-k="'+x[0]+'">'+x[1]+'</button>').join('')+(cd.length>1?'<button type="button" data-k="all">전체</button>':'')}
+function netClearCode(){                             // 지우기: 적용된 코드 목록을 띄우고, 누른 것만 지움 (다시 누르면 닫힘)
+  if(!nmCodes().length){netMsg('지울 코드가 없어요','bad');return}
+  nmDelOpen=!nmDelOpen;nmCodePaint()}
+function netDelCode(k){
+  const all=k==='all';
+  if(all||k==='sl'){NSL='';try{localStorage.setItem('bftNmSl','')}catch(e){}}
+  if(all||k==='role')nameSync(NET.me.name,false,false,false);                 // nameSync가 화면과 다른 사람에게 알리는 것까지 함
+  else{setTimeout(()=>{try{csPub()}catch(_){}},0);netPaintOnl()}
+  netMsg('이름 코드가 지워졌어요','ok')}
 onlEl.querySelector('.nmrm').addEventListener('click',()=>netClearCode());
+onlEl.querySelector('.nmdel').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)netDelCode(b.dataset.k)});
 chBtn.addEventListener('click',()=>{if(NET.state!=='idle')return;NET.picking=true;openM()});
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.close'))NET.picking=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')NET.picking=false});
@@ -7934,6 +7966,7 @@ function netPickClick(e){
   if(nmMsg.classList.contains('bad'))nmMsg.textContent='';   // 고르고 나면 '캐릭터부터 골라주세요!' 문구는 지움
 }
 function netPaintOnl(){
+  nmCodePaint();
   onlEl.querySelector('.nmrow').classList.toggle('adm',!!NET.me.adm&&!!NET.me.name);onlEl.querySelector('.nmrow').classList.toggle('dev',!NET.me.adm&&!!NET.me.dev&&!!NET.me.name);onlEl.querySelector('.nmrow').classList.toggle('tst',!NET.me.adm&&!NET.me.dev&&!!NET.me.tst&&!!NET.me.name);
   const p=NET.pick&&(NET.pick==='random'||netHalf(NET.pick))?NET.pick:null;
   chBtn.querySelector('span').textContent=p?(p==='random'?'랜덤':p):'캐릭터 선택';
@@ -9456,13 +9489,13 @@ function bgPull(d){if(!Array.isArray(d.bg))return;const now=Date.now();let ch=fa
     SH.gl.push(g.i);blAdd(g.a);sum+=g.a;ch=true}
   if(ch){SH.gl=SH.gl.slice(-500);shSave();blUi();try{acNote()}catch(_){}
     try{netToast(sum>0?'관리자가 볼 '+BLF(sum)+'을 줬어요':sum<0?'관리자가 볼 '+BLF(-sum)+'을 가져갔어요':'관리자가 볼을 고쳤어요')}catch(_){}}}
-function blMine(){const n=SH.nc;return {c:n==='rb'?'rb':n==='cu'?SH.cc:(BL_HEX.includes(n)?n:''),t:SH.tt}}   // 지금 내가 쓰는 이름표 색 · 칭호
+function blMine(){const n=SH.nc;return {c:n==='rb'?'rb':n==='cu'?SH.cc:(BL_HEX.includes(n)?n:''),t:SH.tt,s:NSL||''}}   // 지금 내가 쓰는 이름표 색 · 칭호
 /* 다른 사람들이 쓰는 이름표 색 · 칭호: 모임 자리가 아이디별로 모아서 나눠 줌 (보기만 하는 것이라 아무 글자나 색은 걸러 냄) */
 var CS={},CSN={};
 function csIdx(){CSN={};for(const k in CS){const e=CS[k];if(e&&e.n)CSN[e.n]=e}}
 function csClean(e){if(!e||typeof e!=='object')return null;
-  const c=e.c==='rb'?'rb':(blColOk(e.c)?e.c.toLowerCase():''),t=typeof e.t==='string'&&ACH_T.has(e.t)?e.t:'';
-  if(!c&&!t)return null;return {n:String(e.n||'').slice(0,NMX),c,t}}
+  const c=e.c==='rb'?'rb':(blColOk(e.c)?e.c.toLowerCase():''),t=typeof e.t==='string'&&ACH_T.has(e.t)?e.t:'',s=e.s==='f'||e.s==='b'?e.s:'';
+  if(!c&&!t&&!s)return null;return {n:String(e.n||'').slice(0,NMX),c,t,s}}
 function csMerge(map){if(!map||typeof map!=='object')return;
   for(const id in map){if(!/^[A-Z2-9]{6}$/.test(id)||id===PID)continue;const e=csClean(map[id]);if(e)CS[id]=e;else delete CS[id]}
   const ks=Object.keys(CS);if(ks.length>400)ks.slice(0,ks.length-400).forEach(k=>delete CS[k]);csIdx()}
@@ -9474,14 +9507,14 @@ function csFor(info){if(!info)return null;const pid=String(info.pid||info.p||'')
   return CSN[nm]||null}
 function csHub(c,d){                               // 모임 자리: 그 사람(연결의 아이디)의 색 · 칭호를 적고 다른 사람들에게 알림
   const pid=c?c._pid:PID;if(!/^[A-Z2-9]{6}$/.test(pid||''))return;
-  const e=csClean({n:d.n,c:d.c,t:d.tt});if(e)CS[pid]=e;else delete CS[pid];csIdx();
+  const e=csClean({n:d.n,c:d.c,t:d.tt,s:d.s});if(e)CS[pid]=e;else delete CS[pid];csIdx();
   const o={};o[pid]=e||0;for(const x of PRES.conns){try{if(x.open&&x!==c)x.send({t:'csa',e:o})}catch(_){}}}
 function csPub(){const m=blMine(),n=NET.me.name||PROF.name||'';
-  if(PRES.hub)csHub(null,{n,c:m.c,tt:m.t});
-  else if(PRES.conn&&PRES.conn.open){try{PRES.conn.send({t:'cs',n,c:m.c,tt:m.t})}catch(_){}}}
+  if(PRES.hub)csHub(null,{n,c:m.c,tt:m.t,s:m.s});
+  else if(PRES.conn&&PRES.conn.open){try{PRES.conn.send({t:'cs',n,c:m.c,tt:m.t,s:m.s})}catch(_){}}}
 let csPT=0;const csPubSoon=()=>{clearTimeout(csPT);csPT=setTimeout(()=>{try{csPub()}catch(_){}},600)};
-const csSpan=(h,c)=>c==='rb'?'<span class="nmc rbn">'+h+'</span>':(c?'<span class="nmc" style="color:'+c+'">'+h+'</span>':h);
-const cnm=(name,pid)=>csSpan(netEsc(name),(csFor({name,pid})||{}).c);
+const csSpan=(h,c,s)=>{const x=c==='rb'?'<span class="nmc rbn">'+h+'</span>':(c?'<span class="nmc" style="color:'+c+'">'+h+'</span>':h);return s==='f'||s==='b'?'<span class="ns'+s+'">'+x+'</span>':x};   // s: 이름 기울기
+const cnm=(name,pid)=>{const e=csFor({name,pid})||{};return csSpan(netEsc(name),e.c,e.s)};
 const ttChip=(pid,name)=>{const e=csFor({name,pid});return e&&e.t?'<span class="'+ttcl(e.t)+'">'+netEsc(e.t)+'</span>':''};
 /* 업적 */
 function acVal(k){
@@ -9612,7 +9645,7 @@ async function accHash(pw,salt){                     // 비밀번호는 그대�
     return hexOf(await crypto.subtle.deriveBits({name:'PBKDF2',salt:salt8,iterations:150000,hash:'SHA-256'},k,256))}catch(e){}}
   return pbkdf2Js(pwB,salt8,150000)}   // 브라우저 기능을 못 쓰는 환경(https 가 아닌 주소 등)에서는 직접 계산 — 결과는 같음
 function accProf(){const top={};Object.entries(PROF.ch).sort((a,b)=>b[1].g-a[1].g).slice(0,10).forEach(([n,o])=>top[n]={g:o.g|0,w:o.w|0});
-  return {n:NET.me.name||'',am:NET.me.adm?1:0,dv:NET.me.dev?1:0,ts:NET.me.tst?1:0,pn:PROF.name||'',pam:PROF.adm?1:0,pdv:PROF.dev?1:0,pts:PROF.tst?1:0,w:PROF.w|0,l:PROF.l|0,d:PROF.d|0,ch:top,pt:Math.floor(PT.t/60000),ul:unlkGet(),sh:shSnap()}}
+  return {n:NET.me.name||'',am:NET.me.adm?1:0,dv:NET.me.dev?1:0,ts:NET.me.tst?1:0,pn:PROF.name||'',pam:PROF.adm?1:0,pdv:PROF.dev?1:0,pts:PROF.tst?1:0,w:PROF.w|0,l:PROF.l|0,d:PROF.d|0,ch:top,pt:Math.floor(PT.t/60000),ul:unlkGet(),sl:NSL||'',sh:shSnap()}}
 function accMerge(d){                                 // 저장소에 내 계정(비밀번호 확인값 + 프로필) 올림
   if(Object.keys(ACC_RS).length){if(!d.ac||typeof d.ac!=='object'||Array.isArray(d.ac))d.ac={};for(const id in ACC_RS){const r=ACC_RS[id],o=d.ac[id];if(o&&(+o.u||0)>=r.u)continue;d.ac[id]={s:r.s,h:r.h,u:r.u,v:2,p:o&&o.p?o.p:{}};if(o&&+o.c>0)d.ac[id].c=+o.c}}   // 관리자 비밀번호 초기화
   if(!ACC)return;if(!d.ac||typeof d.ac!=='object'||Array.isArray(d.ac))d.ac={};
@@ -9650,7 +9683,7 @@ async function accLogin(id,pw){                       // 다른 아이디로 로
     for(const k of ['bftDm','bftGc','bftFr','bftPen','bftPenLog','bftMyChat','bftAdmDm','bftWc','bftMlA','bftMlL'])localStorage.removeItem(k);   // 이 폰에 남은 예전 아이디 기록은 비움
     document.cookie='bftPen=;max-age=0;path=/';
     stSet('bftPid',id,true);localStorage.setItem('bftAcc',JSON.stringify(Object.assign({id,s:a.s,h:a.h,u:+a.u||Date.now()},a.v===2||accPwOk(pw)?{v:2}:{},+a.c>0?{c:+a.c}:{})));
-    const nm=String(p.n||'').slice(0,NMX);localStorage.setItem('bftNick',nm);localStorage.setItem('bftAdmB',p.am?'1':'0');localStorage.setItem('bftDev',p.dv?'1':'0');localStorage.setItem('bftTst',p.ts?'1':'0');
+    const nm=String(p.n||'').slice(0,NMX);localStorage.setItem('bftNick',nm);localStorage.setItem('bftAdmB',p.am?'1':'0');localStorage.setItem('bftDev',p.dv?'1':'0');localStorage.setItem('bftTst',p.ts?'1':'0');localStorage.setItem('bftNmSl',p.sl==='f'||p.sl==='b'?p.sl:'');
     const ch={};if(p.ch&&typeof p.ch==='object')for(const n in p.ch){const o=p.ch[n];if(o&&(o.g|0)>0){const m=chNm(String(n).slice(0,20)),q=ch[m]||{g:0,w:0};ch[m]={g:q.g+(o.g|0),w:q.w+Math.min(o.g|0,o.w|0)}}}
     localStorage.setItem('bftProf',JSON.stringify({name:String(p.pn||'').slice(0,NMX),adm:!!p.pam,dev:!!p.pdv,tst:!!p.pts,w:p.w|0,l:p.l|0,d:p.d|0,ch,k:'',r:'',c:''}));
     localStorage.setItem('bftPt',JSON.stringify({t:Math.max(0,(p.pt|0)*60000),d:{}}));if(p.sh&&typeof p.sh==='object')localStorage.setItem('bftSh',JSON.stringify(p.sh));
