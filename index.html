@@ -2761,7 +2761,7 @@ function startCast(c){
   if(c.kind==='jy'){castJy(c);return}
   if(c.kind==='sg'){c.gauge=0;slmAbsorb(c);return}
   if(c.kind==='sh'){shCast(c);return}   // 설화: 매혹의 하트
-  if(c.kind==='pj'){c.gauge=0;pjCast(c);return}   // 행복한 피자빵: 얼음 왕국 (게이지는 바로 다시 참)
+  if(c.kind==='pj'){c.gauge=0;pjCast(c);return}   // 행복한 피자빵: 꽁꽁 얼어붙은 한강위로 고양이가 걸어다닙니다 (게이지는 바로 다시 참)
   if(c.kind==='bn'){c.gauge=0;bnCast(c);return}   // 비누계: 거품 존 (게이지는 바로 다시 참)   // 슬라임계: 슬라임 정리 (게이지는 바로 다시 참)
   const O=NM_ODDS,sum=O.freeze+O.pct+O.heal+O.year||1,r=grand()*sum;   // 꼼짝마 30% / 체력별 데미지 32.5% / 체력별 회복 22.5% / 1년후 15%
   if(r>=sum-O.year){sYear(c);return}
@@ -5527,7 +5527,7 @@ function shTick(dt){
     if(!t.alive)continue;
     if(Math.hypot(ch.own.x-t.x,ch.own.y-t.y)<(ch.own.rad||R)+(t.rad||R)+.012)shBreak(t)}}   // 두 공은 반지름 합만큼 떨어진 곳에서 멈추므로 그보다 살짝 넉넉하게 닿은 걸로 침
 function shReset(){shLs=[];for(const c of chars){c.shL=null;c.shCh=null}}
-/* ---------- 행복한 피자빵: 얼음 왕국 (7초마다) ----------
+/* ---------- 행복한 피자빵: 꽁꽁 얼어붙은 한강위로 고양이가 걸어다닙니다 (7초마다) ----------
    노래(3.5초)가 나오는 동안 경기장이 얼음이 됨 → 상대는 이동속도가 매우 느려지고(슬로우II) 점점 파래지며 0.5초마다 3 데미지.
    그동안 고양이가 좌우에서 번갈아 돌진해 지나가고, 맞으면 14 데미지 (한 마리당 한 번) · 마지막에 얼음이 깨지며 20 데미지 */
 const ICE={sec:3.5,mul:2,dot:3,gap:.5,catDmg:14,brk:20,catAt:Array.from({length:13},(_,i)=>.2+i*.25),catSp:1,catW:.2,catHalfH:.035,catHalfW:.08,blue:.75,fade:.5};
@@ -5537,7 +5537,7 @@ let pjIs=[],pjSndBuf=null,pjSndLoading=false,pjSrc=null;
 function pjSndLoad(){if(pjSndBuf||pjSndLoading||!actx)return;pjSndLoading=true;
   try{const p=actx.decodeAudioData(umB64(PJ_SONG).buffer,b=>{pjSndBuf=b},()=>{pjSndLoading=false});if(p&&p.catch)p.catch(()=>{pjSndLoading=false})}catch(e){pjSndLoading=false}}
 function pjSndStop(){try{if(pjSrc)pjSrc.stop()}catch(_){}pjSrc=null}
-function pjSnd(){if(!actx||actx.state!=='running'||!master)return;if(!pjSndBuf){pjSndLoad();return}      // 얼음 왕국 노래: 스킬이 시작될 때 처음부터 재생 (길이 = 얼음이 유지되는 시간)
+function pjSnd(){if(!actx||actx.state!=='running'||!master)return;if(!pjSndBuf){pjSndLoad();return}      // 꽁꽁 얼어붙은 한강위로 고양이가 걸어다닙니다 노래: 스킬이 시작될 때 처음부터 재생 (길이 = 얼음이 유지되는 시간)
   try{pjSndStop();const o=actx.createBufferSource(),g=actx.createGain();o.buffer=pjSndBuf;g.gain.value=1;o.connect(g);g.connect(master);o.start();pjSrc=o}catch(e){}}
 const PJ_CRACK="<svg viewBox='0 0 100 100' preserveAspectRatio='none'><g fill='none' stroke='#fff' stroke-opacity='.85' stroke-width='.7' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'><path d='M12 0 L18 22 L9 38 L20 58 L14 78 L22 100'/><path d='M18 22 L36 30 L44 18 L58 26'/><path d='M20 58 L40 62 L52 78 L70 74'/><path d='M62 0 L56 20 L68 40 L60 60 L74 82 L70 100'/><path d='M68 40 L88 36 L100 48'/><path d='M0 66 L16 70'/><path d='M84 0 L90 24 L100 30'/><path d='M36 100 L40 84 L52 78'/></g><g fill='#fff' fill-opacity='.35'><path d='M0 0 L30 0 L0 30Z'/><path d='M100 100 L70 100 L100 70Z'/></g></svg>";
 function pjCast(c){
@@ -6425,7 +6425,7 @@ const INFO=[
   {kind:'sh',cls:'sh',name:'설화',color:'#e0709a',tag:'하트로 매혹하는 공',chips:['HP '+STATS.sh.max,'이동속도 '+STATS.sh.speed,'스킬 쿨타임 '+STATS.sh.cooldown+'초'],skills:[{n:'매혹의 하트',p:'게이지 가득',d:'시작하자마자 아무 방향으로나 작은 하트를 쏜다. 하트는 맵에 한 번에 한 개만 있고, 맞을 때까지 벽과 산와머니의 발판에서 계속 튕기고, 상대 목박사의 세포·바이러스에 닿으면 반대로 튕기면서 그 세포에게 1 데미지를 준다(두 번 닿으면 사라진다). 설화가 자기 하트에 닿아 먹으면 체력이 '+SHL.heal+' 회복되고 하트가 사라진다. 맞은 상대는 매혹되어 슬로우에 걸리고, 매혹된 동안 '+SHL.gap+'초마다 '+SHL.dot+' 데미지를 입는다. 이 매혹은 시간이 지나도 풀리지 않는다. 설화가 매혹된 상대에게 부딪히면 '+SHL.dmg+' 데미지를 주고, 매혹이 깨지면서 슬로우도 함께 풀린다. 게이지는 항상 가득 차 있다가, 매혹이 깨지면 비워져서 '+STATS.sh.cooldown+'초 동안 다시 차고, 다 차면 하트를 다시 쏜다.'}]},
   {kind:'bn',cls:'bn',name:'비누계',color:'#9ad7f5',tag:'거품으로 공격하는 공',chips:['HP '+STATS.bn.max,'이동속도 '+STATS.bn.speed,'스킬 쿨타임 '+STATS.bn.cooldown+'초'],skills:[{n:'거품 존',p:STATS.bn.cooldown+'초마다',d:'비누를 던져서 던진 순간 상대가 있던 위치에 거품 존이 생긴다(비누가 떨어지는 동안 비누계는 멈춰 있고, 떨어질 자리는 미리 표시된다. 반경 '+Math.round(BN.r*100)+'m, '+BN.life+'초 동안). 상대의 몸이 거품 존에 닿아 있는 동안 슬로우에 걸리고 '+BN.tick+'초마다 '+BN.dmg+' 데미지를 입는다.'},{n:'거품 방울',p:'패시브',d:'비누계 둘레에 얇은 줄이 안쪽·바깥쪽 2개 있다. 비누계가 거품 존에 들어가면 바로 거품 방울이 1개 생기고, 거품 존 안에 있는 동안 '+BNO.chg+'초마다 1개씩 더 생긴다. 다른 공이나 세포·바이러스와 부딪혀도 1개 생긴다(최대 '+BNO.max+'개). 방울은 두 줄 중 무작위 줄의 무작위 자리에 생기고 한 줄에 '+BNO.per+'개까지 찬다(다 찬 줄이면 다른 줄에 생긴다). 안쪽 줄은 시계 방향, 바깥쪽 줄은 반시계 방향으로 돈다. 돌다가 상대에 닿으면 터지면서 '+BNO.dmg+' 데미지를 준다. 아래 게이지는 '+BNO.max+'칸이고 방울 1개당 1칸씩 찬다.'},{n:'세균 박멸',p:'패시브',d:'상대 목박사의 바이러스는 방울이나 거품 존에 한 번 닿으면 사라지고, 세포는 '+MK.hp+'번 닿으면 사라진다.'},{n:'청결 주의',p:'패시브',d:'독에 걸리지 않는다.'}]},
     {kind:'kc',cls:'kc',name:'김치스시',color:'#e2101a',tag:'소리를 질러 파동을 내는 공',chips:['HP '+STATS.kc.max,'이동속도 '+STATS.kc.speed],skills:[{n:'파동 공격',p:'패시브',d:'몸 둘레에 반투명한 빨간 부채꼴('+KCW.ang+'°)이 시계방향으로 계속 돈다. 상대가 부채꼴 안에 들어오면 바로 소리를 질러 파동 공격을 한다. 목박사의 세포·바이러스도 광역으로 한꺼번에 때린다(두 번 맞으면 사라지고, 게이지가 4칸 이상 찬 4단계부터는 한 방에 사라진다). 맞으면 '+KCW.dmg+' 데미지를 입고 슬로우II('+KCW.slowSec+'초)에 걸리며, 파동을 쏜 방향으로 살짝 밀리고 가던 방향도 그쪽으로 바뀐다. 공격할 때는 파동이 사라질 때까지 가만히 서 있는다. 확률로 성공하면 다음 공격부터 데미지가 2배가 되고(맞힌 그 공격은 강화 전 데미지, 계속 쌓여 최대 '+KCW.dmg*Math.pow(2,KCW.dcells)+'), 성공할 때마다 확률이 '+KCP.join('→')+'%로 내려간다. 데미지가 최대가 된 다음 마지막 한 번(여덟 번째)을 더 성공하면 부채꼴 범위가 2배가 되고, 그 뒤로는 더 커지지 않는다. 실패해도 아무 일 없다. 지금 데미지는 김치스시 아래에 적혀 있다(판마다 처음으로).'}]},
-    {kind:'pj',cls:'pj',name:'행복한 피자빵',color:'#ffc83d',tag:'늘 행복한 공',chips:['HP '+STATS.pj.max,'이동속도 '+STATS.pj.speed,'스킬 쿨타임 '+STATS.pj.cooldown+'초'],skills:[{n:'얼음 왕국',p:STATS.pj.cooldown+'초마다',d:'노래가 나오는 '+ICE.sec+'초 동안 경기장이 얼음이 된다. 상대는 이동속도가 매우 느려지고(슬로우II) 나약함에 걸리며 점점 파랗게 변하고 '+ICE.gap+'초마다 '+ICE.dot+' 데미지를 입는다. 그동안 고양이가 좌우에서 번갈아 돌진해 지나가고, 맞으면 '+ICE.catDmg+' 데미지를 입는다(고양이 한 마리당 한 번). 마지막에 얼음이 깨지면서 상대 모두 '+ICE.brk+' 데미지를 입는다.'}]},
+    {kind:'pj',cls:'pj',name:'행복한 피자빵',color:'#ffc83d',tag:'늘 행복한 공',chips:['HP '+STATS.pj.max,'이동속도 '+STATS.pj.speed,'스킬 쿨타임 '+STATS.pj.cooldown+'초'],skills:[{n:'꽁꽁 얼어붙은 한강위로 고양이가 걸어다닙니다',p:STATS.pj.cooldown+'초마다',d:'노래가 나오는 '+ICE.sec+'초 동안 경기장이 얼음이 된다. 상대는 이동속도가 매우 느려지고(슬로우II) 나약함에 걸리며 점점 파랗게 변하고 '+ICE.gap+'초마다 '+ICE.dot+' 데미지를 입는다. 그동안 고양이가 좌우에서 번갈아 돌진해 지나가고, 맞으면 '+ICE.catDmg+' 데미지를 입는다(고양이 한 마리당 한 번). 마지막에 얼음이 깨지면서 상대 모두 '+ICE.brk+' 데미지를 입는다.'}]},
   {kind:'sg',cls:'sg',name:'슬라임계',color:'#8fdc8f',tag:'슬라임으로 공격하는 공',chips:['HP '+STATS.sg.max,'이동속도 '+STATS.sg.speed,'스킬 쿨타임 '+STATS.sg.cooldown+'초'],skills:[{n:'끈적한 슬라임',p:'패시브',d:'벽에 닿으면 그 벽과 슬라임계 사이에 슬라임이 늘어나 이어진다. 이어진 채로 다른 벽에 닿으면 슬라임이 두 벽 사이에 붙고, 다음에 벽에 닿으면 새 슬라임이 또 이어진다. 상대가 슬라임에 닿으면 '+SLM.dmg+' 데미지를 입는다. 계속 닿아 있으면 '+SLM.tick+'초마다 다시 데미지를 입고, 슬라임 여러 줄에 닿으면 줄마다 따로 데미지를 입는다. 상대 목박사의 세포·바이러스도 슬라임에 닿으면 체력이 1 깎인다.'},{n:'녹은 슬라임',p:'패시브',d:'체력이 '+MELT.hp+' 이하가 되면 이동속도가 '+MELT.speed+'로 줄어들고, 지나가는 곳마다 끈적한 녹은 슬라임 흔적이 남는다. 상대가 흔적을 밟고 있는 동안 슬로우II에 걸리고 '+MELT.tick+'초마다 '+MELT.dmg+' 데미지를 입는다. 흔적은 만들어지고 '+MELT.life+'초가 지나면 연해지면서 사라진다. 또 '+MGH.gap+'초마다 한 번 잠깐 살짝 투명해졌다가 돌아오는데, 투명한 동안은 모든 공격이 통과하고 데미지를 입지 않는다.'},{n:'슬라임 정리',p:STATS.sg.cooldown+'초마다',d:'깔아 둔 슬라임을 전부 슬라임계 쪽으로 빨아들인다. 빨려 오는 슬라임에 닿은 상대는 '+SLM.abDmg+' 데미지를 입고, 슬라임계는 빨아들인 슬라임 1개당 체력을 '+SLM.abHeal+' 회복한다.'}]},
 ];
 const CHEV="<svg viewBox='0 0 24 10' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='2.5,2.5 12,7.5 21.5,2.5'/></svg>";   // 납작하고 각이 넓은 ∨
@@ -7084,7 +7084,7 @@ const ADM_SK={                              // 관리자: 캐릭터별 바로 �
   kd:[['공허참',c=>{c.kg1=0;kdCharge(c)}],['소닉피어스',c=>{c.kg2=0;kdStabStart(c)}]],
   mk:[['대식세포',c=>mkSpawn(c,'mac')],['NK세포',c=>mkSpawn(c,'nk')],['T세포',c=>mkSpawn(c,'tc')],['니파',c=>mkSpawn(c,'nip')],['천연두',c=>mkSpawn(c,'pox')],['스페인 독감',c=>mkSpawn(c,'flu')],['코로나',c=>mkSpawn(c,'cov')]],
   dummy:[],
-  pj:[['얼음 왕국',c=>pjCast(c)]],
+  pj:[['꽁꽁 얼어붙은 한강위로 고양이가 걸어다닙니다',c=>pjCast(c)]],
   kr:[['L을 가져가',c=>admKr(c,'lg')],['측면대측면',c=>admKr(c,'side')],['워프 메이커',c=>admKr(c,'warp')],['크리스 크로스',c=>admKr(c,'cc')],['탱고',c=>admKr(c,'tango')]],
   swm:[['점프맵 바로 바꾸기',c=>admSw(c,'new')],['클리어',c=>admSw(c,'win')],['실패',c=>admSw(c,'fail')]],
   sg:[['슬라임 정리',c=>slmAbsorb(c)]],
