@@ -6741,18 +6741,13 @@ document.querySelector('.more').addEventListener('click',()=>{const g=document.g
   document.addEventListener('contextmenu',e=>{if(e.target.closest('.fxic'))e.preventDefault()});
   let lastTE=0;                         // 폰은 한 번 탭하면 touchend 다음에 click이 또 와서 한 번 탭이 두 번으로 세졌음(그래서 2번째 탭에 열리고 3번째 탭이 바깥을 눌러 바로 닫힘) → touchend 뒤 0.8초 안에 오는 click은 같은 탭으로 보고 안 셈
   document.addEventListener('touchend',()=>{lastTE=performance.now()},true);
-  const tapper=(sel,need,fn,dbg)=>{let n=0,t0=0;            // sel을 평범하게 need번 톡톡 누르면 fn (탭 사이 2초 넘으면 처음부터 다시 셈)
-    const hit=()=>{const t=performance.now();if(t-t0>2000)n=0;t0=t;if(dbg){try{netToast('탭 '+(n+1)+'/'+need+' · ID '+PID+(sgHave()?' · 도장 있음':' · 도장 없음'))}catch(_){}}if(++n>=need){n=0;fn()}};
+  const tapper=(sel,need,fn)=>{let n=0,t0=0;            // sel을 평범하게 need번 톡톡 누르면 fn (탭 사이 2초 넘으면 처음부터 다시 셈)
+    const hit=()=>{const t=performance.now();if(t-t0>2000)n=0;t0=t;if(++n>=need){n=0;fn()}};
     document.addEventListener('touchend',e=>{if(e.target.closest&&e.target.closest(sel))hit()},true);
     document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest(sel)&&performance.now()-lastTE>800)hit()},true)};
   tapper('.credit',5,()=>admGate());                     // 크레딧 글자 5번
   tapper('.fxic[data-fx="슬로우II"]',5,()=>openAdmin(true));   // 얼음(슬로우II) 아이콘 5번: 게임 전용 패널
-  tapper('#vtag',3,()=>{let er='';try{admGate()}catch(e){er=String(e&&e.message||e).slice(0,50)}     // 확인용: 열렸는지 · 가려졌는지 · 오류 알림 (원인 찾으면 지울 것)
-    setTimeout(()=>{try{const m=document.querySelector('.pwmodal'),a=document.querySelector('.adm');let t='';
-      if(m){const r=m.getBoundingClientRect(),e=document.elementFromPoint(innerWidth/2,innerHeight/2);t='입력창 '+(getComputedStyle(m).display)+' '+Math.round(r.width)+'x'+Math.round(r.height)+' 맨위:'+(e&&(e.className||e.tagName)+'').toString().slice(0,18)}
-      else if(a){const r=a.getBoundingClientRect(),p=a.querySelector('.admpane,.admwin'),pr=p&&p.getBoundingClientRect();t='패널 있음 '+(pr?Math.round(pr.left)+','+Math.round(pr.top)+','+Math.round(pr.width)+'x'+Math.round(pr.height):'창없음')+' '+getComputedStyle(a).display+' '+(a.className+'')}
-      else t='아무것도 안 열림';
-      netToast((er?'오류:'+er+' · ':'')+t)}catch(e2){netToast('진단오류:'+String(e2.message).slice(0,40))}},350)},1);                       // 버전 글자(v4.x.x) 3번
+  tapper('#vtag',3,()=>admGate());                       // 버전 글자(v4.x.x) 3번
 })();
 const SFX_PRE=[['기본',[['punch','펀치'],['pop','쓰러짐']]],
   ['어둠속성 김켈리',[['bhSummon','우주의 반응'],['bhEnd','우주의 반응 끝'],['truth','진실이 거짓으로']]],
