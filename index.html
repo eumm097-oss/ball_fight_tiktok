@@ -703,20 +703,52 @@ body.scr-ai:not(.ai-play) .aibd{display:flex;position:absolute;inset:0;z-index:3
 .aifc small{font:500 10px/1.1 "Noto Sans KR",sans-serif;color:#6b7073}
 .aifc:active{transform:scale(.96)}
 body.ai-play{touch-action:none}
-.skc{display:none;position:fixed;z-index:34;bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:6px;align-items:flex-end}
-.skc.l{left:8px}.skc.r{right:8px}
-body.ai-play .skc.on{display:flex}body.ai-play.joyoff .skc{display:none}
-.skb{position:relative;width:64px;height:64px;padding:0;border-radius:50%;border:3px solid var(--ink);background:conic-gradient(var(--cc,#fff) calc(var(--p,0) * 360deg),#2b2f33 0);color:#fff;font:400 14px/1 "Jua","Noto Sans KR",sans-serif;text-shadow:0 1px 2px #000,0 0 4px #000;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent;box-shadow:0 3px 0 rgba(0,0,0,.35);cursor:pointer}
-.skb.two{width:54px;height:54px;font-size:12px}
-.skb .ska{position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:2px 7px;border-radius:9px;border:2px solid var(--ink);background:#fff;color:#111;font:700 10px/1.15 "Noto Sans KR",sans-serif;font-style:normal;text-shadow:none;white-space:nowrap}
+.skc{display:none;position:fixed;z-index:34;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:6px;align-items:flex-end;--sz:76px}
+.skc.r{left:auto;right:8px}
+body.ai-play .skc.on{display:flex}body.ai-play.joyoff .skc,body.lay-ed .skc{display:none!important}
+.skb{position:relative;width:var(--sz,76px);height:var(--sz,76px);padding:0;border-radius:50%;border:3px solid var(--ink);background:conic-gradient(var(--cc,#fff) calc(var(--p,0) * 360deg),#2b2f33 0);color:#fff;font:400 calc(var(--sz,76px) * .22)/1 "Jua","Noto Sans KR",sans-serif;text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 0 1px #000;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer}   /* 그림자 없이 글자 테두리만 */
+.skb.two{width:calc(var(--sz,76px) * .84);height:calc(var(--sz,76px) * .84);font-size:calc(var(--sz,76px) * .19)}
+.skb .skt{position:relative;z-index:2}
+.skb.seal{cursor:default}.skb.seal .skt{opacity:.6}
+.skb.seal::before{content:"";position:absolute;inset:-3px;z-index:1;border-radius:50%;background:rgba(76,29,149,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M20 20L80 80M80 20L20 80' stroke='%231c0f33' stroke-width='17'/%3E%3Cpath d='M20 20L80 80M80 20L20 80' stroke='%23d8cff0' stroke-width='10' stroke-dasharray='10 7'/%3E%3C/g%3E%3C/svg%3E") center/80% no-repeat;pointer-events:none}   /* 봉인: 사슬 X */
+.skb .ska{position:absolute;left:50%;top:-12px;z-index:3;transform:translateX(-50%);padding:2px 7px;border-radius:9px;border:2px solid var(--ink);background:#fff;color:#111;font:700 10px/1.15 "Noto Sans KR",sans-serif;font-style:normal;text-shadow:none;white-space:nowrap}
 .skb .ska.on{background:#1fbf5f;color:#fff}
 .skc{padding-top:12px}
+.vfx{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s}.vfx.on{opacity:1}
+.vfx.vseal{box-shadow:inset 0 0 85px 30px rgba(124,58,237,.8);background:rgba(124,58,237,.1)}   /* 봉인: 보라 */
+.vfx.vslow{box-shadow:inset 0 0 70px 20px rgba(59,130,246,.55);background:rgba(59,130,246,.04)}.vfx.vslow.l2{box-shadow:inset 0 0 100px 40px rgba(29,78,216,.85);background:rgba(29,78,216,.12)}   /* 슬로우: 파랑 (II는 더 진하게) */
+body.ai-play .stage{align-items:flex-start}body.ai-play .wrap{transform:none;padding-top:calc(46px + env(safe-area-inset-top,0px))}   /* 조종하는 경기: 화면을 위로 붙여서 아래 버튼 자리를 넓게 */
+body.ai-play .end-row,body.ai-play .netrow{margin-top:14px}
+body.lay-prev .end-row .start,body.lay-prev .end-row .end{visibility:hidden}body.lay-ed .joy{display:none!important}
+.mkbtn.aion{background:#2563eb}
+.aiset{display:none;position:absolute;left:50%;bottom:-44px;transform:translateX(-50%);align-items:center;gap:4px;padding:3px 11px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:#111;font:700 12px/1.2 "Noto Sans KR",sans-serif;white-space:nowrap;cursor:pointer}
+.aiset svg{width:14px;height:14px;fill:none;stroke:#111;stroke-width:1.8;stroke-linejoin:round}
+body.scr-ai:not(.ai-play) .aiset{display:flex}.aiset:active{transform:translateX(-50%) scale(.96)}
+.layed{position:fixed;inset:0;z-index:38;display:none;touch-action:none;-webkit-user-select:none;user-select:none}.layed.on{display:block}
+.layed .lybox{position:fixed;border:2px dashed #2563eb;border-radius:12px;background:rgba(37,99,235,.07);pointer-events:none}
+.layed .lytx{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:600 11px/1.2 "Noto Sans KR",sans-serif;color:#9aa0a6}
+.layed .lyel{position:fixed;display:flex;gap:6px;align-items:flex-end;padding-top:12px;cursor:grab;touch-action:none;border-radius:16px}
+.layed .lyel.sel{outline:3px solid #2563eb;outline-offset:3px}
+.layed .lyel .skb{pointer-events:none}
+.layed .lyj{position:fixed;width:104px;height:104px;box-sizing:border-box;border-radius:50%;border:3px solid var(--ink);background:rgba(255,255,255,.85);touch-action:none;cursor:grab}
+.layed .lyj::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:#111;opacity:.7}
+.layed .lyj.off{opacity:.45;border-style:dashed;cursor:default}.layed .lyj.gone{display:none}.layed .lyj.sel{outline:3px solid #2563eb;outline-offset:3px}
+.layed .lyjt{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;font:600 10.5px/1.2 "Noto Sans KR",sans-serif;color:#6b7073}
+.layed .lypan{position:fixed;left:50%;transform:translateX(-50%);width:min(330px,calc(100vw - 24px));box-sizing:border-box;padding:11px 12px 10px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:#111;font:600 13px/1.4 "Noto Sans KR",sans-serif}
+.lypan .lytt{display:block;margin-bottom:2px;font:400 19px/1.15 "Jua","Noto Sans KR",sans-serif}
+.lypan .lyhint{margin-bottom:6px;font-weight:500;font-size:12px;color:#6b7073;word-break:keep-all}
+.lypan .lyrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:34px}
+.lypan .lysw{min-width:58px;padding:5px 10px;border:2px solid var(--ink);border-radius:999px;background:#e9ecef;color:#111;font:700 12px/1.2 "Noto Sans KR",sans-serif}.lypan .lysw.on{background:#1fbf5f;color:#fff}
+.lypan .lysz.dis{opacity:.45}.lypan .lysz.dis button{pointer-events:none}
+.lypan .lyszb{display:flex;align-items:center;gap:6px}.lypan .lyszb button{width:32px;height:30px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:#111;font:700 17px/1 "Noto Sans KR",sans-serif}
+.lypan .lyv{min-width:42px;text-align:center}
+.lypan .lybt{display:flex;gap:8px;margin-top:8px}.lypan .lybt button{flex:1;padding:9px 6px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:#111;font:700 13px/1.2 "Noto Sans KR",sans-serif}.lypan .lybt .lyok{background:#1fbf5f;color:#fff}
 body.ai-play .wcbtn{right:auto!important;bottom:auto!important;top:calc(3px + env(safe-area-inset-top,0px))!important;left:3px!important;width:38px;height:38px;padding:7px}   /* 경기 중엔 채팅 버튼을 왼쪽 위 구석으로 (스킬 버튼 · 시간 표시와 안 겹치게) */
 .skb:active{transform:scale(.93)}
 .skb.rdy{animation:skrd 1.1s ease-in-out infinite}
 .skb.pop::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid var(--cc,#fff);animation:skpop .5s ease-out forwards;pointer-events:none}
 @keyframes skpop{from{transform:scale(1);opacity:1}to{transform:scale(1.8);opacity:0}}
-@keyframes skrd{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 3px 0 rgba(0,0,0,.35)}50%{box-shadow:0 0 14px 4px var(--cc,#fff),0 3px 0 rgba(0,0,0,.35)}}
+@keyframes skrd{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 14px 4px var(--cc,#fff)}}
 body.ai-play .pgdots,body.ai-play .credit,body.ai-play .recwarn,body.ai-play .more{display:none!important}   /* 경기 중엔 아래 글자·점·도움말을 치워서 조이스틱과 겹치지 않게 */
 .joy{position:fixed;z-index:35;left:0;top:0;width:0;height:0;pointer-events:none}
 body.ai-play:not(.joyoff) .joy{display:block}
@@ -1009,7 +1041,8 @@ body.scr-2v2.bn2 .p3,body.scr-2v2.bn2 .p4,body.scr-2v2.bn1 .p2,body.scr-2v2.bn1 
   <div class="end-row"><button class="start" type="button">시작하기</button><button class="end" type="button" hidden>나가기</button></div>
   <div class="netrow"><button class="chatbtn" type="button" aria-label="빠른 채팅"><svg class="cbase" viewBox="0 0 24 24"><path d="M4 3.5h16a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-9l-5 4.5v-4.5H4a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/></svg><svg class="cfill" viewBox="0 0 24 24"><path d="M4 3.5h16a2 2 0 0 1 2 2v9.5a2 2 0 0 1-2 2h-9l-5 4.5v-4.5H4a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/></svg></button><button class="netleave" type="button">나가기</button><a class="netkk" href="https://open.kakao.com/o/gi4UJORi" target="_blank" rel="noopener" hidden>오픈채팅</a><div class="chatmenu" hidden></div></div>
   <div class="onl"><div class="nmrow"><input class="nmin" type="text" maxlength="30" placeholder="이름 코드 입력" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="이름 코드"><button class="nmok" type="button">적용</button><button class="nmrm" type="button">지우기</button></div><div class="nmcur" aria-live="polite"></div><div class="nmdel" hidden></div><div class="nmmsg" aria-live="polite"></div><button class="chpick" type="button"><i></i><span>캐릭터 선택</span></button><div class="mdrow"><button type="button" data-md="1v1">1대1</button><button type="button" data-md="2v2">2대2</button><button type="button" data-md="ffa">1대1대1대1</button><button type="button" class="mdmu" data-mu="1">복수<br>선택</button></div><div class="mkrow"><button class="mkbtn" type="button">빠른 매칭</button><button class="rmbtn" type="button">방</button></div></div>
-<div class="aix"><button class="chpick aich" type="button"><i></i><span>캐릭터 선택</span></button><div class="mdrow aimd"><button type="button" data-am="1v1">1대1</button><button type="button" data-am="2v2">2대2</button><button type="button" data-am="ffa">1대1대1대1</button></div><div class="mkrow"><button class="mkbtn aigo" type="button">AI와 시작</button></div></div>
+<div class="aix"><button class="chpick aich" type="button"><i></i><span>캐릭터 선택</span></button><div class="mdrow aimd"><button type="button" data-am="1v1">1대1</button><button type="button" data-am="2v2">2대2</button><button type="button" data-am="ffa">1대1대1대1</button></div><div class="mkrow"><button class="mkbtn aigo" type="button">AI와 시작</button><button class="mkbtn aion" type="button">온라인 매칭</button></div></div>
+<button class="aiset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.5-2.4 1a7.4 7.4 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.4 7.4 0 0 0 7 6.5l-2.4-1-2 3.5 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.5 2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1 2-3.5z"/></svg>버튼 설정</button>
 <div class="pgdots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
 </div><button class="more" type="button">도움말<span class="marr">↓</span></button><button class="blpill" id="blpill" type="button" aria-label="내 볼 (누르면 상점)"><b class="bln">0</b></button><button class="shbtn" id="shbtn" type="button" aria-label="상점"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 10.8V19a1.5 1.5 0 0 0 1.5 1.5h11.8a1.5 1.5 0 0 0 1.5-1.5v-8.2"/><path d="M3.2 8.7 5 3.6h14l1.8 5.1"/><path d="M3.2 8.7a2.93 2.93 0 0 0 5.87 0a2.93 2.93 0 0 0 5.86 0a2.93 2.93 0 0 0 5.87 0"/><path d="M9.8 20.5v-4.7h4.4v4.7"/></svg></button><button class="kkbtn" id="kkbtn" type="button" aria-label="오픈채팅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4.5c-4.7 0-8.5 3-8.5 6.7 0 2.4 1.6 4.5 4 5.7l-.9 3.3 3.8-2.5c.5.1 1 .1 1.6.1 4.7 0 8.5-3 8.5-6.6S16.7 4.5 12 4.5z"/></svg></button><div class="kkpop" id="kkpop" hidden><div class="kkl"><span>문의:</span><a href="https://open.kakao.com/o/sJsBKORi" target="_blank" rel="noopener">https://open.kakao.com/o/sJsBKORi</a></div><div class="kkl"><span>공식 방:</span><a href="https://open.kakao.com/o/gi4UJORi" target="_blank" rel="noopener">https://open.kakao.com/o/gi4UJORi</a></div></div><button class="pnbtn" id="pnbtn" type="button" aria-label="패치노트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h11A1.5 1.5 0 0 1 19 4.5v13.2H7.3a1.8 1.8 0 0 0-1.8 1.8"/><path d="M5.5 19.5V4.5A1.5 1.5 0 0 1 7 3"/><path d="M5.5 19.5A1.5 1.5 0 0 0 7 21h12v-3.3"/><path d="M9.5 7.5h6M9.5 10.5h4"/></svg></button><button class="prbtn" id="prbtn" type="button" aria-label="프로필"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.7 18.4c1.2-2.1 3-3.2 5.3-3.2s4.1 1.1 5.3 3.2"/></svg></button><button class="acbtn" id="acbtn" type="button" aria-label="업적"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.2 2.6l2.9 5.9M15.8 2.6l-2.9 5.9"/><circle cx="12" cy="14.8" r="6.3"/><path d="M12 11.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" stroke-width="1.2"/></svg></button><button class="mlbtn" id="mlbtn" type="button" aria-label="우편함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="5.3" width="18.4" height="13.4" rx="2.2"/><path d="M3.6 6.5 12 12.7l8.4-6.2"/><path d="M3.7 17.6l5.8-5.3M20.3 17.6l-5.8-5.3"/></svg><span class="mlbg" hidden></span></button><button class="cabtn" id="cabtn" type="button" aria-label="출석"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="5" width="17.2" height="15.6" rx="2.2"/><path d="M3.4 10.2h17.2M8 3v4.2M16 3v4.2"/><path d="M8.4 14.9l2.3 2.3 4.5-4.6"/></svg></button><button class="tvbtn" id="tvbtn" type="button" aria-label="경기 관전"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 2.6L12 5.6l3.4-3"/><rect x="2.6" y="5.6" width="18.8" height="13.2" rx="2.6"/><path d="M8.5 21.4h7"/><text x="12" y="15.5" text-anchor="middle" font-size="7.6" font-weight="900" font-style="italic" font-family="Arial Black,Arial,Helvetica,sans-serif" fill="currentColor" stroke="currentColor" stroke-width=".55" letter-spacing="-.2">VS</text></svg></button><div class="recwarn">⚠ 인게임 화면을 녹화 후 영상으로 사용하는 행위는 엄격히 금지됩니다</div><div class="vtag" id="vtag"></div><div class="pidtag" id="pidtag"></div></div>
 <div class="pnmodal" id="pnmodal" hidden><div class="pnpanel" role="dialog" aria-modal="true" aria-label="패치노트"><div class="pntitle">패치노트</div><button class="pnclose" id="pnclose" type="button" aria-label="닫기">✕</button><div id="pnbody"></div></div></div>
@@ -2119,6 +2152,7 @@ function showVictory(w){
   if(w&&w.kind==='kr')try{krWinPlay()}catch(e){}
   if(!w){count.innerHTML='<span class="wt">무승부</span>'}
   else{
+    if(AIX.tut&&AIX.tut.end)count.innerHTML='<span class="wt">튜토리얼 끝!</span>';else   // 튜토리얼: 누구 승리 대신
     count.innerHTML='<span class="wt">'+(w.team?'<span class="tbadge t'+(w.teamN||w.team)+'">'+(typeof w.team==='string'?w.team:w.team+'P')+'</span>':'')+'<span'+(w.kind==='mk'?' class="wol"':'')+' style="color:'+w.nameColor+'">'+w.name+'</span> 승리!</span>';
     const W=aW(),H=aH(),d=(.14*aW());
     const crown=mk('crown','<svg viewBox="0 0 40 28"><path d="M3 23 L2 8 L12 15 L20 3 L28 15 L38 8 L37 23 Z" fill="#f7c531" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="22" width="34" height="5" rx="1.5" fill="#f2b01e" stroke="#b8860b" stroke-width="2"/><circle cx="20" cy="16" r="2.2" fill="#e5484d"/></svg>');
@@ -3829,7 +3863,7 @@ function dirSticks(){                  // 온라인: 모두의 이동 방향을 
   for(const c of chars){
     const b=c.ball;if(!b)continue;
     let e=c._ds;if(!e||!e.isConnected){if(!c.alive)continue;e=c._ds=document.createElement('i');e.className='dirst';b.appendChild(e);c._dsA=null}
-    const on=c.alive&&c.started&&!over&&!c.frozen&&(c.vx||c.vy),dsp=on?'':'none';
+    const on=c.alive&&c.started&&!over&&!c.frozen&&(c.vx||c.vy)&&!(c.ctl&&!(c.ctlK>0)),dsp=on?'':'none';   // 조종하는 공은 멈춰 있으면 안 보임
     if(e._d!==dsp){e._d=dsp;e.style.display=dsp}
     if(!on)continue;
     const a=Math.round(Math.atan2(c.vy,c.vx)*572.9578)/10;   // 0.1도 단위
@@ -3842,6 +3876,7 @@ function tickBody(t){
   let dt=Math.max(0,(t-last)/1000);last=t;
   let go=true;
   if(NET.sim){                                                     // 온라인: 실제 시간을 모아 두었다가 1/120초씩 끊어서 계산 (늦어진 만큼은 따라잡음)
+    if(NET.ctlM&&!NET.spec&&!over)try{ctlNetSample()}catch(e){console.error(e)}   // 조종전: 내 조이스틱 입력 보내기
     NET.acc+=Math.min(dt,5)*admSpd*(admPause&&phase==='run'?0:1);
     let n=0;const cap=NET.acc>1?150:40;
     while(NET.acc>=FIX&&n<cap){NET.acc-=FIX;n++;simDraw=NET.acc<FIX||n>=cap;go=simStep(FIX);if(!over)netAfterStep()}simDraw=true;
@@ -3915,7 +3950,7 @@ function simStep(dt){
       if(vn<0){mv.vx-=2*vn*sg*nx;mv.vy-=2*vn*sg*ny;fixDir(mv,2);lastMeet=now;playHit();jyBump(a,b);bkDrain(a,b);bnBump(a,b);kbCollide(mv)}
       continue;
     }
-    const wa=a.kind==='bt'?BT.pushW:(a.human?.65:1),wb=b.kind==='bt'?BT.pushW:(b.human?.65:1),ws=wa+wb;   // AI 대전: 내 공은 조금 더 무거워서 AI에게 덜 밀림       // 보스는 무거워서 부딪혀도 덜 밀림 (일반 공이 더 많이 밀려남)
+    const wa=a.kind==='bt'?BT.pushW:(a.ctl==='h'?.65:1),wb=b.kind==='bt'?BT.pushW:(b.ctl==='h'?.65:1),ws=wa+wb;   // AI 대전: 내 공은 조금 더 무거워서 AI에게 덜 밀림       // 보스는 무거워서 부딪혀도 덜 밀림 (일반 공이 더 많이 밀려남)
     a.x-=nx*ov*wa/ws;a.y-=ny*ov*wa/ws;b.x+=nx*ov*wb/ws;b.y+=ny*ov*wb/ws;
     const vn=(a.vx-b.vx)*nx+(a.vy-b.vy)*ny;
     const ka=a.kbUntil>now,kb2=b.kbUntil>now;
@@ -5645,14 +5680,14 @@ function pjLaunch(I){
     const im=document.createElement('img');im.src=PJ_CAT;im.alt='';im.draggable=false;el.appendChild(im);(I.clip||fx).appendChild(el);k.el=el}
   I.cats.push(k)}
 function pjFade(el,ms){if(!el)return;try{el.animate([{opacity:+getComputedStyle(el).opacity||1},{opacity:0}],{duration:ms,fill:'forwards'}).onfinish=()=>el.remove()}catch(_){el.remove()}}
-function pjShatter(I){                                               // 마지막에 얼음이 깨짐: 유리 깨지는 소리 + 조각이 사방으로 흩어짐 + 상대에게 20 데미지
+function pjShatter(I){                                               // 마지막에 얼음이 깨짐: 유리 깨지는 소리 + 조각이 사방으로 흩어짐 + 상대에게 데미지
   const c=I.own;
   if(simDraw)try{
-    playClang();const W=aW(),H=aH();
-    const box=document.createElement('div');box.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:6;filter:drop-shadow(0 0 2px #2f7dff)';fx.appendChild(box);
-    for(let k=0;k<34;k++){const x=(.05+.9*((k*37%34)/34))*W+((k*13%7)-3)*5,y=(.05+.9*(((k*19+7)%34)/34))*H+((k*11%7)-3)*5,sz=14+(k%5)*7;
+    playClang();const Q=WB,W=aW()*Q,H=aH()*Q;                       // 넓은 맵: 경기장 전체(맵 크기)에 맞춰 퍼짐 (화면에서는 보통 맵과 같은 크기로 보임)
+    const box=document.createElement('div');box.style.cssText='position:absolute;left:0;top:0;width:'+W+'px;height:'+H+'px;pointer-events:none;overflow:hidden;z-index:6;filter:drop-shadow(0 0 '+(2*Q)+'px #2f7dff)';fx.appendChild(box);
+    for(let k=0;k<34;k++){const x=(.05+.9*((k*37%34)/34))*W+((k*13%7)-3)*5*Q,y=(.05+.9*(((k*19+7)%34)/34))*H+((k*11%7)-3)*5*Q,sz=(14+(k%5)*7)*Q;
       const a=Math.atan2(y-H/2,x-W/2)+((k%3)-1)*.35,dist=W*(.12+(k%4)*.06),sh=document.createElement('i');
-      sh.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px;background:'+(k%3?'rgba(168,222,255,.95)':'rgba(255,255,255,.97)')+';clip-path:polygon('+(k%2?'50% 0,100% 100%,0 80%':'0 0,100% 30%,40% 100%')+');box-shadow:0 0 6px rgba(120,200,255,.8)';
+      sh.style.cssText='position:absolute;left:'+x+'px;top:'+y+'px;width:'+sz+'px;height:'+sz+'px;background:'+(k%3?'rgba(168,222,255,.95)':'rgba(255,255,255,.97)')+';clip-path:polygon('+(k%2?'50% 0,100% 100%,0 80%':'0 0,100% 30%,40% 100%')+');box-shadow:0 0 '+(6*Q)+'px rgba(120,200,255,.8)';
       box.appendChild(sh);
       sh.animate([{transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*dist)+'px,'+(Math.sin(a)*dist+W*.06)+'px) rotate('+(k*53+90)+'deg) scale(.4)',opacity:0}],{duration:620+(k%6)*60,easing:'cubic-bezier(.12,.7,.3,1)',fill:'forwards'})}
     const fl=document.createElement('div');fl.style.cssText='position:absolute;inset:0;background:#fff';box.appendChild(fl);
@@ -8050,7 +8085,7 @@ const WRENCH='<svg class="wrench" viewBox="0 0 24 24" aria-hidden="true"><g tran
 const netHalf=n=>{n=chNm(n);return [...document.querySelectorAll('.modal .half[data-name]')].find(h=>h.dataset.name===n)};
 const NET_COL={nm:'#2f9e5b',dummy:'#8a8f92',jy:'#f26b35',nu:'#CD2E3A',kk:'#7c3aed',bk:'#2563eb',st:'#f5a01a',um:'#8d9298',kd:'#1cb5c9',mk:'#9ca3af',kr:'#14a37f',sh:'#e0709a',sg:'#8fdc8f',bn:'#9ad7f5',kc:'#e2101a',pj:'#ffc83d',swm:'#9a5b2e'};
 const netCol=n=>{const h=netHalf(n);if(!h)return '#5f6467';return NET_COL[h.dataset.dummy?'dummy':(h.dataset.kind||'nm')]||'#5f6467'};
-const netSlot=i=>'bftball-'+NET_PROTO+'-q'+i;
+const netSlot=i=>'bftball-'+netPV()+'-q'+i;
 const netOpp=()=>NET.mySide==='left'?'right':'left';
 function netSend(o){try{if(NET.conn&&NET.conn.open)NET.conn.send(o)}catch(e){}}
 const roleOf=x=>x&&x.adm&&amShown(x)?'a':(x&&x.dev&&dvShown(x)?'d':(x&&x.tst?'t':''));   // 관리자 'a' · 제작자 'd' · 테스터 't'
@@ -8058,7 +8093,7 @@ const rtag=r=>r==='a'?'<span class="devtxt">관리자</span>':(r===true||r==='d'
 function netWho(info,cls,me){const chip=me?'<i class="nme">나</i>':'',cs=csFor(info)||{};return '<span class="nwho'+(cls?' '+cls:'')+'"><span class="nwl">'+(me==='r'?chip:'')+'<span class="nwn">'+csSpan(netEsc(info.name),cs.c,cs.s)+'</span>'+rtag(roleOf(info))+(info.tl&&cs.t?'<span class="'+ttcl(cs.t)+'">'+netEsc(cs.t)+'</span>':'')+(me&&me!=='r'?chip:'')+'</span>'+'</span>'}
 
 /* 화면 넘기기: 로비 ⇄ 온라인 (반쯤 걸친 상태로 멈추지 않고 항상 둘 중 하나) */
-function netCanSwipe(){const pn=document.getElementById('pnmodal');return phase==='idle'&&!NET.match&&NET.state==='idle'&&!NET.anim&&modal.hidden&&(!pn||pn.hidden)&&!document.querySelector('.pwmodal')&&!document.querySelector('.tutpop')&&!document.querySelector('.frmodal:not([hidden])')}
+function netCanSwipe(){const pn=document.getElementById('pnmodal');return phase==='idle'&&!NET.match&&NET.state==='idle'&&!NET.anim&&modal.hidden&&(!pn||pn.hidden)&&!document.querySelector('.pwmodal')&&!document.querySelector('.tutpop')&&!document.querySelector('.frmodal:not([hidden])')&&!AIX.play&&!LED}
 function netScr(){return NET.screen==='online'?'online':NET.screen==='ai'?'ai':'lobby'}
 const AI_LOCK={name:'AI 대전',h:'40vsu8'};   // 조종 대전(AI 화면)은 점검 중: 비밀번호를 한 번 맞히면 계정·기기에 기억 (캐릭터 점검 비밀번호와 같은 방식)
 const aiOpen=()=>unlkGet().includes(AI_LOCK.name);
@@ -8083,7 +8118,7 @@ function netGoScreen(to,dir){
 function netDots(){const k=NET.screen==='online'?0:NET.screen==='ai'?2:1;document.querySelectorAll('.pgdots i').forEach((d,i)=>d.classList.toggle('on',i===k))}
 (function(){let sx=0,sy=0,t0=0,id=null,ok=false;
   document.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;id=e.pointerId;sx=e.clientX;sy=e.clientY;t0=performance.now();
-    ok=!e.target.closest('.modal,.pnmodal,.adm,.mmodal,input,textarea,.chatmenu,.pwmodal,.arena.aiming,.frmodal,.frinv,.rmodal')},true);
+    ok=!e.target.closest('.modal,.pnmodal,.adm,.mmodal,input,textarea,.chatmenu,.pwmodal,.arena.aiming,.frmodal,.frinv,.rmodal,.layed')},true);
   document.addEventListener('pointerup',e=>{if(e.pointerId!==id)return;id=null;if(!ok)return;
     const dx=e.clientX-sx,dy=e.clientY-sy;
     if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.6||performance.now()-t0>800||!netCanSwipe())return;
@@ -8263,7 +8298,7 @@ function aiCastOk(c,key){                                 // AI가 스킬을 지
 function aiDrive(m,h){                                    // 매 계산마다 방향·속도를 정함 (simStep에서 부름)
   let dx=0,dy=0,k=0;
   if(m.ctl==='h'){
-    let jx=JOY.x,jy=JOY.y;if(!JOY.on){const q=JOY.k;jx=q.r-q.l;jy=q.d-q.u}
+    let jx,jy;if(NET.sim){jx=m.inX||0;jy=m.inY||0}else{jx=JOY.x;jy=JOY.y;if(!JOY.on){const q=JOY.k;jx=q.r-q.l;jy=q.d-q.u}}   // 온라인: 모든 폰이 같은 단계에 받은 입력으로
     const mg=Math.hypot(jx,jy);
     if(mg>=.12){dx=jx/mg;dy=jy/mg;k=Math.min(1,.55+Math.min(1,mg)*1.1)}
   }else{
@@ -8309,47 +8344,58 @@ function aiPaint(){
 aiEl.ch.addEventListener('click',()=>{if(phase!=='idle')return;NET.picking='ai';openM()});
 aiEl.md.addEventListener('click',e=>{const b=e.target.closest('[data-am]');if(!b||phase!=='idle')return;AIX.mode=b.dataset.am;try{localStorage.setItem('bftAiMode',AIX.mode)}catch(_){}aiPaint()});
 aiEl.go.addEventListener('click',()=>aiStart());
-aiBd.querySelector('.aitu').addEventListener('click',()=>{if(phase!=='idle')return;aiStart(true)});
+aiBd.querySelector('.aitu').addEventListener('click',()=>{if(phase!=='idle')return;aiStart('tut')});
+document.querySelector('.aion').addEventListener('click',()=>ctlFind());
+document.querySelector('.aiset').addEventListener('click',()=>ctlLayPrev());
 const MODE_N=m=>m==='1v1'?2:4;
-function aiStart(tut){                                    // tut: 튜토리얼 (낭만박상환 vs 더미 · 1대1)
-  if(phase!=='idle'||NET.match||NET.anim||AIX.play)return;
-  if(!tut&&!AIX.pick){netToast('캐릭터부터 골라야 함');return}
+function aiStart(mode){                                   // mode: 'tut' 튜토리얼 (낭만박상환 vs 더미) · 'prev' 버튼 설정 (경기 시작 없이 배치만)
+  const tut=mode==='tut',prev=mode==='prev';
+  if(phase!=='idle'||NET.match||NET.anim||AIX.play||NET.state!=='idle')return;
+  if(NET.ctlM)ctlNetEnd();
+  if(!tut&&!prev&&!AIX.pick){netToast('캐릭터부터 골라야 함');return}
   const pool=[...document.querySelectorAll('.modal .half[data-name]')].filter(h=>!h.dataset.dummy&&!(h.dataset.lock&&!h.dataset.ok));
   if(!pool.length)return;
-  const md=tut?'1v1':AIX.mode;
-  let mine=tut?netHalf('낭만박상환'):AIX.pick==='random'?pool[Math.floor(Math.random()*pool.length)]:netHalf(AIX.pick);
+  const md=(tut||prev)?'1v1':AIX.mode;
+  let mine;
+  if(tut)mine=netHalf('낭만박상환');
+  else if(prev){const h=AIX.pick&&AIX.pick!=='random'?netHalf(AIX.pick):null;mine=h&&!(h.dataset.lock&&!h.dataset.ok)?h:netHalf('낭만박상환')}   // 버튼 설정: 고른 캐릭터로 (없으면 낭만박상환)
+  else mine=AIX.pick==='random'?pool[Math.floor(Math.random()*pool.length)]:netHalf(AIX.pick);
   if(!mine)return;
   if(mine.dataset.lock&&!mine.dataset.ok){netToast('점검 중인 캐릭터임');return}
-  const n=MODE_N(md),fo=tut?['더미']:(AIX.foes[md]||[]),picks=[];   // AI 자리마다: 고른 캐릭터 (점검 중이거나 없으면 랜덤)
+  const n=MODE_N(md),fo=(tut||prev)?['더미']:(AIX.foes[md]||[]),picks=[];   // AI 자리마다: 고른 캐릭터 (점검 중이거나 없으면 랜덤)
   for(let i=0;i<n-1;i++){const p=fo[i];let h=p&&p!=='random'?netHalf(p):null;if(h&&h.dataset.lock&&!h.dataset.ok)h=null;picks.push(h)}
   const used=new Set([mine,...picks.filter(Boolean)]),rest=pool.filter(h=>!used.has(h)).sort(()=>Math.random()-.5);
   for(let i=0;i<picks.length;i++)if(!picks[i])picks[i]=rest.length?rest.shift():pool[Math.floor(Math.random()*pool.length)];
   bossNoIdle=true;try{resetGame()}finally{bossNoIdle=false}
-  JOY.x=JOY.y=0;JOY.on=false;JOY.k={l:0,r:0,u:0,d:0};
+  JOY.x=JOY.y=0;JOY.on=false;JOY.k={l:0,r:0,u:0,d:0};joyId=null;
   MODE=md;AIX.wb=MODE==='1v1'?1.35:1.5;   // 조종하는 경기는 맵을 넓게 (1대1 1.35배 · 여럿 1.5배)
   const bc=document.body.classList;bc.remove('scr-ai','joyoff');bc.add('ai-play');bc.toggle('scr-2v2',MODE!=='1v1');wbSet();bossUi();
   const sides=MODE==='1v1'?['left','right']:MP_SIDES[MODE];
   sides.forEach((sd,i)=>{
     const o=i===0?mine:picks[i-1],ball=addCharAt(sd,o,false),c=ball._c;
-    if(i===0||!tut){c.ctl=i===0?'h':'a';c.ctlK=0;c.aiLv=AIX.lv}   // 튜토리얼의 더미는 조종 없이 평소처럼 튕겨 다님
+    if(i===0||!(tut||prev)){c.ctl=i===0?'h':'a';c.ctlK=0;c.aiLv=AIX.lv}   // 튜토리얼·버튼 설정의 더미는 조종 없이 평소처럼
     if(i===0){c.human=true;const q=document.createElement('i');q.className='meq';ball.appendChild(q)}
   });
   msBuild(chars.find(c=>c.human));
   AIX.play=true;
+  if(prev){AIX.prev=true;bc.add('lay-prev');btn.hidden=true;endBtn.hidden=false;layApply();layOpen({onDone:()=>{if(AIX.play&&AIX.prev)resetGame()}});return}   // 시작하지 않고 배치 화면만
   if(tut)aiTutBegin();
-  btn.click();joyHome();
+  btn.click();layApply();
 }
 function aiBack(){                                        // 경기에서 나가면 다시 AI 화면으로
-  aiTutEnd();
+  aiTutEnd();AIX.prev=false;layClose();joyId=null;
   JOY.x=JOY.y=0;JOY.on=false;JOY.k={l:0,r:0,u:0,d:0};
-  skcs.forEach(d=>{d.classList.remove('on');d.innerHTML=''});msBt=[];msPrev=[];
-  const bc=document.body.classList;bc.remove('ai-play','scr-2v2','joyoff','in-mp');bc.add('scr-ai');
+  skcs.forEach(d=>{d.classList.remove('on');d.innerHTML='';d._lay=''});msBt=[];msPrev=[];
+  const bc=document.body.classList;bc.remove('ai-play','scr-2v2','joyoff','in-mp','lay-prev');bc.add('scr-ai');
   MODE='1v1';AIX.wb=0;NET.screen='ai';AIX.on=true;wbSet();bossUi();aiPaint();netDots();try{window.footLay&&window.footLay()}catch(_){}
 }
 
-/* ---------- AI 대전: 스킬 버튼 (왼손·오른손 양쪽에 같은 버튼) ---------- */
+/* ---------- 조종전: 스킬 버튼 (왼손·오른손 양쪽에 같은 버튼) ---------- */
+const ctlNet=()=>!!(NET.ctlM&&NET.match&&!NET.spec);   // 온라인 조종전을 하는 중
+const ctlOn=()=>!!(AIX.play||ctlNet());                 // 내가 조종하는 경기 중인가 (AI 대전 · 온라인 조종전)
+const sealOf=c=>!!(c&&c.silenceUntil>now);                         // 봉인(스킬 막힘) 중
 function msSkills(c){                                       // 이 캐릭터가 직접 쓸 수 있는 스킬: ready(쓸 수 있나) · left(남은 초, 쓰는 중이면 -1) · frac(찬 정도 0~1) · fire(발동)
-  const k=c.kind,ok=()=>c.alive&&!c.frozen&&!over;
+  const k=c.kind,ok=()=>c.alive&&!c.frozen&&!over&&!sealOf(c);   // 봉인 중에는 눌러도 안 나가고 자동도 안 씀 (게이지는 다 찬 채로 남음)
   if(['nm','jy','kk','kr','um','sg','bn','sh','pj'].includes(k))return[{n:'스킬',ready:()=>ok()&&c.mode==='fill'&&c.gauge>=1,left:()=>c.mode==='fill'?Math.max(0,(1-c.gauge)*c.cd):-1,frac:()=>c.mode==='fill'?c.gauge:0,fire:()=>startCast(c)}];
   if(k==='mk')return[{n:'스킬',ready:()=>ok()&&(c.mg||0)>=1,left:()=>Math.max(0,(1-(c.mg||0))*MK.cd),frac:()=>c.mg||0,fire:()=>{c.mg=0;mkSpawn(c)}}];
   if(k==='kd')return[1,2].map(i=>({n:'스킬'+i,ready:()=>ok()&&(c['kg'+i]||0)>=1,left:()=>Math.max(0,(1-(c['kg'+i]||0))*(i===1?KD.cd1:KD.cd2)),frac:()=>c['kg'+i]||0,fire:()=>{c['kg'+i]=0;if(i===1)kdCharge(c);else kdStabStart(c)}}));
@@ -8357,51 +8403,174 @@ function msSkills(c){                                       // 이 캐릭터가 
   return[]};
 const skcs=['l','r'].map(sd=>{const d=document.createElement('div');d.className='skc '+sd;document.body.appendChild(d);return d});
 let msBt=[],msPrev=[];
+const MS_REV=.6;   // 스킬을 쓰면 버튼이 거꾸로 한 바퀴 돌며 비워지는 시간(초)
 function msBuild(c){                                        // 경기 시작할 때 버튼을 만듦 (스킬이 없는 캐릭터는 버튼도 없음)
   c.msL=msSkills(c);msBt=[];msPrev=[];const col=netCol(c.name)||'#fff';
   let A={};try{A=JSON.parse(localStorage.getItem('bftAiAuto')||'{}')||{}}catch(_){}
   c.msAuto=c.msL.map((_,i)=>!!(Array.isArray(A[c.kind])&&A[c.kind][i]));   // 자동 켜 둔 스킬 (캐릭터마다 기억)
-  skcs.forEach(d=>{d.innerHTML='';d.classList.toggle('on',c.msL.length>0);
+  skcs.forEach(d=>{d.innerHTML='';d._lay='';d.classList.toggle('on',c.msL.length>0);
     c.msL.forEach((S,i)=>{const b=document.createElement('button');b.type='button';b.className='skb'+(c.msL.length>1?' two':'');b.style.setProperty('--cc',col);b.dataset.i=i;b.setAttribute('aria-label',S.n);
       b.innerHTML='<span class="skt"></span><i class="ska'+(c.msAuto[i]?' on':'')+'">자동</i>';b.querySelector('.skt').textContent=S.n;d.appendChild(b);(msBt[i]=msBt[i]||[]).push(b)})});
+  layApply();
 }
+function msAutoSave(kind,arr){let A={};try{A=JSON.parse(localStorage.getItem('bftAiAuto')||'{}')||{}}catch(_){}A[kind]=arr.map(v=>v?1:0);try{localStorage.setItem('bftAiAuto',JSON.stringify(A))}catch(_){}}
 function msAutoTog(i){                                      // 스킬 버튼 위 '자동': 켜면 준비되는 대로 알아서 씀 (스킬 두 개면 따로따로)
-  const c=chars.find(c=>c.human);if(!c||!c.msAuto||i>=c.msAuto.length)return;
-  c.msAuto[i]=!c.msAuto[i];
-  let A={};try{A=JSON.parse(localStorage.getItem('bftAiAuto')||'{}')||{}}catch(_){}
-  A[c.kind]=c.msAuto.map(v=>v?1:0);try{localStorage.setItem('bftAiAuto',JSON.stringify(A))}catch(_){}
-  for(const b of msBt[i]||[]){const a=b.querySelector('.ska');if(a)a.classList.toggle('on',c.msAuto[i])}
-  try{netToast((c.msL.length>1?c.msL[i].n+' ':'스킬 ')+(c.msAuto[i]?'자동 켜짐':'자동 꺼짐'))}catch(_){}
+  const c=chars.find(c=>c.human);if(!c||!c.msL||i>=c.msL.length)return;
+  let on;
+  if(ctlNet()){CTLN.au[i]=!CTLN.au[i];on=!!CTLN.au[i];CTLN.auDirty=true;msAutoSave(c.kind,c.msL.map((_,j)=>!!CTLN.au[j]))}   // 온라인: 내 화면은 바로 바뀌고, 실제 계산은 모든 폰에서 같은 순간에 바뀜
+  else{if(!c.msAuto)return;c.msAuto[i]=!c.msAuto[i];on=c.msAuto[i];msAutoSave(c.kind,c.msAuto)}
+  for(const b of msBt[i]||[]){const a=b.querySelector('.ska');if(a)a.classList.toggle('on',on)}
+  try{netToast((c.msL.length>1?c.msL[i].n+' ':'스킬 ')+(on?'자동 켜짐':'자동 꺼짐'))}catch(_){}
 }
-function msPress(i){const c=chars.find(c=>c.human);if(!c||!AIX.play||phase!=='run'||over||USR.pause)return;const S=c.msL&&c.msL[i];if(S&&S.ready()){c.msQ=i;const T=AIX.tut;if(T&&T.s===1&&!T.skilled){T.skilled=true;T.skT=performance.now()}}}
+function msPress(i){
+  const c=chars.find(c=>c.human);if(!c||!ctlOn()||phase!=='run'||over||(AIX.play&&USR.pause))return;
+  const S=c.msL&&c.msL[i];if(!S||!S.ready())return;
+  if(ctlNet()){if(!NET.sim)return;ctlSend({q:i})}   // 온라인: 방장이 정한 단계에 모든 폰에서 같이 발동
+  else c.msQ=i;
+  const T=AIX.tut;if(T&&tutK(T)==='skill'&&!T.skilled){T.skilled=true;T.skT=performance.now()}
+}
 skcs.forEach(d=>d.addEventListener('pointerdown',e=>{const b=e.target.closest('.skb');if(!b)return;e.preventDefault();if(e.target.closest('.ska')){msAutoTog(+b.dataset.i);return}msPress(+b.dataset.i)}));
 function msPaint(){
   const c=chars.find(c=>c.human);if(!c||!c.msL)return;
+  const t=performance.now(),sl=!!(c.alive&&sealOf(c));
   c.msL.forEach((S,i)=>{
-    const rdy=S.ready(),left=S.left(),p=rdy?1:Math.min(1,Math.max(0,S.frac())),txt=rdy?S.n:(left<0?'···':left.toFixed(1)+'s'),pv=msPrev[i]||(msPrev[i]={});
-    if(pv.t===txt&&pv.p===p.toFixed(3)&&pv.r===rdy)return;
-    const was=pv.r;pv.t=txt;pv.p=p.toFixed(3);pv.r=rdy;
-    for(const b of msBt[i]||[]){b.style.setProperty('--p',p.toFixed(3));const tx=b.querySelector('.skt');if(tx&&tx.textContent!==txt)tx.textContent=txt;b.classList.toggle('rdy',rdy);
+    const pv=msPrev[i]||(msPrev[i]={}),rdy=S.ready(),left=S.left(),fr=Math.min(1,Math.max(0,S.frac())),full=left>=0&&(rdy||fr>=1);   // full: 다 참 (봉인 중이면 다 차도 못 씀)
+    if(pv.rt==null&&((pv.full&&!full)||(left<0&&pv.use===false)))pv.rt=t;   // 방금 썼음 → 거꾸로 한 바퀴
+    pv.use=left<0;pv.full=full;
+    let p,txt;
+    if(pv.rt!=null&&t-pv.rt<MS_REV*1000){p=1-(t-pv.rt)/(MS_REV*1000);txt=S.n}
+    else{pv.rt=null;if(left<0){p=0;txt=S.n}else if(full){p=1;txt=S.n}else{p=fr;txt=left.toFixed(1)+'s'}}
+    const ps=p.toFixed(3),key=txt+'|'+ps+'|'+rdy+'|'+sl;if(pv.key===key)return;pv.key=key;
+    const was=pv.r;pv.r=rdy;
+    for(const b of msBt[i]||[]){b.style.setProperty('--p',ps);const tx=b.querySelector('.skt');if(tx&&tx.textContent!==txt)tx.textContent=txt;b.classList.toggle('rdy',rdy);b.classList.toggle('seal',sl);
       if(rdy&&was===false){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}}   // 다 차면 한 번 퍼지는 효과
   })}
-(function msLoop(){if(AIX.play)try{msPaint()}catch(e){}requestAnimationFrame(msLoop)})();
+/* 내 공이 봉인이면 화면 가장자리가 보라색, 슬로우면 파란색 (슬로우II는 더 진하게) */
+const vfxS=document.createElement('div');vfxS.className='vfx vseal';const vfxW=document.createElement('div');vfxW.className='vfx vslow';document.body.append(vfxS,vfxW);
+function vfxPaint(){
+  const c=ctlOn()?chars.find(x=>x.human):null,live=!!(c&&c.alive&&!over&&phase==='run');
+  const se=!!(live&&sealOf(c)),sl=live&&c.slowUntil>now?((c.slowMul||1)<=SLOW.mul2+1e-9?2:1):0;
+  if(vfxS._v!==se){vfxS._v=se;vfxS.classList.toggle('on',se)}
+  if(vfxW._v!==sl){vfxW._v=sl;vfxW.classList.toggle('on',sl>0);vfxW.classList.toggle('l2',sl===2)}
+}
+(function msLoop(){try{if(ctlOn())msPaint();vfxPaint()}catch(e){}requestAnimationFrame(msLoop)})();
 {const SK={' ':0,j:0,J:0,k:1,K:1,e:1,E:1};
-  document.addEventListener('keydown',e=>{if(!AIX.play||e.repeat||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;const i=SK[e.key];if(i==null)return;e.preventDefault();msPress(i)})}
+  document.addEventListener('keydown',e=>{if(!ctlOn()||e.repeat||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;const i=SK[e.key];if(i==null)return;e.preventDefault();msPress(i)})}
 
-/* ---------- AI 대전: 튜토리얼 (이동 → 스킬 쓰기 → 피하기 → 자동 켜기) · 끝까지 하면 볼 100개 (계정에서 한 번만) ---------- */
+/* ---------- 조종전: 버튼 배치 (스킬 버튼 위치·크기 · 조이스틱 고정) — 경기 화면 아래 빈 곳(네모) 안에서만 ---------- */
+const SKB=76,JB=104,LAY_SMIN=.7,LAY_SMAX=1.4;   // 스킬 버튼 기본 지름 · 조이스틱 판 지름 · 크기 한계(배)
+const LAY_D={jf:0,j:{x:.5,y:.5},l:{x:0,y:.3,s:1},r:{x:1,y:.3,s:1}};   // 기본: 스킬 버튼은 양쪽 끝, 네모의 조금 위쪽 · 조이스틱은 누른 곳에 나옴
+function layClean(v){const n=(x,a,b,d)=>Number.isFinite(+x)?Math.min(b,Math.max(a,+x)):d,o=JSON.parse(JSON.stringify(LAY_D));
+  if(!v||typeof v!=='object')return o;o.jf=v.jf?1:0;
+  if(v.j&&typeof v.j==='object')o.j={x:n(v.j.x,0,1,.5),y:n(v.j.y,0,1,.5)};
+  for(const k of ['l','r'])if(v[k]&&typeof v[k]==='object')o[k]={x:n(v[k].x,0,1,o[k].x),y:n(v[k].y,0,1,o[k].y),s:Math.round(n(v[k].s,LAY_SMIN,LAY_SMAX,1)*10)/10};
+  return o}
+let LAY=layClean(null);try{LAY=layClean(JSON.parse(localStorage.getItem('bftCtlLay')||'null'))}catch(_){}
+const layProbe=document.createElement('div');layProbe.style.cssText='position:fixed;left:0;bottom:0;width:0;height:0;padding-bottom:env(safe-area-inset-bottom,0px);padding-top:env(safe-area-inset-top,0px);pointer-events:none;visibility:hidden';document.body.appendChild(layProbe);
+function layBand(){                                   // 버튼을 둘 수 있는 네모: 나가기(·채팅) 줄 아래 ~ 화면 아래 끝
+  let top=0;for(const s of ['.end-row','.netrow']){const e=document.querySelector(s);if(!e)continue;const r=e.getBoundingClientRect();if(r.height>0&&r.width>0)top=Math.max(top,r.bottom)}
+  const vh=innerHeight,vw=innerWidth,B=vh-6-(parseFloat(getComputedStyle(layProbe).paddingBottom)||0);
+  top=top?top+6:vh*.62;if(B-top<56)top=B-56;   // 아주 작은 화면이면 버튼이 작아짐 (나가기 줄과는 안 겹치게)
+  return {L:6,T:Math.round(top),R:Math.round(vw-6),B:Math.round(B)}}
+function laySz(sd,lay,B,n){                            // 스킬 묶음 크기 (네모보다 크면 맞게 줄임)
+  n=Math.max(1,n||1);const f=n>1?.84:1;let sz=SKB*lay[sd].s;
+  const mh=B.B-B.T,mw=(B.R-B.L)/2-6;if(sz*f+12>mh)sz=(mh-12)/f;if(n*sz*f+(n-1)*6>mw)sz=(mw-(n-1)*6)/(n*f);
+  sz=Math.max(34,sz);const bw=sz*f;return {sz,w:Math.round(n*bw+(n-1)*6),h:Math.round(bw+12)}}
+function layXY(it,w,h,B){return {x:Math.round(B.L+Math.max(0,B.R-B.L-w)*it.x),y:Math.round(B.T+Math.max(0,B.B-B.T-h)*it.y)}}   // 왼쪽 위 모서리
+function layN(){return Math.max(1,skcs[0].querySelectorAll('.skb').length)}
+function layRects(lay,B,n){const o={};for(const sd of ['l','r']){const m=laySz(sd,lay,B,n),p=layXY(lay[sd],m.w,m.h,B);o[sd]={x:p.x,y:p.y,w:m.w,h:m.h,sz:m.sz}}
+  if(lay.jf){const p=layXY(lay.j,JB,JB,B);o.j={x:p.x,y:p.y,w:JB,h:JB}}return o}
+const layHit=(a,b,m)=>a.x<b.x+b.w+m&&b.x<a.x+a.w+m&&a.y<b.y+b.h+m&&b.y<a.y+a.h+m;
+function layOk(lay,B,n){const r=layRects(lay,B,n),K=Object.keys(r);for(let i=0;i<K.length;i++)for(let j=i+1;j<K.length;j++)if(layHit(r[K[i]],r[K[j]],4))return false;return true}
+function layApply(){                                  // 경기 화면에 지금 배치를 적용
+  if(!document.body.classList.contains('ai-play'))return;
+  const B=layBand(),R=layRects(LAY,B,layN());
+  skcs.forEach((d,i)=>{const q=R[i?'r':'l'],key=q.sz.toFixed(1)+'|'+q.x+'|'+q.y;if(d._lay===key)return;d._lay=key;d.style.setProperty('--sz',q.sz.toFixed(1)+'px');d.style.left=q.x+'px';d.style.top=q.y+'px';d.style.right='auto';d.style.bottom='auto'});
+  if(joyId===null)joyHome(B)}
+/* 버튼 설정 화면: 실제 경기 화면 위에서 끌어서 옮기고 크기를 정함 */
+const layEl=document.createElement('div');layEl.className='layed';
+layEl.innerHTML='<div class="lybox"><div class="lytx">여기 밖으론 못 옮김</div></div><div class="lyel" data-k="l"></div><div class="lyel" data-k="r"></div><div class="lyj" data-k="j"><span class="lyjt"></span></div>'
+  +'<div class="lypan" role="dialog" aria-label="버튼 설정"><b class="lytt">버튼 설정</b><div class="lyhint">버튼을 끌어서 옮기기 · 누른 버튼은 크기도 바꿀 수 있음</div>'
+  +'<div class="lyrow"><span>조이스틱 위치 고정</span><button type="button" class="lysw"></button></div>'
+  +'<div class="lyrow lysz"><span class="lyszt"></span><span class="lyszb"><button type="button" class="lym" aria-label="작게">−</button><b class="lyv"></b><button type="button" class="lyp" aria-label="크게">+</button></span></div>'
+  +'<div class="lybt"><button type="button" class="lyrs">기본값</button><button type="button" class="lyok">완료</button></div></div>';
+document.body.appendChild(layEl);
+let LED=null;   // 편집 중: {w: 고치는 중인 배치, sel: 고른 것, drag, n: 스킬 버튼 수, tut, onDone}
+function layOpen(o){
+  if(LED)return;LED=Object.assign({w:layClean(LAY),sel:'l',drag:null},o||{});
+  const me=chars.find(c=>c.human),cc=(me&&netCol(me.name))||'#2fc455',src=skcs[0].querySelectorAll('.skb'),n=Math.max(1,src.length);LED.n=n;
+  for(const k of ['l','r']){const el=layEl.querySelector('.lyel[data-k="'+k+'"]');el.innerHTML='';
+    for(let i=0;i<n;i++){const b=document.createElement('div');b.className='skb'+(n>1?' two':'');b.style.setProperty('--cc',cc);b.style.setProperty('--p','1');
+      b.innerHTML='<span class="skt"></span><i class="ska">자동</i>';b.querySelector('.skt').textContent=src[i]?(src[i].getAttribute('aria-label')||'스킬'):'스킬';el.appendChild(b)}}
+  document.body.classList.add('lay-ed');layEl.classList.add('on');layDraw();
+}
+function layClose(){if(!LED)return null;const cb=LED.onDone;LED=null;layEl.classList.remove('on');document.body.classList.remove('lay-ed');layApply();return cb}
+function layDraw(){
+  if(!LED)return;const w=LED.w,B=layBand(),R=layRects(w,B,LED.n);
+  Object.assign(layEl.querySelector('.lybox').style,{left:B.L+'px',top:B.T+'px',width:(B.R-B.L)+'px',height:(B.B-B.T)+'px'});
+  for(const k of ['l','r']){const el=layEl.querySelector('.lyel[data-k="'+k+'"]'),q=R[k];el.style.left=q.x+'px';el.style.top=q.y+'px';el.style.setProperty('--sz',q.sz.toFixed(1)+'px');el.classList.toggle('sel',LED.sel===k)}
+  const j=layEl.querySelector('.lyj');let jp=R.j;
+  if(!jp){jp={x:Math.round((B.L+B.R)/2-JB/2),y:Math.round((B.T+B.B)/2-JB/2),w:JB,h:JB}}
+  j.style.left=jp.x+'px';j.style.top=jp.y+'px';j.classList.toggle('off',!w.jf);j.classList.toggle('sel',LED.sel==='j'&&!!w.jf);
+  j.classList.toggle('gone',!w.jf&&(layHit(jp,R.l,0)||layHit(jp,R.r,0)||B.B-B.T<JB*.7));   // 고정이 아니면 가운데에 흐리게 (버튼과 겹치면 숨김)
+  j.querySelector('.lyjt').textContent=w.jf?'조이스틱 (끌어서 옮기기)':'조이스틱은 누른 곳에 나옴';
+  const sw=layEl.querySelector('.lysw');sw.textContent=w.jf?'켜짐':'꺼짐';sw.classList.toggle('on',!!w.jf);
+  const isS=LED.sel==='l'||LED.sel==='r';layEl.querySelector('.lysz').classList.toggle('dis',!isS);
+  layEl.querySelector('.lyszt').textContent=isS?(LED.sel==='l'?'왼쪽':'오른쪽')+' 스킬 버튼 크기':'스킬 버튼을 눌러서 고르기';
+  layEl.querySelector('.lyv').textContent=isS?Math.round(w[LED.sel].s*100)+'%':'-';
+  const pan=layEl.querySelector('.lypan'),top=(LED.tut?112:52)+(parseFloat(getComputedStyle(layProbe).paddingTop)||0);pan.style.top=top+'px';
+  const ph=pan.getBoundingClientRect().height;if(top+ph>B.T-6)pan.style.top=Math.max(4,B.T-6-ph)+'px';   // 네모와 안 겹치게
+}
+layEl.addEventListener('pointerdown',e=>{
+  if(!LED)return;const t=e.target.closest('.lyel,.lyj');if(!t)return;e.preventDefault();
+  const k=t.dataset.k;if(k==='j'&&!LED.w.jf)return;
+  LED.sel=k;const r=t.getBoundingClientRect();LED.drag={id:e.pointerId,k,ox:e.clientX-r.left,oy:e.clientY-r.top};try{t.setPointerCapture(e.pointerId)}catch(_){}layDraw()});
+layEl.addEventListener('pointermove',e=>{
+  const D=LED&&LED.drag;if(!D||e.pointerId!==D.id)return;
+  const w=LED.w,B=layBand(),q=layRects(w,B,LED.n)[D.k];if(!q)return;
+  const x=e.clientX-D.ox,y=e.clientY-D.oy,fx=B.R-B.L-q.w>0?(x-B.L)/(B.R-B.L-q.w):.5,fy=B.B-B.T-q.h>0?(y-B.T)/(B.B-B.T-q.h):.5;
+  const it=w[D.k],ox=it.x,oy=it.y,nx=Math.min(1,Math.max(0,fx)),ny=Math.min(1,Math.max(0,fy));
+  it.x=nx;it.y=ny;
+  if(!layOk(w,B,LED.n)){it.x=nx;it.y=oy;if(!layOk(w,B,LED.n)){it.x=ox;it.y=ny;if(!layOk(w,B,LED.n)){it.x=ox;it.y=oy}}}   // 다른 버튼과 겹치면 겹치지 않는 쪽으로만
+  layDraw()});
+['pointerup','pointercancel'].forEach(t=>layEl.addEventListener(t,e=>{if(LED&&LED.drag&&e.pointerId===LED.drag.id)LED.drag=null}));
+function laySize(d){
+  if(!LED||!(LED.sel==='l'||LED.sel==='r'))return;const it=LED.w[LED.sel],o=it.s;
+  it.s=Math.round(Math.min(LAY_SMAX,Math.max(LAY_SMIN,o+d))*10)/10;
+  if(it.s===o){netToast(d>0?'이게 제일 큰 크기임':'이게 제일 작은 크기임');return}
+  if(!layOk(LED.w,layBand(),LED.n)){it.s=o;netToast('다른 버튼과 겹쳐서 더 못 키움')}
+  layDraw()}
+layEl.querySelector('.lym').addEventListener('click',()=>laySize(-.1));
+layEl.querySelector('.lyp').addEventListener('click',()=>laySize(.1));
+layEl.querySelector('.lysw').addEventListener('click',()=>{
+  if(!LED)return;const w=LED.w,B=layBand();
+  if(w.jf){w.jf=0;if(LED.sel==='j')LED.sel='l';layDraw();return}
+  w.jf=1;const keep=Object.assign({},w.j);
+  if(!layOk(w,B,LED.n)){let ok=false;for(const y of [.5,1,0])for(const x of [.5,.35,.65,.2,.8]){if(ok)break;w.j={x,y};ok=layOk(w,B,LED.n)}   // 겹치지 않는 빈자리 찾기
+    if(!ok){w.jf=0;w.j=keep;netToast('조이스틱 둘 자리가 없음 · 스킬 버튼을 먼저 옮기기');layDraw();return}}
+  LED.sel='j';layDraw()});
+layEl.querySelector('.lyrs').addEventListener('click',()=>{if(!LED)return;LED.w=layClean(null);LED.sel='l';layDraw()});
+layEl.querySelector('.lyok').addEventListener('click',()=>{
+  if(!LED)return;LAY=layClean(LED.w);try{localStorage.setItem('bftCtlLay',JSON.stringify(LAY))}catch(_){}
+  skcs.forEach(d=>{d._lay=''});const cb=layClose();netToast('버튼 배치를 저장했음');if(cb)try{cb()}catch(e){console.error(e)}});
+addEventListener('resize',()=>{if(LED)layDraw()});
+function ctlLayPrev(){if(phase!=='idle'||NET.match||NET.anim||AIX.play||NET.state!=='idle')return;aiStart('prev')}   // 경기 전 '버튼 설정': 내 캐릭터로 실제 경기 화면을 띄워 놓고 배치
+
+/* ---------- AI 대전: 튜토리얼 (버튼 위치 → 이동 → 스킬 쓰기 → 피하기 → 자동 켜기) · 끝까지 하면 볼 100개 (계정에서 한 번만) ---------- */
 const TUT_BL=100;
 const tutEl=document.createElement('div');tutEl.className='tut';tutEl.hidden=true;
 tutEl.innerHTML='<div class="tuh"><b class="tun"></b><button class="tux" type="button">그만하기</button></div><div class="tum"></div><div class="tub"><i></i></div>';
 document.body.appendChild(tutEl);
-const TUT_S=[['이동','화면을 누르고 끌어서 공을 움직이기'],['스킬 쓰기','스킬 버튼이 번쩍이면 눌러서 쓰기 (타이밍은 내 마음)'],['피하기','빨간 원이 터지기 전에 밖으로 피하기 (3번)'],['자동 켜기','스킬 버튼 위 <b>자동</b>을 눌러 켜기 (켜면 알아서 씀)']];
+const TUT_S=[{k:'lay',t:'버튼 위치',m:'스킬 버튼을 끌어서 원하는 곳에 두고 크기도 정해 보기 · 다 하면 완료'},{k:'move',t:'이동',m:'화면을 누르고 끌어서 공을 움직이기'},{k:'skill',t:'스킬 쓰기',m:'스킬 버튼이 번쩍이면 눌러서 쓰기 (타이밍은 내 마음)'},{k:'dodge',t:'피하기',m:'빨간 원이 터지기 전에 밖으로 피하기 (3번)'},{k:'auto',t:'자동 켜기',m:'스킬 버튼 위 <b>자동</b>을 눌러 켜기 (켜면 알아서 씀)'}];
+const tutK=T=>(TUT_S[T.s]||{}).k;
 const tutProg=v=>{tutEl.querySelector('.tub i').style.width=Math.round(Math.max(0,Math.min(1,v))*100)+'%'};
-function tutPaint(){const T=AIX.tut;if(!T)return;const x=TUT_S[T.s];tutEl.querySelector('.tun').textContent=(T.s+1)+'/'+TUT_S.length+' '+x[0];tutEl.querySelector('.tum').innerHTML=x[1];tutProg(0)}
+function tutPaint(){const T=AIX.tut;if(!T)return;const x=TUT_S[T.s];if(!x)return;tutEl.querySelector('.tun').textContent=(T.s+1)+'/'+TUT_S.length+' '+x.t;tutEl.querySelector('.tum').innerHTML=x.m;tutProg(0)}
 function aiTutBegin(){
   const me=chars.find(c=>c.human),f=chars.find(c=>!c.human);
-  if(f){f.max=f.hp=9999;try{renderHp(f)}catch(_){}}   // 더미는 스킬을 맞아도 안 쓰러짐
+  if(f){f.max=f.hp=9999;try{renderHp(f)}catch(_){}}   // 더미는 스킬을 맞아도 안 쓰러짐 (끝날 때만 쓰러짐)
   let raw=null;try{raw=localStorage.getItem('bftAiAuto')}catch(_){}
   if(me&&me.msAuto){me.msAuto=me.msL.map(()=>false);for(const b of msBt[0]||[]){const a=b.querySelector('.ska');if(a)a.classList.remove('on')}}   // 자동은 꺼진 채로 시작
-  AIX.tut={s:0,v:0,ok:0,raw,z:null,done:false,lx:null,ly:null,skilled:false,skT:0,autoT:0,nextAt:0};
+  AIX.tut={s:0,v:0,ok:0,raw,z:null,done:false,end:false,lx:null,ly:null,skilled:false,skT:0,autoT:0,nextAt:0,layOpen:false};
   tutEl.hidden=false;tutEl.classList.remove('bad');tutEl.querySelector('.tux').textContent='그만하기';tutPaint();
 }
 function aiTutEnd(){
@@ -8412,24 +8581,18 @@ function aiTutEnd(){
 function tutNext(){
   const T=AIX.tut;if(!T||T.done)return;T.s++;T.v=0;T.skilled=false;T.autoT=0;
   if(T.s>=TUT_S.length){tutFinish();return}
-  const me=chars.find(c=>c.human);
-  if(T.s===1&&me&&me.mode==='fill')me.gauge=Math.max(me.gauge||0,.75);   // 스킬 게이지는 어느 정도 차 있는 채로
-  if(T.s===2){T.ok=0;T.z=null;T.nextAt=performance.now()+700}
+  const me=chars.find(c=>c.human),k=tutK(T);
+  if(k==='skill'&&me&&me.mode==='fill')me.gauge=Math.max(me.gauge||0,.75);   // 스킬 게이지는 어느 정도 차 있는 채로
+  if(k==='dodge'){T.ok=0;T.z=null;T.nextAt=performance.now()+700}
   tutPaint();
 }
-function tutFinish(){
-  const T=AIX.tut;if(!T||T.done)return;T.done=true;
-  let m='튜토리얼 끝!';
-  try{tutProg(1);
-    if(!SH.tu){blAdd(TUT_BL);SH.tu=1;shSave();m+=' 볼 '+TUT_BL+'개를 받았음';try{blUi();acNote()}catch(_){}try{netToast('볼 +'+TUT_BL)}catch(_){}}
-  }catch(e){console.error(e)}   // 볼 지급에서 오류가 나도 아래에서 꼭 나감
-  try{tutEl.querySelector('.tun').textContent='완료!';tutEl.querySelector('.tum').textContent=m;tutEl.querySelector('.tux').textContent='나가기'}catch(_){}   // 끝나면 '그만하기'가 '나가기'로 바뀌어 바로 눌러 나갈 수 있음
-  let n=0;const out=()=>{                                   // 2초 뒤 나감 · 안 나가지면 다시 시도하고, 그래도 안 되면 AI 화면으로 강제로 돌아감
-    if(AIX.tut!==T||!AIX.play)return;
-    try{resetGame()}catch(e){console.error(e)}
-    if(AIX.play&&AIX.tut===T){if(++n>=3){try{AIX.play=false;aiBack()}catch(e){console.error(e)}}else setTimeout(out,800)}
-  };
-  setTimeout(out,2000);
+function tutFinish(){                                     // 끝: 볼을 주고, 더미가 쓰러지며 승리처럼 '튜토리얼 끝!'
+  const T=AIX.tut;if(!T||T.done)return;T.done=true;T.end=true;
+  let got=false;
+  try{tutProg(1);if(!SH.tu){blAdd(TUT_BL);SH.tu=1;shSave();got=true;try{blUi();acNote()}catch(_){}try{netToast('볼 +'+TUT_BL)}catch(_){}}}catch(e){console.error(e)}
+  try{tutEl.querySelector('.tun').textContent='완료!';tutEl.querySelector('.tum').textContent=got?'볼 '+TUT_BL+'개를 받았음 · 나가기를 누르면 돌아감':'나가기를 누르면 돌아감';tutEl.querySelector('.tux').textContent='나가기'}catch(_){}
+  try{const f=chars.find(c=>!c.human&&c.alive);if(f&&!over){const old=f.hp;f.hp=0;renderHp(f);hpChange(f,old);die(f)}}catch(e){console.error(e)}
+  setTimeout(()=>{if(AIX.tut===T&&AIX.play&&!over){try{resetGame()}catch(e){console.error(e)}}},1500);   // 혹시 경기가 안 끝났으면 그냥 나감
 }
 function tutZone(me){
   const T=AIX.tut,r=.13,D=2.4,W=aW(),x=me.x+(Math.random()-.5)*.05,y=me.y+(Math.random()-.5)*.05;   // 내 공이 원 안에서 시작
@@ -8442,23 +8605,23 @@ function tutBoom(me){
   z.el.classList.add('bm');setTimeout(()=>z.el.remove(),400);
   try{burstAt(z.x*aW(),z.y*aH(),hit?'#e5484d':'#1fbf5f',.8,10)}catch(_){}
   tutEl.classList.toggle('bad',hit);setTimeout(()=>tutEl.classList.remove('bad'),700);
-  if(hit){try{netToast('맞았음! 다시 피하기')}catch(_){}}
-  else{T.ok++;tutProg(T.ok/3);try{netToast('피했음! '+T.ok+'/3')}catch(_){}}
+  if(!hit){T.ok++;tutProg(T.ok/3)}
   T.nextAt=performance.now()+900;
   if(T.ok>=3)setTimeout(()=>tutNext(),600);
 }
 function aiTutTick(){
   const T=AIX.tut;if(!T||T.done||!AIX.play||phase!=='run'||over)return;
-  const me=chars.find(c=>c.human);if(!me||!me.alive)return;const t=performance.now();
-  if(T.s===0){
+  const me=chars.find(c=>c.human);if(!me||!me.alive)return;const t=performance.now(),k=tutK(T);
+  if(k==='lay'){if(!T.layOpen){T.layOpen=true;layOpen({tut:true,onDone:()=>{if(AIX.tut===T)tutNext()}})}}   // 경기 화면 위에서 바로 버튼 배치 연습
+  else if(k==='move'){
     if(T.lx!=null)T.v+=Math.hypot(me.x-T.lx,me.y-T.ly);T.lx=me.x;T.ly=me.y;
     tutProg(T.v/1.2);if(T.v>=1.2)tutNext();
-  }else if(T.s===1){
+  }else if(k==='skill'){
     tutProg(T.skilled?1:0);if(T.skilled&&t-T.skT>1300)tutNext();
-  }else if(T.s===2){
+  }else if(k==='dodge'){
     if(T.ok>=3)return;
     if(T.z){if(t>=T.z.at)tutBoom(me)}else if(t>=T.nextAt&&objStop<=0)tutZone(me);
-  }else if(T.s===3){
+  }else if(k==='auto'){
     if(me.msAuto&&me.msAuto[0]){tutProg(1);if(!T.autoT)T.autoT=t;else if(t-T.autoT>1800)tutNext()}else{T.autoT=0;tutProg(0)}
   }
 }
@@ -8468,36 +8631,126 @@ function aiTutAsk(){                                       // AI 화면에 처�
   if(SH.tu||AIX.play||NET.screen!=='ai'||document.querySelector('.tutpop'))return;
   try{if(localStorage.getItem('bftAiTutAsk'))return;localStorage.setItem('bftAiTutAsk','1')}catch(_){}
   const w=document.createElement('div');w.className='tutpop';
-  w.innerHTML='<div class="tpb" role="dialog" aria-modal="true"><h3>AI 대전 튜토리얼</h3><p>조종하기 · 스킬 쓰기 · 피하기 · 자동 켜기를 1분 안에 익힐 수 있음<br>끝까지 하면 <b>볼 '+TUT_BL+'개</b>를 줌 · 안 해도 됨</p><div class="tpr"><button type="button" class="no">다음에</button><button type="button" class="go">튜토리얼 하기</button></div></div>';
-  w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;w.remove();if(b.classList.contains('go'))aiStart(true)});
+  w.innerHTML='<div class="tpb" role="dialog" aria-modal="true"><h3>AI 대전 튜토리얼</h3><p>버튼 배치 · 조종하기 · 스킬 쓰기 · 피하기 · 자동 켜기를 1분 안에 익힐 수 있음<br>끝까지 하면 <b>볼 '+TUT_BL+'개</b>를 줌 · 안 해도 됨</p><div class="tpr"><button type="button" class="no">다음에</button><button type="button" class="go">튜토리얼 하기</button></div></div>';
+  w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;w.remove();if(b.classList.contains('go'))aiStart('tut')});
   document.body.appendChild(w);
 }
 
-/* 조이스틱: 화면을 누른 자리에 나타나고, 손가락이 멀어지면 따라옴 */
+/* 조이스틱: 화면을 누른 자리에 나타나고 손가락이 멀어지면 따라옴 · '조이스틱 위치 고정'이면 정해 둔 자리에서만 */
 const joyEl=document.querySelector('.joy'),joyKn=joyEl.querySelector('.jk');let joyId=null,joyX=0,joyY=0;const JR=46;
 function joyPlace(){joyEl.style.left=joyX+'px';joyEl.style.top=joyY+'px'}
-function joyHome(){const eb=endBtn.getBoundingClientRect(),room=innerHeight-(eb.height?eb.bottom:0);   // 쉬는 자리: 나가기 버튼 아래 빈 곳 (자리가 모자라면 안 보이게 숨기고, 누르면 그 자리에 나타남)
-  const ok=eb.height>0&&room>=114;joyX=innerWidth/2;joyY=ok?eb.bottom+room/2:innerHeight-70;joyPlace();joyKn.style.transform='';joyEl.classList.remove('on');joyEl.classList.toggle('gh0',!ok)}
-addEventListener('resize',()=>{if(joyId===null)joyHome()});joyHome();
-document.addEventListener('pointerdown',e=>{
-  if(!AIX.play||phase==='idle'||joyId!==null)return;
-  if(e.target.closest&&e.target.closest('button,a,input,textarea,.modal,.pnmodal,.adm,.chatmenu,.spdc,.rmodal,.frmodal,.pwmodal,.mmodal'))return;
-  joyId=e.pointerId;joyX=e.clientX;joyY=e.clientY;JOY.on=true;JOY.x=JOY.y=0;joyPlace();joyKn.style.transform='';joyEl.classList.add('on');
-},true);
-document.addEventListener('pointermove',e=>{
-  if(e.pointerId!==joyId)return;
+function joyHome(B){                                   // 쉬는 자리: 고정이면 그 자리, 아니면 네모 가운데에 흐리게 (버튼과 겹치거나 자리가 모자라면 숨기고, 누르면 그 자리에 나타남)
+  B=B||layBand();
+  if(LAY.jf){const p=layXY(LAY.j,JB,JB,B);joyX=p.x+JB/2;joyY=p.y+JB/2;joyEl.classList.remove('gh0')}
+  else{joyX=(B.L+B.R)/2;joyY=(B.T+B.B)/2;const g={x:joyX-JB/2,y:joyY-JB/2,w:JB,h:JB},R=layRects(LAY,B,layN()),on=skcs[0].classList.contains('on');
+    joyEl.classList.toggle('gh0',B.B-B.T<JB*.7||(on&&(layHit(g,R.l,0)||layHit(g,R.r,0))))}
+  joyPlace();joyKn.style.transform='';joyEl.classList.remove('on')}
+addEventListener('resize',()=>{if(ctlOn())layApply()});
+function joyMove(e){
   let dx=e.clientX-joyX,dy=e.clientY-joyY;const d=Math.hypot(dx,dy);
-  if(d>JR*1.7){const k=(d-JR*1.7)/d;joyX+=dx*k;joyY+=dy*k;dx=e.clientX-joyX;dy=e.clientY-joyY;joyPlace()}
+  if(!LAY.jf&&d>JR*1.7){const k=(d-JR*1.7)/d;joyX+=dx*k;joyY+=dy*k;dx=e.clientX-joyX;dy=e.clientY-joyY;joyPlace()}   // 고정이 아니면 손가락을 따라옴
   const d2=Math.hypot(dx,dy)||1,s=Math.min(1,d2/JR);
-  JOY.x=dx/d2*s;JOY.y=dy/d2*s;joyKn.style.transform='translate('+(JOY.x*JR*.8).toFixed(1)+'px,'+(JOY.y*JR*.8).toFixed(1)+'px)';
+  JOY.x=dx/d2*s;JOY.y=dy/d2*s;joyKn.style.transform='translate('+(JOY.x*JR*.8).toFixed(1)+'px,'+(JOY.y*JR*.8).toFixed(1)+'px)'}
+document.addEventListener('pointerdown',e=>{
+  if(!ctlOn()||phase==='idle'||joyId!==null||LED)return;
+  if(e.target.closest&&e.target.closest('button,a,input,textarea,.modal,.pnmodal,.adm,.chatmenu,.spdc,.rmodal,.frmodal,.pwmodal,.mmodal,.layed,.tutpop'))return;
+  if(LAY.jf){const B=layBand(),p=layXY(LAY.j,JB,JB,B),cx=p.x+JB/2,cy=p.y+JB/2;if(Math.hypot(e.clientX-cx,e.clientY-cy)>JB*.95)return;joyX=cx;joyY=cy}   // 고정: 조이스틱 근처를 눌러야 움직임
+  else{joyX=e.clientX;joyY=e.clientY}
+  joyId=e.pointerId;JOY.on=true;JOY.x=JOY.y=0;joyPlace();joyKn.style.transform='';joyEl.classList.add('on');joyMove(e);
 },true);
+document.addEventListener('pointermove',e=>{if(e.pointerId!==joyId)return;joyMove(e)},true);
 const joyUp=e=>{if(e.pointerId!==joyId)return;joyId=null;JOY.on=false;JOY.x=JOY.y=0;joyHome()};
 document.addEventListener('pointerup',joyUp,true);document.addEventListener('pointercancel',joyUp,true);
 {const KM={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d'};
-  const kk=(e,v)=>{if(!AIX.play)return;const k=KM[e.key];if(!k||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;JOY.k[k]=v;e.preventDefault()};
+  const kk=(e,v)=>{if(!ctlOn())return;const k=KM[e.key];if(!k||/INPUT|TEXTAREA/.test((e.target||{}).tagName||''))return;JOY.k[k]=v;e.preventDefault()};
   document.addEventListener('keydown',e=>kk(e,1));document.addEventListener('keyup',e=>kk(e,0));
   addEventListener('blur',()=>{JOY.k={l:0,r:0,u:0,d:0}})}
-setInterval(()=>{if(!AIX.play)return;if(joyId===null)joyHome();const me=chars.find(c=>c.human);document.body.classList.toggle('joyoff',over||!me||!me.alive)},300);
+setInterval(()=>{if(!ctlOn())return;layApply();const me=chars.find(c=>c.human);document.body.classList.toggle('joyoff',over||!me||!me.alive)},300);
+
+/* ---------- 온라인 조종전: 입력(조이스틱·스킬·자동)은 방장이 '몇 단계 뒤'를 정해서 모두에게(보낸 사람 포함) 보내고, 모든 폰이 그 단계에서 같이 적용 ---------- */
+const CQ=20,CTL_DH=11;   // 조이스틱 값은 -20~20 정수 · 방장이 정하는 지연(단계, 1/120초)
+const CTLN={n:0,o:0,lk:{},last:{x:0,y:0},sentK:-99,refK:0,au:[],auDirty:false};
+function netPV(){return NET_PROTO+(NET.ctlQ?'c':'')}   // 조종전 매칭은 일반 매칭과 따로
+function ctlMyAu(){const me=chars.find(c=>c.side===NET.mySide);return me&&me.msL?me.msL.map((_,i)=>CTLN.au[i]?1:0):[]}
+function ctlAuClean(a){return Array.isArray(a)?a.slice(0,2).map(v=>v?1:0):[]}
+function ctlGoAu(AU){NET.AU={};for(const c of chars){const a=ctlAuClean(AU&&AU[c.side]);NET.AU[c.side]=a;if(c.ctl==='h'&&c.msL)c.msAuto=c.msL.map((_,i)=>!!a[i])}}   // 경기 시작: 모두의 '자동' 설정을 같이 맞춤
+function ctlBody(d,offOk){                              // 입력 내용 검사 (조이스틱 x·y · 자동 a · 스킬 q · 나감 off)
+  if(!d||typeof d!=='object')return null;const e={};
+  if(d.x!=null||d.y!=null){const x=Math.trunc(+d.x),y=Math.trunc(+d.y);if(!Number.isFinite(x)||!Number.isFinite(y)||Math.abs(x)>CQ||Math.abs(y)>CQ)return null;e.x=x;e.y=y}
+  if(d.a!=null){if(!Array.isArray(d.a))return null;e.a=ctlAuClean(d.a)}
+  if(d.q!=null){const q=Math.trunc(+d.q);if(q!==0&&q!==1)return null;e.q=q}
+  if(d.off){if(!offOk)return null;e.off=1}
+  if(!('x' in e)&&!e.a&&e.q==null&&!e.off)return null;
+  return e}
+function ctlClean(d){                                   // 방장이 보낸(단계가 정해진) 입력 검사
+  const e=ctlBody(d,true);if(!e||typeof d.sd!=='string'||!chars.some(c=>c.side===d.sd))return null;
+  const k=Math.trunc(+d.k);if(!Number.isFinite(k)||k<0||k>5e6)return null;
+  e.sd=d.sd;e.k=k;e.n=Math.trunc(+d.n)||0;return e}
+function ctlHist(e){const H=NET.inH||(NET.inH=[]);H.push(e);if(H.length>600){const i=H.findIndex(x=>x.q==null&&!x.a&&!x.off);H.splice(i>=0?i:0,1)}}   // 관전용 기록 (스킬·자동은 오래 남김)
+function ctlQ(e){e.o=++CTLN.o;if(NET.host&&!NET.spec)ctlHist(e);if(NET.sim&&e.k<=NET.step){ctlApply(e);return}(NET.inQ||(NET.inQ=[])).push(e)}   // 이미 지난 단계면 바로 적용
+function ctlDue(){                                     // 이번 단계에 적용할 입력 (모든 폰이 같은 순서로)
+  const Q=NET.inQ;if(!Q||!Q.length||!Q.some(e=>e.k<=NET.step))return;
+  const due=Q.filter(e=>e.k<=NET.step);NET.inQ=Q.filter(e=>e.k>NET.step);
+  due.sort((a,b)=>a.k-b.k||a.n-b.n);due.forEach(ctlApply)}
+function ctlApply(e){
+  const c=chars.find(o=>o.side===e.sd);if(!c)return;
+  if(e.off){if(c.ctl==='h'){c.ctl=null;c.ctlK=0;c.msAuto=[];c.msL=null;c.msQ=null}return}   // 나간 사람의 공: 원래 게임처럼 알아서 움직임
+  if(c.ctl!=='h')return;
+  if('x' in e){c.inX=e.x/CQ;c.inY=e.y/CQ}
+  if(e.a&&c.msL)c.msAuto=c.msL.map((_,i)=>!!e.a[i]);
+  if(e.q!=null&&c.msL&&e.q<c.msL.length)c.msQ=e.q;
+}
+function ctlHostIn(sd,b){                              // 방장: 입력에 단계를 정해 모두에게(보낸 사람 포함) 보내고, 나도 그 단계에 적용
+  if(sd!==NET.mySide&&!b.off){const R=CTLN.rl||(CTLN.rl={}),w=Math.floor(NET.step/120),r=R[sd]&&R[sd].w===w?R[sd]:(R[sd]={w,n:0});if(++r.n>80&&b.q==null&&!b.a)return}   // 1초에 80개 넘게 오면 조이스틱만 버림
+  const k=Math.max(NET.step+CTL_DH,CTLN.lk[sd]||0);CTLN.lk[sd]=k;
+  const e=Object.assign({},b,{sd,k,n:++CTLN.n}),m=Object.assign({t:'in'},e);
+  ctlQ(e);if(NET.mp)mpCast(m);else netSend(m);specOut({a:'in',e:m})}
+function ctlSend(b){if(NET.host)ctlHostIn(NET.mySide,b);else netSend(Object.assign({t:'ir'},b))}   // 내 입력: 방장이면 바로, 손님이면 방장에게 부탁
+function ctlNetSample(){                               // 매 화면마다: 조이스틱이 바뀌었으면 보냄 (너무 자주는 안 보냄 · 0.75초마다 전체 상태도 한 번)
+  const me=chars.find(c=>c.side===NET.mySide);if(!me||!me.alive||me.ctl!=='h')return;
+  const st=NET.step;let jx=JOY.x,jy=JOY.y;if(!JOY.on){const q=JOY.k;jx=q.r-q.l;jy=q.d-q.u}
+  let qx=Math.round(Math.max(-1,Math.min(1,jx))*CQ),qy=Math.round(Math.max(-1,Math.min(1,jy))*CQ);const mg=Math.hypot(qx,qy);
+  if(mg>CQ){qx=Math.round(qx/mg*CQ);qy=Math.round(qy/mg*CQ)}if(mg<CQ*.12){qx=0;qy=0}
+  const L=CTLN.last,ch=qx!==L.x||qy!==L.y,ref=st-CTLN.refK>=90,au=CTLN.auDirty;
+  if(!ch&&!ref&&!au)return;
+  if(ch&&!ref&&!au&&(qx||qy)&&st-CTLN.sentK<3)return;
+  const b={x:qx,y:qy};if(ref||au){b.a=ctlMyAu();CTLN.refK=st;CTLN.auDirty=false}
+  CTLN.last={x:qx,y:qy};CTLN.sentK=st;ctlSend(b)}
+function ctlSync(k){                                   // 손님: 방장보다 앞서 가면 조금 늦추고, 많이 뒤처지면 조금 당김 (방장이 정한 단계가 늘 내 앞에 오게)
+  if(!NET.ctlM||NET.host||NET.spec||!NET.sim)return;const lead=NET.step-k;
+  if(lead>0)NET.acc-=Math.min(lead,6)*FIX;else if(lead<-8&&lead>=-45)NET.acc+=Math.min(-lead-5,6)*FIX}
+function ctlNetSetup(){                                // 온라인 조종전 경기 준비 (선수·관전 둘 다): 모든 공을 사람이 조종
+  NET.inQ=[];NET.inH=[];NET.AU={};Object.assign(CTLN,{n:0,o:0,lk:{},rl:{},last:{x:0,y:0},sentK:-99,refK:0,auDirty:false});
+  for(const c of chars){c.ctl='h';c.ctlK=0;c.inX=0;c.inY=0;c.msL=msSkills(c);c.msAuto=c.msL.map(()=>false);c.msQ=null}
+  const me=NET.spec?null:chars.find(c=>c.side===NET.mySide);if(!me)return;
+  me.human=true;{const q=document.createElement('i');q.className='meq';me.ball.appendChild(q)}
+  JOY.x=JOY.y=0;JOY.on=false;JOY.k={l:0,r:0,u:0,d:0};joyId=null;
+  document.body.classList.add('ai-play');document.body.classList.remove('joyoff');
+  msBuild(me);CTLN.au=me.msAuto.map(v=>!!v);me.msAuto=me.msL.map(()=>false);   // 화면의 '자동'은 내 설정 · 실제 계산은 경기 시작 때 모두 같이 맞춤
+  layApply();
+}
+function ctlOrphan(){                                  // 다른 폰과 끊긴 채 남은 경기: 다른 사람 공은 내 폰의 AI가 대신 움직임
+  if(!NET.ctlM)return;NET.inQ=[];
+  for(const c of chars)if(c.ctl==='h'&&c.side!==NET.mySide){c.ctl='a';c.aiLv=2;c.aiAt=0;c.ctlK=0;c.msAuto=[];c.msL=null;c.msQ=null}}
+function ctlNetEnd(){                                  // 온라인 조종전이 끝나고 나감
+  NET.ctlM=false;NET.ctlQ=false;NET.inQ=[];NET.inH=[];AIX.wb=0;
+  JOY.x=JOY.y=0;JOY.on=false;JOY.k={l:0,r:0,u:0,d:0};joyId=null;layClose();
+  skcs.forEach(d=>{d.classList.remove('on');d.innerHTML='';d._lay=''});msBt=[];msPrev=[];
+  document.body.classList.remove('ai-play','joyoff');wbSet();
+}
+function ctlScrBack(){                                 // 조종전 화면으로 돌아옴
+  NET.screen='ai';AIX.on=true;MODE='1v1';const bc=document.body.classList;bc.remove('scr-online','scr-2v2');bc.add('scr-ai');
+  wbSet();bossUi();aiPaint();netDots();try{window.footLay&&window.footLay()}catch(_){}
+}
+function ctlFind(){                                    // 조종전 온라인 매칭
+  if(phase!=='idle'||NET.match||NET.anim||AIX.play||NET.state!=='idle')return;
+  if(NET.ctlM)ctlNetEnd();
+  if(NET.room){netToast('방이나 파티에 있을 땐 조종전 매칭을 못 함');return}
+  if(!NET.me.name){netToast('프로필에서 이름부터 정해야 함');return}
+  const p=AIX.pick;if(!p||(p!=='random'&&!netHalf(p))){netToast('캐릭터부터 골라야 함');return}
+  if(p!=='random'){const h=netHalf(p);if(h.dataset.lock&&!h.dataset.ok){netToast('점검 중인 캐릭터임');return}}
+  netFind(true);
+}
 
 /* 이름 정하기 · 캐릭터 고르기 */
 const onlEl=document.querySelector('.onl'),nmIn=onlEl.querySelector('.nmin'),nmMsg=onlEl.querySelector('.nmmsg'),chBtn=onlEl.querySelector('.chpick');
@@ -8626,13 +8879,13 @@ function netOvEl(){
     +'<div class="mtip"><b>TIP:</b>이름 옆에 파란 글씨로 제작자라고 써 있다면 그건 제작자일겁니다!</div></div>';
   document.body.appendChild(m);
   m.querySelector('.mcancel').addEventListener('click',netCancel);
-  m.querySelector('.mretry').addEventListener('click',()=>{const pr=NET.room&&NET.room.party;netCancel();if(pr){if(NET.room&&NET.room.host)partyFind()}else netFind()});
+  m.querySelector('.mretry').addEventListener('click',()=>{const pr=NET.room&&NET.room.party,wc=NET.ctlQ;netCancel();if(pr){if(NET.room&&NET.room.host)partyFind()}else netFind(wc)});
   return m;
 }
 function netOvShow(){
   try{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()}catch(_){}   // 입력칸에 커서가 남아 있으면 매칭 창 위로 비쳐 보임
   mnKeepOn();const m=netOvEl();m.hidden=false;m.className='mmodal';
-  m.querySelector('.mtt1').textContent='매칭 중...';m.querySelector('.mdots').hidden=true;
+  m.querySelector('.mtt1').textContent=(NET.ctlQ?'조종전 ':'')+'매칭 중...';m.querySelector('.mdots').hidden=true;
   m.querySelector('.mfield').hidden=false;m.querySelector('.mtime').hidden=false;m.querySelector('.mvs').hidden=true;m.querySelector('.mstat').hidden=false;
   m.querySelector('.mretry').hidden=true;m.querySelector('.kkad').hidden=true;m.querySelector('.mcnt').hidden=true;const cb=m.querySelector('.mcancel');cb.hidden=false;cb.textContent='취소';
   /* 작은 경기장 안에서 내 공과 '?' 공이 튕겨 다니는 대기 화면 */
@@ -8662,7 +8915,7 @@ function netFail(t){
 }
 function netCancel(){
   NET.searchId++;if(NET.cancelWait){NET.cancelWait();NET.cancelWait=null}if(NET.cw){for(const f of [...NET.cw])try{f()}catch(_){}NET.cw.clear()}NET.mpQs=null;NET.qmodes=null;
-  NET.peers.slice().forEach(netKill);NET.conn=null;NET.state='idle';netOvHide();
+  NET.peers.slice().forEach(netKill);NET.conn=null;NET.state='idle';NET.ctlQ=false;netOvHide();
   if(NET.room&&NET.room.party){if(!NET.pQuiet)partySend({t:'pcancel'});NET.state='room';NET.mp=null;NET.party=null;roomShow('room')}   // 파티: 매칭을 멈추면 둘 다 파티 방으로
   NET.pQuiet=false;
 }
@@ -8694,7 +8947,7 @@ function netJoin(me,id){return new Promise(res=>{
   me.on('error',onErr);
   try{c=me.connect(id,{reliable:true,serialization:'json'})}catch(e){c=null}
   if(!c){fin('fail');return}
-  c.on('open',()=>{try{c.send(Object.assign({t:'hello',v:NET_PROTO},netInfo()))}catch(_){fin('fail')}});
+  c.on('open',()=>{try{c.send(Object.assign({t:'hello',v:netPV()},netInfo()))}catch(_){fin('fail')}});
   c.on('data',d=>{if(done||!d)return;
     if(d.t==='welcome'){NET.conn=c;NET.host=false;NET.op=netCleanInfo(d);NET.mySide=d.side==='left'?'left':'right';NET.seed=d.seed|0;fin('ok')}
     else if(d.t==='busy')fin('busy')});
@@ -8710,25 +8963,27 @@ function netHostWait(hp,sid,ctl){return new Promise(res=>{
     let ok=false;
     c.on('data',d=>{
       if(ok||!d||d.t!=='hello')return;
-      if(d.v!==NET_PROTO||NET.conn||sid!==NET.searchId||NET.state!=='search'||regKicked(d.pid)){busy();return}   // 추방 중인 아이디는 받지 않음
+      if(d.v!==netPV()||NET.conn||sid!==NET.searchId||NET.state!=='search'||regKicked(d.pid)){busy();return}   // 추방 중인 아이디는 받지 않음
       ok=true;NET.conn=c;NET.host=true;NET.op=netCleanInfo(d);
       const gs=Math.random()<.5?'left':'right';NET.mySide=gs==='left'?'right':'left';NET.seed=(Math.random()*4294967296)|0;   // 1P·2P는 랜덤
-      try{c.send(Object.assign({t:'welcome',v:NET_PROTO,side:gs,seed:NET.seed},netInfo()))}catch(_){}
+      try{c.send(Object.assign({t:'welcome',v:netPV(),side:gs,seed:NET.seed},netInfo()))}catch(_){}
       NET.cw.delete(cf);res('ok');
     });
     bgT(()=>{if(!ok&&NET.conn!==c){try{c.close()}catch(_){}}},12000);
   });
 })}
-async function netFind(){
+async function netFind(ctl){                          // ctl: 조종전 온라인 매칭 (조종전 화면의 캐릭터·모드)
   if(NET.state!=='idle'||NET.match)return;
-  if(!NET.me.name){netMsg('프로필에서 이름부터 정해 주세요!','bad');nmIn.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:220});return}
-  if(!NET.pick||(NET.pick!=='random'&&!netHalf(NET.pick))){netMsg('캐릭터부터 골라주세요!','bad');chBtn.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:220});return}
+  NET.ctlQ=!!ctl;
+  if(!ctl&&!NET.me.name){netMsg('프로필에서 이름부터 정해 주세요!','bad');nmIn.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:220});return}
+  if(!ctl&&(!NET.pick||(NET.pick!=='random'&&!netHalf(NET.pick)))){netMsg('캐릭터부터 골라주세요!','bad');chBtn.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(-3px)'},{transform:'none'}],{duration:220});return}
   try{initAudio()}catch(e){}
   mnAsk();
-  if(NET.pick==='random'){const pool=[...document.querySelectorAll('.modal .half[data-name]')].filter(h=>!h.dataset.dummy&&!(h.dataset.lock&&!h.dataset.ok));NET.myCh=(pool[Math.floor(Math.random()*pool.length)]||netHalf('더미')).dataset.name}
-  else NET.myCh=NET.pick;
-  if(NET_MULTI&&NET_MODES.length>1){multiFind(NET_MODES);return}   // 여러 모드 같이
-  if(NET_MODE!=='1v1'){mpFind(NET_MODE);return}       // 2대2 · 1대1대1대1
+  const pk=ctl?AIX.pick:NET.pick,md0=ctl?AIX.mode:NET_MODE;
+  if(pk==='random'){const pool=[...document.querySelectorAll('.modal .half[data-name]')].filter(h=>!h.dataset.dummy&&!(h.dataset.lock&&!h.dataset.ok));NET.myCh=(pool[Math.floor(Math.random()*pool.length)]||netHalf('더미')).dataset.name}
+  else NET.myCh=pk;
+  if(!ctl&&NET_MULTI&&NET_MODES.length>1){multiFind(NET_MODES);return}   // 여러 모드 같이
+  if(md0!=='1v1'){mpFind(md0);return}       // 2대2 · 1대1대1대1
   const sid=++NET.searchId;NET.state='search';NET.t0=performance.now();NET.conn=null;NET.mp=null;NET.mpQ=null;NET.mpQs=null;NET.qmodes=['1v1'];
   netOvShow();netStat('서버에 연결하는 중');
   const alive=()=>sid===NET.searchId&&NET.state==='search';
@@ -8777,7 +9032,7 @@ function netMatched(){
 function chatPrefill(){const R=NET.room;if(!R)return;for(const x of (R.log||[]).filter(x=>!x.sys).slice(-30))chatLogLine(x.n,roleOf(x),x.m,!!x.me)}   // 방에서 한 채팅도 게임 채팅창에 보임
 function netOnlineScr(){if(NET.screen==='online')return;NET.screen='online';AIX.on=false;document.body.classList.remove('scr-ai');document.body.classList.add('scr-online');netDots()}
 function netSetup(){
-  NET.mp=null;netOnlineScr();mpScreen(false);resetGame();document.querySelector('.netkk').hidden=true;chatMenu.querySelector('.chlog').innerHTML='';
+  NET.mp=null;netOnlineScr();mpScreen(false);NET.ctlM=!!NET.ctlQ;AIX.wb=NET.ctlM?1.35:0;resetGame();   // 조종전은 맵이 넓음document.querySelector('.netkk').hidden=true;chatMenu.querySelector('.chlog').innerHTML='';
   document.body.classList.add('in-net');
   rngSeed(NET.seed);
   rjStop();Object.assign(NET,{cons:false,admQ:[],step:0,acc:0,pend:[],endW:undefined,localW:undefined,waitEnd:false,shown:false,shownW:undefined,myDir:null,opDir:null,aimEnded:false,goSent:false,umWin:false,krWin:false,admHist:[],spK:null,byeGot:false});NET.hist.clear();chatBtn.classList.remove('unread');
@@ -8785,6 +9040,7 @@ function netSetup(){
   const L=NET.mySide==='left'?NET.me:NET.op,Rt=NET.mySide==='left'?NET.op:NET.me,lc=NET.mySide==='left'?NET.myCh:NET.op.ch,rc=NET.mySide==='left'?NET.op.ch:NET.myCh;
   addCharAt('left',netHalf(lc)||netHalf('더미'),false);addCharAt('right',netHalf(rc)||netHalf('더미'),false);
   netNick('left',L,NET.mySide==='left');netNick('right',Rt,NET.mySide==='right');
+  if(NET.ctlM)ctlNetSetup();
   phase='count';btn.hidden=true;endBtn.hidden=true;
   chatPrefill();netAimStart();
 }
@@ -8795,6 +9051,7 @@ function netInfoOf(sd){                             // 그 자리 선수 정보 
   if(sd===NET.mySide)return NET.me;return NET.mp?NET.mp.P[sd]:NET.op}
 function netAimStart(){
   const c=chars.find(o=>o.side===NET.mySide);if(!c)return;
+  if(NET.ctlM){NET.myDir=null;NET.opDir=null;NET.opGot=false;NET.goGot=false;count.innerHTML='<span class="aimtx"><small>곧 시작해요</small></span>';later(netAimEnd,700);return}   // 조종전: 출발 방향 없이 바로
   NET.myDir=null;NET.opDir=null;NET.opGot=false;NET.goGot=false;c.ball.querySelector('.aim').style.opacity=0;   // 처음엔 방향 없음 (누르면 화살표가 생김)
   arenaEl.classList.add('aiming');NET.aiming=true;
   const show=n=>{count.innerHTML='<span class="aimtx"><small>출발 방향을 정해주세요</small><b>'+n+'</b></span>'};
@@ -8814,7 +9071,7 @@ function netAimEnd(){
   if(!NET.match||NET.aimEnded)return;
   NET.aiming=false;NET.aimEnded=true;arenaEl.classList.remove('aiming');
   if(!NET.goGot)count.innerHTML='<span class="aimtx"><small>상대를 기다리는 중</small></span>';
-  if(!(NET.mp&&NET.host))netSend({t:'dir',d:NET.myDir});   // 안 정했으면 null (여럿이 하는 경기의 방장은 직접 모음)
+  if(!(NET.mp&&NET.host))netSend(NET.ctlM?{t:'dir',d:NET.myDir,au:ctlMyAu()}:{t:'dir',d:NET.myDir});   // 안 정했으면 null (여럿이 하는 경기의 방장은 직접 모음)
   if(NET.host){netTryGo();later(()=>{if(!NET.goSent){NET.opGot=true;netTryGo()}},4000)}
 }
 function netTryGo(){
@@ -8823,14 +9080,15 @@ function netTryGo(){
   NET.goSent=true;const d={},set={};d[NET.mySide]=NET.myDir;d[netOpp()]=NET.opDir;
   for(const k of ['left','right']){set[k]=d[k]!=null;if(!set[k])d[k]=Math.random()*360}   // 안 정한 사람은 원래 게임처럼 랜덤 (방장이 정해서 두 폰이 같게)
   const K={left:wbOf(NET.mInfo&&NET.mInfo.L.pid),right:wbOf(NET.mInfo&&NET.mInfo.R.pid)};
-  netSend({t:'go',L:d.left,R:d.right,sl:set.left,sr:set.right,K});netGo(d.left,d.right,set.left,set.right,K);
+  const AU=NET.ctlM?{[NET.mySide]:ctlMyAu(),[netOpp()]:ctlAuClean(NET.opAu)}:undefined;
+  netSend({t:'go',L:d.left,R:d.right,sl:set.left,sr:set.right,K,AU});netGo(d.left,d.right,set.left,set.right,K,AU);
 }
 function aimSpinTo(ball,deg){                           // 안 정한 사람의 화살표: 빙빙 돌다가 3초 뒤 실제 출발 방향에서 정확히 멈춤 (멈춘 곳 그대로 출발)
   const aim=ball.querySelector('.aim');aim.style.opacity=1;
   ball._anim=aim.animate([{transform:'rotate('+(deg-1440*(Math.random()<.5?1:-1))+'deg)'},{transform:'rotate('+deg+'deg)'}],{duration:3000,easing:'linear',fill:'forwards'});
 }
-function netGo(L,R,sl,sr,K){netGoD({left:+L||0,right:+R||0},{left:!!sl,right:!!sr},K)}
-function netGoD(D0,S0,K){                              // 3·2·1: 정한 사람은 방향 공개, 안 정한 사람은 화살표가 빙빙 돌다가 멈춤
+function netGo(L,R,sl,sr,K,AU){netGoD({left:+L||0,right:+R||0},{left:!!sl,right:!!sr},K,AU)}
+function netGoD(D0,S0,K,AU){                              // 3·2·1: 정한 사람은 방향 공개, 안 정한 사람은 화살표가 빙빙 돌다가 멈춤
   if(NET.goGot||NET.sim)return;NET.goGot=true;admPause=false;if(!document.querySelector('.adm'))admSpd=1;
   NET.aiming=false;NET.aimEnded=true;arenaEl.classList.remove('aiming');
   const SD=chars.map(c=>c.side),D={},S={};for(const sd of SD){D[sd]=+(D0&&D0[sd])||0;S[sd]=!!(S0&&S0[sd])}if('boss' in D){D.boss=bossDir();S.boss=true}NET.D=D;
@@ -8844,6 +9102,7 @@ function netGoD(D0,S0,K){                              // 3·2·1: 정한 사람
     if(!NET.match)return;
     NET.sim=true;NET.step=0;NET.acc=0;phase='run';
     for(const sd of SD){const c=chars.find(o=>o.side===sd);if(!c)continue;c.ball.querySelector('.aim').style.opacity=0;launch(c.ball,D[sd])}
+    if(NET.ctlM){ctlGoAu(AU);if(NET.host&&NET.mp)for(const c of chars)if(c.side!==NET.mySide&&!mpConns().some(x=>x._side===c.side&&x.open&&!x._gone))ctlHostIn(c.side,{off:1})}   // 조종전: 시작 전에 나간 사람 공은 원래 게임처럼
   },3350);
   later(()=>{if(count.textContent==='시작!')count.textContent=''},4000);
 }
@@ -8857,6 +9116,7 @@ function netAfterStep(){
     else{NET.hist.set(NET.step,{c:cs,r:rngS,n:rngN});if(NET.hist.size>48)NET.hist.delete(NET.hist.keys().next().value)}
   }
   if(NET.admQ.length){const due=NET.admQ.filter(m=>m.k2<=NET.step);if(due.length){NET.admQ=NET.admQ.filter(m=>m.k2>NET.step);due.forEach(admExec)}}   // 어드민 명령: 정해 둔 단계에서 실행
+  if(NET.ctlM&&NET.inQ&&NET.inQ.length)ctlDue();   // 조종전 입력: 정해 둔 단계에서 적용
   if(!NET.host&&NET.pend.length)NET.pend=NET.pend.filter(s=>{if(s.k>NET.step)return true;const h=NET.hist.get(s.k);if(h)netFix(s,h);return false});
 }
 function netFix(s,h){
@@ -8873,10 +9133,12 @@ function netData(d){
   if(!d||typeof d!=='object')return;
   if(d.t==='mleft'&&NET.mp){mpLeftMsg(d);return}
   if(['rpick','rready','rchat','rinfo','kick','rstart','mleft','rmem','rhw'].includes(d.t)){roomData(d);return}
-  if(['dir','go','s','end','adm','cons'].includes(d.t)&&!NET.match)return;   // 경기 중이 아닐 때 늦게 온 경기 메시지는 무시
-  if(d.t==='dir'){if(NET.host&&!NET.goSent){NET.opDir=d.d==null?null:(+d.d||0);NET.opGot=true;netTryGo()}}
-  else if(d.t==='go'){if(!NET.host){if(NET.mp){if(d.DD&&typeof d.DD==='object')netGoD(d.DD,d.SS,d.K)}else netGo(d.L,d.R,d.sl,d.sr,d.K)}}
-  else if(d.t==='s'){if(!NET.host&&NET.sim&&!over&&Array.isArray(d.c)){NET.pend.push(d);if(d.k-NET.step>45)NET.acc+=(d.k-NET.step-15)*FIX}}
+  if(['dir','go','s','end','adm','cons','in'].includes(d.t)&&!NET.match)return;   // 경기 중이 아닐 때 늦게 온 경기 메시지는 무시
+  if(d.t==='dir'){if(NET.host&&!NET.goSent){NET.opDir=d.d==null?null:(+d.d||0);NET.opAu=ctlAuClean(d.au);NET.opGot=true;netTryGo()}}
+  else if(d.t==='go'){if(!NET.host){if(NET.mp){if(d.DD&&typeof d.DD==='object')netGoD(d.DD,d.SS,d.K,d.AU)}else netGo(d.L,d.R,d.sl,d.sr,d.K,d.AU)}}
+  else if(d.t==='in'){if(NET.ctlM&&!NET.host){const e=ctlClean(d);if(e){ctlQ(e);ctlSync(e.k-CTL_DH)}}}   // 조종전: 방장이 정한 입력 (내 것도 여기로 돌아옴)
+  else if(d.t==='ir'){if(NET.ctlM&&NET.host&&!NET.mp&&NET.sim){const b=ctlBody(d,false);if(b)ctlHostIn(netOpp(),b)}}   // 1대1 방장: 상대 입력에 단계를 정함
+  else if(d.t==='s'){if(!NET.host&&NET.sim&&!over&&Array.isArray(d.c)){NET.pend.push(d);if(d.k-NET.step>45)NET.acc+=(d.k-NET.step-15)*FIX;else ctlSync(d.k)}}
   else if(d.t==='end'){if(!NET.host)netHostEnd(d.w)}
   else if(d.t==='chat'){if(d.id)netSend({t:'cack',id:d.id});if(d.id&&netChatGot.has(d.id))return;if(d.id)netChatGot.add(d.id);
     const sd=NET.mp?(NET.mp.P[d.sd]&&d.sd!==NET.mySide?d.sd:null):netOpp();if(!sd)return;   // 여럿이 하는 경기: 방장이 보낸 사람 자리를 붙여서 전해 줌
@@ -8892,10 +9154,10 @@ function netClosed(){
   if(!NET.conn)return;const c=NET.conn;NET.conn=null;setTimeout(()=>{try{c.close()}catch(_){}NET.peers.slice().forEach(netKill)},100);
   if(!NET.match)return;
   if(NET.mp){const I=NET.mp.P[NET.mp.hs];netToast((I?I.name:'방장')+' 님이 나갔어요');   // 방장이 나가면 남은 경기는 각자 폰 계산대로
-    if(!NET.sim&&!NET.goGot){later(()=>{if(NET.match&&!NET.sim)netLeave()},1600);return}NET.host=true;return}
+    if(!NET.sim&&!NET.goGot){later(()=>{if(NET.match&&!NET.sim)netLeave()},1600);return}NET.host=true;ctlOrphan();return}
   netToast('상대방이 나갔습니다');
   if(!NET.sim){later(()=>{if(NET.match&&!NET.sim)netLeave()},1600);return}
-  NET.host=true;                                   // 남은 경기는 내 폰 계산대로 끝까지
+  NET.host=true;ctlOrphan();                                   // 남은 경기는 내 폰 계산대로 끝까지
 }
 /* 1대1 경기 재접속: 끊겨도 두 폰은 같은 계산으로 경기를 계속하고, 15초 안에 다시 이어지면 그대로 맞춰서 진행 */
 const rjId=()=>'bftball-'+NET_PROTO+'-rj-'+((NET.seed>>>0).toString(36));
@@ -8926,7 +9188,7 @@ function rjFail(r){if(r.dead||NET.rj!==r)return;rjStop();NET.byeGot=true;   // 1
   try{r.c0.close()}catch(_){}
   if(!NET.match){if(NET.room&&!NET.room.party){NET.conn=null;roomPeerGone()}return}
   if(NET.room&&!NET.room.party){roomPeerGone();return}
-  netToast('상대방이 나갔습니다');NET.host=true}
+  netToast('상대방이 나갔습니다');NET.host=true;ctlOrphan()}
 function netOnOver(){if(!NET.spec){try{penGameDone()}catch(e){}}const w=chars.find(o=>o.alive);NET.localW=w?w.side:null;if(NET.host){netSend({t:'end',w:NET.localW});specOut({a:'end',w:NET.localW})}}
 function netVictoryMaybe(){
   if(NET.host||!NET.conn){netVictory(NET.endW!==undefined?NET.endW:NET.localW);return}
@@ -8987,7 +9249,7 @@ function netToast(t){
   el.animate([{opacity:0,transform:'translate(-50%,-6px)'},{opacity:1,transform:'translate(-50%,0)',offset:.1},{opacity:1,transform:'translate(-50%,0)',offset:.85},{opacity:0,transform:'translate(-50%,0)'}],{duration:2400,fill:'forwards'}).onfinish=()=>el.remove();
 }
 function netLeave(){
-  const lost=!!NET.rj;rjStop();if(lost)NET.byeGot=true;
+  const lost=!!NET.rj,wasCtl=!!NET.ctlM;rjStop();if(lost)NET.byeGot=true;
   if(NET.spec){specLeave();return}
   if(NET.room&&NET.room.party){partyBack();return}
   if(NET.room){roomBack();if(lost&&NET.room){NET.conn=null;roomPeerGone()}return}
@@ -8998,6 +9260,7 @@ function netLeave(){
   document.querySelectorAll('.nick,.chatpop').forEach(e=>e.remove());
   NET.mp=null;NET.host=false;mpScreen(false);
   netPaintOnl();
+  if(wasCtl){ctlNetEnd();ctlScrBack()}   // 조종전이면 조종전 화면으로
 }
 document.querySelector('.netleave').addEventListener('click',netLeave);
 
@@ -9375,6 +9638,7 @@ function specQ(d){
 function specSetup(){const I=NET.mInfo,f=x=>({pid:x.pid||'',name:x.name,dev:!!x.dev,tst:!x.dev&&!!x.tst,ch:x.ch});
   const o={a:'setup',seed:NET.seed|0,L:f(I.L),R:f(I.R),D:Object.assign({},NET.D),K:Object.assign({},NET.K||{}),step:NET.step,adm:NET.admHist.slice(-200),ov:!!over};
   if(I.md&&I.md!=='1v1'){o.md=I.md;o.P={};for(const sd in I.P)o.P[sd]=f(I.P[sd])}
+  if(NET.ctlM){o.ctl=1;o.AU=Object.assign({},NET.AU||{});o.inH=(NET.inH||[]).slice(-400).map(e=>{const x=Object.assign({},e);delete x.o;return x})}   // 조종전: 입력 기록도 같이
   return o}
 function specChatIn(d){                             // 어드민이 보낸 채팅: 채팅창에만 표시 (말풍선·소리 없음)
   if(!NET.match||NET.spec||String(NET.seed|0)!==d.k)return;
@@ -9429,6 +9693,7 @@ function specStart(o){
   const step=Math.max(0,Math.min(2e6,o.step|0));
   SPEC.joining=null;
   NET.spec=md==='1v1'?{k,L,R}:{k,L,R,P,md};NET.state='spec';NET.match=true;NET.seed=o.seed|0;NET.mp=null;
+  NET.ctlM=!!o.ctl;AIX.wb=NET.ctlM?(md==='1v1'?1.35:1.5):0;
   resetGame();if(md!=='1v1')mpScreen(true,md,SD.length);chatMenu.querySelector('.chlog').innerHTML='';document.querySelector('.netkk').hidden=true;
   document.body.classList.add('in-net');
   rngSeed(NET.seed);
@@ -9436,6 +9701,7 @@ function specStart(o){
   for(const sd of SD)addCharAt(sd,netHalf(P[sd].ch)||netHalf('더미'),false);
   if(md==='boss')addBoss();
   for(const sd of SD)netNick(sd,P[sd],false);
+  if(NET.ctlM){ctlNetSetup();ctlGoAu(o.AU);for(const d of (Array.isArray(o.inH)?o.inH:[]).slice(0,400)){const e=ctlClean(d);if(e)ctlQ(e)}}   // 조종전 관전: 지금까지의 입력으로 따라잡기
   phase='run';btn.hidden=true;endBtn.hidden=true;used.length=0;
   for(const m of (Array.isArray(o.adm)?o.adm:[]).slice(0,200)){if(!m||typeof m!=='object')continue;if((+m.k2)<0)admExec(m);else NET.admQ.push(Object.assign({},m,{k2:+m.k2||0}))}
   NET.sim=true;NET.step=0;NET.acc=0;NET.D=D;
@@ -9443,7 +9709,7 @@ function specStart(o){
   for(const c of chars.slice())launch(c.ball,D[c.side]);   // 선수 폰과 같은 순서
   chatMenu.classList.add('spec');document.querySelector('.netleave').textContent='관전 종료';
   let bd=document.querySelector('.specbadge');if(!bd){bd=document.createElement('div');bd.className='specbadge';document.body.appendChild(bd)}bd.textContent='관전 중';bd.hidden=false;
-  specFF(step+6);
+  specFF(NET.ctlM?Math.max(0,step-30):step+6);   // 조종전 관전은 0.25초쯤 늦게 따라가서 입력이 제때 닿게
   const aw=document.querySelector('.adm');if(aw&&!aw.classList.contains('min')){const mb=aw.querySelector('.admmin');if(mb)mb.click()}   // 어드민 창은 접어서 경기가 보이게
   toHub({t:'ml'});
 }
@@ -9467,8 +9733,9 @@ function specData(o){
   if(!NET.spec)return;
   if(o.a==='s'){
     if(NET.sim&&!over&&Array.isArray(o.c)&&o.c.length<=4&&o.c.every(a=>Array.isArray(a)&&a.length===5&&a.every(Number.isFinite))&&Number.isFinite(o.k)&&Number.isFinite(o.r)){
-      NET.pend.push({k:o.k|0,c:o.c,r:o.r|0});if(o.k-NET.step>45)specFF(o.k-12)}}
+      NET.pend.push({k:o.k|0,c:o.c,r:o.r|0});if(o.k-NET.step>45)specFF(o.k-(NET.ctlM?36:12))}}
   else if(o.a==='end'){if(NET.sim)netHostEnd(o.w)}
+  else if(o.a==='in'){if(NET.ctlM){const e=ctlClean(o.e);if(e)ctlQ(e)}}
   else if(o.a==='chat'){const sd=chars.some(c=>c.side===o.sd)?o.sd:'left';
     if(typeof o.txt==='string'){const x=o.txt.replace(/\s+/g,' ').trim().slice(0,30);if(x)netChatShow(sd,x)}
     else{const i=o.i|0;if(i>=0&&i<NET_CHAT.length)netChatShow(sd,i)}}
@@ -9487,6 +9754,7 @@ function specLeave(){
   const bd=document.querySelector('.specbadge');if(bd)bd.hidden=true;
   resetGame();document.body.classList.remove('in-net');document.querySelector('.netkk').hidden=true;
   document.querySelectorAll('.nick,.chatpop').forEach(e=>e.remove());
+  if(NET.ctlM)ctlNetEnd();
   mpScreen(false);netPaintOnl();
 }
 /* 친구: 아이디로 요청 · 수락/거절 · 삭제 · 접속 상태 · 방 초대. 관계는 기록 저장소에도 저장돼서 상대가 접속해 있지 않아도 요청이 전달됨 */
@@ -11099,7 +11367,7 @@ function mpCleanP(P,md){const SD=MP_SIDES[md];if(!SD||!P||typeof P!=='object')re
   if(use.length<MP_MIN[md]||use.some((sd,i)=>sd!==SD[i]))return null;return o}
 function mpSetup(){
   const M=NET.mp;M.SD=MP_SIDES[M.mode].filter(sd=>M.P[sd]);
-  netOnlineScr();resetGame();mpScreen(true,M.mode,M.SD.length);
+  netOnlineScr();NET.ctlM=!!NET.ctlQ;AIX.wb=NET.ctlM?1.5:0;resetGame();mpScreen(true,M.mode,M.SD.length);if(NET.ctlM)wbSet();
   document.querySelector('.netkk').hidden=true;chatMenu.querySelector('.chlog').innerHTML='';
   document.body.classList.add('in-net');
   rngSeed(NET.seed);
@@ -11109,6 +11377,7 @@ function mpSetup(){
   for(const sd of M.SD)addCharAt(sd,netHalf(M.P[sd].ch)||netHalf('더미'),false);   // 모든 폰이 같은 순서로 놓음
   if(M.mode==='boss')addBoss();
   for(const sd of M.SD)netNick(sd,sd===NET.mySide?NET.me:M.P[sd],sd===NET.mySide);
+  if(NET.ctlM)ctlNetSetup();
   phase='count';btn.hidden=true;endBtn.hidden=true;NET.tchat=false;{const tb=chatMenu.querySelector('.chteam');tb.classList.remove('on');tb.textContent='팀 채팅'}
   chatPrefill();netAimStart();
 }
@@ -11119,7 +11388,8 @@ function mpTryGo(){
   NET.goSent=true;const D={},S={};
   for(const sd of M.SD){const v=sd===NET.mySide?NET.myDir:M.dir[sd];S[sd]=v!=null;D[sd]=S[sd]?+v:Math.random()*360}
   const K={};for(const sd of M.SD)K[sd]=wbOf(M.P[sd]&&M.P[sd].pid);
-  netSend({t:'go',DD:D,SS:S,K});netGoD(D,S,K)}
+  let AU;if(NET.ctlM){AU={};for(const sd of M.SD)AU[sd]=sd===NET.mySide?ctlMyAu():ctlAuClean(M.au&&M.au[sd])}   // 조종전: 모두의 '자동' 설정
+  netSend({t:'go',DD:D,SS:S,K,AU});netGoD(D,S,K,AU)}
 function mpHostData(c,d){                           // 방장: 손님에게서 받은 메시지
   if(!d||typeof d!=='object'||c._gone)return;const R=NET.room;
   if(R&&R.mp&&R.host&&['rpick','rready','rchat','rseat','rback'].includes(d.t)){mroomHost(R,c,d);return}
@@ -11128,7 +11398,8 @@ function mpHostData(c,d){                           // 방장: 손님에게서 �
     if(R&&R.mp){mroomCast();if(ROOM.view==='room')roomRender()}return}
   if(d.t==='bye'){mpGuestGone(c);setTimeout(()=>{try{c.close()}catch(_){}},100);return}
   if(!NET.match||!NET.mp)return;
-  if(d.t==='dir'){if(!NET.goSent&&c._side&&NET.mp.P[c._side]){NET.mp.dir[c._side]=d.d==null?null:(+d.d||0);mpTryGo()}}
+  if(d.t==='ir'){if(NET.ctlM&&NET.sim&&c._side&&chars.some(o=>o.side===c._side)){const b=ctlBody(d,false);if(b)ctlHostIn(c._side,b)}return}   // 조종전: 손님 입력에 단계를 정해 모두에게
+  if(d.t==='dir'){if(!NET.goSent&&c._side&&NET.mp.P[c._side]){NET.mp.dir[c._side]=d.d==null?null:(+d.d||0);(NET.mp.au||(NET.mp.au={}))[c._side]=ctlAuClean(d.au);mpTryGo()}}
   else if(d.t==='chat'){
     if(d.id)try{c.send({t:'cack',id:d.id})}catch(_){}
     if(d.id&&netChatGot.has(d.id))return;if(d.id)netChatGot.add(d.id);const sd=c._side;if(!sd||!NET.mp.P[sd])return;
@@ -11175,15 +11446,15 @@ function mpGuestGone(c){
   const R=NET.room,L=mpConns(),i=L.indexOf(c);if(i>=0)L.splice(i,1);
   if(NET.mp&&NET.mp.conns&&NET.mp.conns!==L){const j=NET.mp.conns.indexOf(c);if(j>=0)NET.mp.conns.splice(j,1)}
   const nm=(c._info&&c._info.name)||'?';
-  if(NET.match&&NET.mp&&c._side&&!c._kick){netToast(nm+' 님이 나갔어요');mpCast({t:'mleft',sd:c._side});if(!NET.goSent)mpTryGo();mpConsCheck()}
+  if(NET.match&&NET.mp&&c._side&&!c._kick){netToast(nm+' 님이 나갔어요');mpCast({t:'mleft',sd:c._side});if(!NET.goSent)mpTryGo();mpConsCheck();if(NET.ctlM&&NET.sim&&!over)ctlHostIn(c._side,{off:1})}   // 조종전: 나간 사람 공은 모든 폰에서 같이 원래 게임처럼
   if(R&&R.mp&&R.host&&c._seat!=null&&R.mem[c._seat]&&R.mem[c._seat].c===c){R.mem[c._seat]=null;if(!c._kick)roomLog({sys:1,m:nm+' 님이 나갔어요'});mroomCast();roomPub();if(ROOM.view==='room')roomRender()}
 }
 function mpLeftMsg(d){                              // 손님: 누가 경기에서 나감 (h: 방장)
   if(!NET.match||!NET.mp)return;const I=NET.mp.P[d.h?NET.mp.hs:d.sd];netToast((I?I.name:'방장')+' 님이 나갔어요');
-  if(d.h){if(NET.sim||NET.goGot)NET.host=true;else later(()=>{if(NET.match&&!NET.sim)netLeave()},1600)}}
+  if(d.h){if(NET.sim||NET.goGot){NET.host=true;ctlOrphan()}else later(()=>{if(NET.match&&!NET.sim)netLeave()},1600)}}
 /* 빠른 매칭: 모드마다 다른 자리. 먼저 온 사람이 자리를 열고 다 모이면 시작 (1대1대1대1은 3명이 15초 모여 있어도 시작) */
-const mpSlot=(md,i)=>'bftball-'+NET_PROTO+'-'+md+'-q'+i;
-function mpOvTitle(){const m=netOvEl();m.querySelector('.mtt1').textContent=MP_NAME[NET.mpQ.md]+' 매칭 중...'}
+const mpSlot=(md,i)=>'bftball-'+netPV()+'-'+md+'-q'+i;
+function mpOvTitle(){const m=netOvEl();m.querySelector('.mtt1').textContent=(NET.ctlQ?'조종전 ':'')+MP_NAME[NET.mpQ.md]+' 매칭 중...'}
 function mpOvCount(){
   const m=netOvEl(),el=m.querySelector('.mcnt'),QL=NET.mpQs?Object.values(NET.mpQs):(NET.mpQ?[NET.mpQ]:[]);if(!QL.length){el.hidden=true;return}
   const Q=QL.reduce((a,b)=>b.n/b.max>a.n/a.max?b:a);el.hidden=false;el.innerHTML=QL.map(x=>(QL.length>1||(NET.qmodes&&NET.qmodes.length>1)?MP_NAME[x.md]+' ':'')+'<b>'+x.n+'</b> / '+x.max+'명').join(' · ');
@@ -11225,7 +11496,7 @@ function mpJoin(me,id,md,alive){return new Promise(res=>{
   try{c=me.connect(id,{reliable:true,serialization:'json'})}catch(e){c=null}
   if(!c){fin('fail');return}
   const PT=NET.party?(NET.party.lead?{pr:NET.party.pp}:{pf:NET.party.lp}):{};   // 파티: 파티장은 자리 2개, 파티원은 맡아 둔 자리로
-  c.on('open',()=>{try{c.send(Object.assign({t:'hello',v:NET_PROTO,m:md},netInfo(),PT))}catch(_){fin('fail')}});
+  c.on('open',()=>{try{c.send(Object.assign({t:'hello',v:netPV(),m:md},netInfo(),PT))}catch(_){fin('fail')}});
   c.on('data',d=>{if(done||!d)return;
     if(d.t==='mwait'){if(!acc&&PT.pr)partySend({t:'pslot',id});acc=true;bgC(to);{const QQ=(NET.mpQs&&NET.mpQs[md])||NET.mpQ;if(QQ)QQ.n=Math.max(1,Math.min(QQ.max,d.n|0))}mpOvCount();netStat(d.w?'곧 시작해요 · '+(d.w|0)+'초 (한 명 더 오면 바로)':'모이는 중... 다 모이면 바로 시작해요')}
     else if(d.t==='mstart'){const P=mpCleanP(d.P,md);if(!P||!P[d.me]){fin('fail');return}
@@ -11255,7 +11526,7 @@ function mpHostWait(hp,sid,md,ctl){return new Promise(res=>{
     if(done||!alive()){busy();return}
     let ok=false;
     c.on('data',d=>{if(ok||!d||d.t!=='hello')return;
-      if(d.v!==NET_PROTO||d.m!==md||done||!alive()||regKicked(d.pid)){busy();return}
+      if(d.v!==netPV()||d.m!==md||done||!alive()||regKicked(d.pid)){busy();return}
       const info=netCleanInfo(d),res2=md==='2v2'&&info.pid&&RV[info.pid]&&FRID.test(d.pf||'');
       if(res2)delete RV[info.pid];
       else if(FRID.test(d.pf||'')){busy();return}   // 파티원인데 파티장이 없는 자리면 받지 않음
@@ -12022,12 +12293,12 @@ netPaintOnl();netDots();
 </script>
 <script>
 /* 아래쪽: 시작하기(경기 중엔 나가기, 온라인 화면은 빠른 매칭) 밑에 점 → created by → 녹화 경고 → 도움말을 가운데에 같은 간격으로 쭉 (화면이 낮으면 간격을 줄임) */
-(function(){const Q=s=>document.querySelector(s),items=()=>['.pgdots','.credit','.recwarn','.more'].map(Q).filter(Boolean);
+(function(){const Q=s=>document.querySelector(s),items=()=>['.aiset','.pgdots','.credit','.recwarn','.more'].map(Q).filter(Boolean);
   const shown=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'};
-  const box=e=>{if(e.classList.contains('pgdots'))return e.getBoundingClientRect();const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()};   // 눈에 보이는 글자 부분
+  const box=e=>{if(e.classList.contains('pgdots')||e.classList.contains('aiset'))return e.getBoundingClientRect();const g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect()};   // 눈에 보이는 글자 부분
   function reset(){for(const e of items())if(e.dataset.fl){e.style.top='';e.style.bottom='';delete e.dataset.fl}}
   function lay(){try{
-    const sb=['.start','.end','.mkrow','.aix .mkrow'].map(Q).find(e=>e&&shown(e));   // 기준: 시작하기 / 나가기 버튼, 온라인 화면은 빠른 매칭 줄
+    const sb=['.start','.end','.mkrow','.aix .mkrow'].map(Q).find(e=>e&&shown(e));   // (조종전 화면은 그 밑에 버튼 설정)   // 기준: 시작하기 / 나가기 버튼, 온라인 화면은 빠른 매칭 줄
     if(!sb||document.body.classList.contains('in-net')||(typeof NET!=='undefined'&&NET.match)){reset();return}
     const L=items().filter(shown);if(!L.length)return;
     const bt=sb.getBoundingClientRect().bottom,B=L.map(box),H=B.map(r=>r.height),sum=H.reduce((a,b)=>a+b,0),stg=Q('.stage'),vh=stg?stg.getBoundingClientRect().bottom:window.innerHeight;   // 아래 끝: 첫 화면(스테이지)의 아래 끝 (온라인 화면처럼 길면 그만큼)
